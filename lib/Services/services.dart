@@ -84,12 +84,12 @@ class Services {
       if (data.error == false) {
         return data;
       } else {
-        return Yuvak();
+        return Yuvak(totalCount: 0,data: [],error: null,totalIrregular: 0,totalRegular: 0);
       }
     } catch (e) {
       // EasyLoading.dismiss();
       log(e.toString());
-      return Yuvak();
+      return Yuvak(totalCount: 0,data: [],error: null,totalIrregular: 0,totalRegular: 0);
     }
   }
 

@@ -61,11 +61,14 @@ class _MyHomePageState extends State<YuvakHome> {
         kk_level: widget.kk_level.toString(),
         kk_id: widget.yid.toString(),
         tid: widget.tid.toString()).then((value) {
-          setState(() {
-            totalCount = value.totalCount.toString();
-            totalRegular = value.totalRegular.toString();
-            totalIrregular = value.totalIrregular.toString();
-          });
+
+            setState(() {
+              totalCount = value.totalCount.toString();
+              totalRegular = value.totalRegular.toString();
+              totalIrregular = value.totalIrregular.toString();
+            });
+
+
     });
   }
   @override

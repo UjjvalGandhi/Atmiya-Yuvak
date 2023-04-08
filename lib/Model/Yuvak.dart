@@ -1,8 +1,8 @@
 class Yuvak {
   bool? error;
-  int? totalCount;
-  int? totalRegular;
-  int? totalIrregular;
+  int? totalCount= 0;
+  int? totalRegular = 0;
+  int? totalIrregular = 0;
   List<Data>? data;
 
   Yuvak(
