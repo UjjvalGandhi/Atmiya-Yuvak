@@ -1,0 +1,786 @@
+import 'dart:convert';
+import 'dart:developer';
+
+import 'package:atmiyayuvak/Model/Alerts.dart';
+import 'package:atmiyayuvak/Model/BirthDay.dart';
+import 'package:atmiyayuvak/Model/Conditions.dart';
+import 'package:atmiyayuvak/Model/Edu.dart';
+import 'package:atmiyayuvak/Model/LoginData.dart';
+import 'package:atmiyayuvak/Model/Remark.dart';
+import 'package:atmiyayuvak/Model/Sabha.dart';
+import 'package:atmiyayuvak/Model/Teams.dart';
+import 'package:atmiyayuvak/Model/Yuvak.dart';
+import 'package:atmiyayuvak/Splash/splash_screen.dart';
+import 'package:atmiyayuvak/global.dart';
+import 'package:atmiyayuvak/preferences.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:http/http.dart' as http;
+
+class Services {
+  static Future<bool> login(
+      {BuildContext? context, String? email, String? password}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.login);
+      Map<String, String> payload = {
+        "mobile": email.toString(),
+        "password": password.toString(),
+      };
+      Map<String, String> headers = {'Content-type': 'application/json'};
+      print(payload);
+      var response =
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      LoginData loginData = LoginData.fromJson(jsonDecode(response.body));
+      EasyLoading.dismiss();
+      if (loginData.error == false) {
+        await Preferences.setLoginData(loginData);
+        await Preferences.getLoginData();
+        await Preferences.getLoginData();
+
+        await FirebaseMessaging.instance.subscribeToTopic('all');
+        await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
+        return true;
+      } else {
+        EasyLoading.showError("Invalid Mobile Number & Password.");
+        return false;
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+
+      return false;
+    }
+  }
+
+  static Future<Yuvak> getYuvakByTeam(
+      {BuildContext? context,
+      String? kk_level,
+      String? tid,
+      String? kk_id}) async {
+    try {
+      print(kk_id);
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getYuvakByTeam);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_level": kk_level.toString(),
+        "kk_id": kk_id.toString(),
+        "tid": tid.toString(),
+      };
+
+      print(payload);
+      var response =
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
+      // EasyLoading.dismiss();
+      if (data.error == false) {
+        return data;
+      } else {
+        return Yuvak();
+      }
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log(e.toString());
+      return Yuvak();
+    }
+  }
+
+  static Future<void> getEduOptions(
+      {BuildContext? context, String? gid}) async {
+    try {
+      var url = Uri.parse(Global.getEduOptions);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      var response = await http.post(url, headers: headers);
+      print(response.body);
+      Global.edu = Edu.fromJson(jsonDecode(response.body));
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+
+  static Future<void> getTeamsOption(
+      {BuildContext? context, String? gid}) async {
+    try {
+      var url = Uri.parse(Global.getTeamsOption);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      var response = await http.post(url, headers: headers);
+      print(response.body);
+      Global.teams = Teams.fromJson(jsonDecode(response.body));
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+
+  static Future<http.StreamedResponse> addYuvak({
+    BuildContext? context,
+    bool? isImg,
+    String? image,
+    String? selectedEdu,
+    String? name,
+    String? fname,
+    String? sname,
+    String? dob,
+    String? phone,
+    String? address,
+    String? city,
+    String? pincode,
+    String? state,
+    String? country,
+    String? remark,
+    String? eduremark,
+    String? date,
+    String? tid,
+    String? kkId,
+    String? kkLevel,
+  }) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.addYuvak);
+      var request = await http.MultipartRequest('POST', url);
+      if (isImg.toString() == "true") {
+        var img = await http.MultipartFile.fromPath("image", image!);
+
+        request.files.add(img);
+      }
+
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      request.headers.addAll(headers);
+
+      request.fields["isImage"] = isImg.toString();
+      request.fields["name"] = name.toString();
+      request.fields["fname"] = fname.toString();
+      request.fields["surname"] = sname.toString();
+      request.fields["dob"] = dob.toString();
+      request.fields["mobile"] = phone.toString();
+      request.fields["tid"] = tid.toString();
+      request.fields["kk_level"] =
+          (int.parse(kkLevel.toString()) + 1).toString();
+      request.fields["kk_id"] = kkId.toString();
+      request.fields["eid"] = selectedEdu.toString();
+      request.fields["address"] = address.toString();
+      request.fields["city"] = city.toString();
+      request.fields["state"] = state.toString();
+      request.fields["pincode"] = pincode.toString();
+      request.fields["country"] = country.toString();
+
+      print(request.fields);
+
+      http.StreamedResponse res = await request.send();
+      EasyLoading.dismiss();
+      return res;
+    } catch (e) {
+      http.StreamedResponse? res;
+      log(e.toString());
+      EasyLoading.dismiss();
+      return res!;
+    }
+  }
+
+  static Future<http.StreamedResponse> updateYuvak({
+    BuildContext? context,
+    bool? isImg,
+    String? image,
+    String? selectedEdu,
+    String? name,
+    String? fname,
+    String? sname,
+    String? dob,
+    String? phone,
+    String? address,
+    String? city,
+    String? pincode,
+    String? state,
+    String? country,
+    String? remark,
+    String? eduremark,
+    String? date,
+    String? tid,
+    String? kkId,
+    String? aid,
+    String? yid,
+    String? kkLevel,
+  }) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.updateYuvak);
+      var request = await http.MultipartRequest('POST', url);
+      if (isImg.toString() == "true") {
+        var img = await http.MultipartFile.fromPath("image", image!);
+
+        request.files.add(img);
+      }
+
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      request.headers.addAll(headers);
+
+      request.fields["isImage"] = isImg.toString();
+      request.fields["name"] = name.toString();
+      request.fields["fname"] = fname.toString();
+      request.fields["surname"] = sname.toString();
+      request.fields["dob"] = dob.toString();
+      request.fields["mobile"] = phone.toString();
+      request.fields["tid"] = tid.toString();
+      request.fields["kk_level"] =
+          (int.parse(kkLevel.toString()) + 1).toString();
+      request.fields["kk_id"] = kkId.toString();
+      request.fields["eid"] = selectedEdu.toString();
+      request.fields["address"] = address.toString();
+      request.fields["city"] = city.toString();
+      request.fields["state"] = state.toString();
+      request.fields["pincode"] = pincode.toString();
+      request.fields["country"] = country.toString();
+      request.fields["aid"] = aid.toString();
+      request.fields["yid"] = yid.toString();
+
+      print(request.fields);
+
+      http.StreamedResponse res = await request.send();
+      EasyLoading.dismiss();
+      return res;
+    } catch (e) {
+      http.StreamedResponse? res;
+      log(e.toString());
+      EasyLoading.dismiss();
+      return res!;
+    }
+  }
+
+  static Future<void> addNewRemark(
+      {BuildContext? context,
+      String? remark,
+      String? yid,
+      String? sid,
+      String? remarkType}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.addRemarks);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "remark": remark.toString(),
+        "yid": yid.toString(),
+        "rel": remarkType.toString(),
+        "sid": sid.toString(),
+      };
+      var response =
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      EasyLoading.dismiss();
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+
+
+  static Future<void> updateRemark(
+      {BuildContext? context,
+        String? remark,
+        String? rid,
+        String? remarkType}) async {
+    try {
+      print("sssssssssssssssss");
+      EasyLoading.show();
+      var url = Uri.parse(Global.updateRemarks);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "remark": remark.toString(),
+        "rid": rid.toString(),
+        "rel": remarkType.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      EasyLoading.dismiss();
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+  static Future<Remark> getRemarkByYuvak(
+      {BuildContext? context, String? yid}) async {
+    try {
+      var url = Uri.parse(Global.getRemarkByYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "yid": yid.toString(),
+      };
+      var response =
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      Remark remark = Remark.fromJson(jsonDecode(response.body));
+
+      if (remark.error == false) {
+        return remark;
+      } else {
+        return Remark();
+      }
+    } catch (e) {
+      log(e.toString());
+      return Remark();
+    }
+  }
+
+  static Future<Yuvak> getOnlyKK({BuildContext? context, String? yid}) async {
+    try {
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getOnlyKK);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      var response =
+          await http.post(url, headers: headers);
+
+      Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
+
+      if (data.error == false) {
+        return data;
+      } else {
+        return Yuvak();
+      }
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log(e.toString());
+      return Yuvak();
+    }
+  }
+
+  static Future<void> changeTeam(
+      {BuildContext? context, String? old_kk, String? new_kk}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.changeTeam);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "old_kk": old_kk.toString(),
+        "new_kk": new_kk.toString(),
+      };
+
+      print(payload);
+      var response =
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+
+      EasyLoading.dismiss();
+
+      print(response.body);
+
+      if (jsonDecode(response.body)['error'] == false) {
+        Navigator.pushReplacement(
+            context!,
+            CupertinoPageRoute(
+              builder: (context) => SplashScreen(),
+            ));
+      } else {
+        EasyLoading.showError("Contact to admin.");
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+
+
+  static Future<void> updateLocation(
+        String? yid,
+        String? longitude,
+        String? latitude) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.updateLongLate);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+
+      Map<String, String> payload = {
+        "yid": yid.toString(),
+        "longi": longitude.toString(),
+        "lat": latitude.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      EasyLoading.dismiss();
+      EasyLoading.showSuccess("Location Updated.");
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+
+
+  static Future<bool> changePassword(
+      {BuildContext? context, String? yid,String? password}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.changePassword);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "yid": yid.toString(),
+        "password": password.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      EasyLoading.dismiss();
+      if (jsonDecode(response.body)['error'] == false) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+      return false;
+    }
+  }
+
+  static Future<bool> createSabha(
+      {BuildContext? context, String? kk_id,String? title,String? date,String? time,String? isSabha}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.addSabha);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "date": date.toString(),
+        "kk_id": kk_id.toString(),
+        "title": title.toString(),
+        "time": time.toString(),
+        "isSabha": isSabha.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      EasyLoading.dismiss();
+      if (jsonDecode(response.body)['error'] == false) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+      return false;
+    }
+  }
+
+
+  static Future<bool> updateSabha(
+      {BuildContext? context, String? sid,String? title,String? date,String? time,String? isSabha}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.updateSabha);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "date": date.toString(),
+        "sid": sid.toString(),
+        "title": title.toString(),
+        "time": time.toString(),
+        "isSabha": isSabha.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      EasyLoading.dismiss();
+      if (jsonDecode(response.body)['error'] == false) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+      return false;
+    }
+  }
+
+  static Future<Sabha> getSabhaByKK({BuildContext? context, String? kkId}) async {
+    try {
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getSabhaByKK);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      Map<String, String> payload = {
+        "kk_id": kkId.toString(),
+
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+
+      Sabha data = Sabha.fromJson(jsonDecode(response.body));
+
+      if (data.error == false) {
+        return data;
+      } else {
+        return Sabha();
+      }
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log(e.toString());
+      return Sabha();
+    }
+  }
+
+
+  static Future<Yuvak> getAttYuvak(
+      {BuildContext? context,
+        String? kk_level,
+        String? tid,
+        String? sid,
+        String? kk_id}) async {
+    try {
+      print(kk_id);
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getAttYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_level": kk_level.toString(),
+        "kk_id": kk_id.toString(),
+        "tid": tid.toString(),
+        "sid": sid.toString(),
+      };
+
+      print(payload);
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
+      // EasyLoading.dismiss();
+      if (data.error == false) {
+        return data;
+      } else {
+        return Yuvak();
+      }
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log(e.toString());
+      return Yuvak();
+    }
+  }
+
+  static Future<void> updateAtt(
+      {BuildContext? context,
+        String? sid,
+        String? yid,
+        String? status}) async {
+    try {
+      print("sssssssssssssssss");
+      EasyLoading.show();
+      var url = Uri.parse(Global.updateAtt);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "sid": sid.toString(),
+        "yid": yid.toString(),
+        "status": status.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      EasyLoading.dismiss();
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+
+
+  static Future<Alerts> getAltersByKK(
+      {BuildContext? context,
+        String? kk_id,
+      }) async {
+    try {
+      print(kk_id);
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getAltersByKK);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_id": kk_id.toString(),
+      };
+
+      print(payload);
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      Alerts data = Alerts.fromJson(jsonDecode(response.body));
+
+      if (data.error == false) {
+        return data;
+      } else {
+        return Alerts();
+      }
+    } catch (e) {
+
+      log(e.toString());
+      return Alerts();
+    }
+  }
+
+
+  static Future<BirthDay> getUpcomingBday(
+      {BuildContext? context,
+        String? kk_id,
+        String? kk_level,
+        String? tid,
+      }) async {
+    try {
+      print(kk_id);
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getUpcomingBday);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_id": kk_id.toString(),
+        "kk_level": kk_level.toString(),
+        "tid": tid.toString(),
+      };
+
+    //  print(payload);
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print("Birth "+response.body);
+      BirthDay data = BirthDay.fromJson(jsonDecode(response.body));
+
+      if (data.error == false) {
+        return data;
+      } else {
+        return BirthDay();
+      }
+    } catch (e) {
+
+      log(e.toString());
+      return BirthDay();
+    }
+  }
+
+
+  static Future<Conditions> getConditons() async {
+    try {
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getConditons);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      var response =
+      await http.post(url, headers: headers);
+
+      Conditions data = Conditions.fromJson(jsonDecode(response.body));
+      Global.conditions = data;
+      if (data.error == false) {
+        return data;
+      } else {
+        return Conditions();
+      }
+    } catch (e) {
+      log(e.toString());
+      return Conditions();
+    }
+  }
+
+
+
+  static Future<void> sendAllNotification(
+      {BuildContext? context,
+        String? title,
+        String? body,
+        String? topic}) async {
+    try {
+
+      EasyLoading.show();
+      var url = Uri.parse(Global.sendAllNotification);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "title": title.toString(),
+        "subtitle": body.toString(),
+        "topic": topic.toString(),
+      };
+
+
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      EasyLoading.showSuccess("Message sent successfully.");
+
+      EasyLoading.dismiss();
+    } catch (e) {
+       EasyLoading.dismiss();
+      log(e.toString());
+    }
+  }
+}

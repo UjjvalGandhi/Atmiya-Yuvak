@@ -1,0 +1,189 @@
+class Yuvak {
+  bool? error;
+  int? totalCount;
+  int? totalRegular;
+  int? totalIrregular;
+  List<Data>? data;
+
+  Yuvak(
+      {this.error,
+        this.totalCount,
+        this.totalRegular,
+        this.totalIrregular,
+        this.data});
+
+  Yuvak.fromJson(Map<String, dynamic> json) {
+    error = json['error'];
+    totalCount = json['totalCount'];
+    totalRegular = json['totalRegular'];
+    totalIrregular = json['totalIrregular'];
+    if (json['data'] != null) {
+      data = <Data>[];
+      json['data'].forEach((v) {
+        data!.add(new Data.fromJson(v));
+      });
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['error'] = this.error;
+    data['totalCount'] = this.totalCount;
+    data['totalRegular'] = this.totalRegular;
+    data['totalIrregular'] = this.totalIrregular;
+    if (this.data != null) {
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
+class Data {
+  int? yid;
+  String? name;
+  String? fname;
+  String? surname;
+  String? dob;
+  String? mobile;
+  int? aid;
+  int? fid;
+  int? mid;
+  int? tid;
+  int? kkLevel;
+  int? kkId;
+  int? isLogin;
+  int? eid;
+  String? cdt;
+  String? password;
+  String? img;
+  String? longi;
+  String? lat;
+  int? isDeleted;
+  int? gid;
+  String? tname;
+  String? address;
+  String? city;
+  String? state;
+  String? pincode;
+  String? country;
+  String? sabhaSta;
+  String? sabhaMsg;
+  int? totalSubYuvak;
+  int? subRegular;
+  int? subIrregular;
+  int? status;
+  String? remark;
+
+  Data(
+      {this.yid,
+        this.name,
+        this.fname,
+        this.surname,
+        this.dob,
+        this.mobile,
+        this.aid,
+        this.fid,
+        this.mid,
+        this.tid,
+        this.kkLevel,
+        this.kkId,
+        this.isLogin,
+        this.eid,
+        this.cdt,
+        this.password,
+        this.img,
+        this.longi,
+        this.lat,
+        this.isDeleted,
+        this.gid,
+        this.tname,
+        this.address,
+        this.city,
+        this.state,
+        this.pincode,
+        this.country,
+        this.sabhaSta,
+        this.sabhaMsg,
+        this.totalSubYuvak,
+        this.subRegular,
+        this.subIrregular,
+        this.status,
+        this.remark,
+      });
+
+  Data.fromJson(Map<String, dynamic> json) {
+    yid = json['yid'];
+    name = json['name'];
+    fname = json['fname'];
+    surname = json['surname'];
+    dob = json['dob'];
+    mobile = json['mobile'];
+    aid = json['aid'];
+    fid = json['fid'];
+    mid = json['mid'];
+    tid = json['tid'];
+    kkLevel = json['kk_level'];
+    kkId = json['kk_id'];
+    isLogin = json['isLogin'];
+    eid = json['eid'];
+    cdt = json['cdt'];
+    password = json['password'];
+    img = json['img'];
+    longi = json['longi'];
+    lat = json['lat'];
+    isDeleted = json['isDeleted'];
+    gid = json['gid'];
+    tname = json['tname'];
+    address = json['address'];
+    city = json['city'];
+    state = json['state'];
+    pincode = json['pincode'];
+    country = json['country'];
+    sabhaSta = json['sabhaSta'];
+    sabhaMsg = json['sabhaMsg'];
+    totalSubYuvak = json['totalSubYuvak'];
+    subRegular = json['subRegular'];
+    subIrregular = json['subIrregular'];
+    status = json['status'];
+    remark = json['remark'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['yid'] = this.yid;
+    data['name'] = this.name;
+    data['fname'] = this.fname;
+    data['surname'] = this.surname;
+    data['dob'] = this.dob;
+    data['mobile'] = this.mobile;
+    data['aid'] = this.aid;
+    data['fid'] = this.fid;
+    data['mid'] = this.mid;
+    data['tid'] = this.tid;
+    data['kk_level'] = this.kkLevel;
+    data['kk_id'] = this.kkId;
+    data['isLogin'] = this.isLogin;
+    data['eid'] = this.eid;
+    data['cdt'] = this.cdt;
+    data['password'] = this.password;
+    data['img'] = this.img;
+    data['longi'] = this.longi;
+    data['lat'] = this.lat;
+    data['isDeleted'] = this.isDeleted;
+    data['gid'] = this.gid;
+    data['tname'] = this.tname;
+    data['address'] = this.address;
+    data['city'] = this.city;
+    data['state'] = this.state;
+    data['pincode'] = this.pincode;
+    data['country'] = this.country;
+    data['sabhaSta'] = this.sabhaSta;
+    data['sabhaMsg'] = this.sabhaMsg;
+    data['totalSubYuvak'] = this.totalSubYuvak;
+    data['subRegular'] = this.subRegular;
+    data['subIrregular'] = this.subIrregular;
+    data['status'] = this.status;
+    data['remark'] = this.remark;
+    return data;
+  }
+}
