@@ -5,9 +5,11 @@ import 'package:atmiyayuvak/Model/Alerts.dart';
 import 'package:atmiyayuvak/Model/BirthDay.dart';
 import 'package:atmiyayuvak/Model/Conditions.dart';
 import 'package:atmiyayuvak/Model/Edu.dart';
+import 'package:atmiyayuvak/Model/KKTask.dart';
 import 'package:atmiyayuvak/Model/LoginData.dart';
 import 'package:atmiyayuvak/Model/Remark.dart';
 import 'package:atmiyayuvak/Model/Sabha.dart';
+import 'package:atmiyayuvak/Model/Tasks.dart';
 import 'package:atmiyayuvak/Model/Teams.dart';
 import 'package:atmiyayuvak/Model/Yuvak.dart';
 import 'package:atmiyayuvak/Splash/splash_screen.dart';
@@ -272,6 +274,7 @@ class Services {
       String? remark,
       String? yid,
       String? sid,
+      String? taskid,
       String? remarkType}) async {
     try {
       EasyLoading.show();
@@ -286,6 +289,7 @@ class Services {
         "yid": yid.toString(),
         "rel": remarkType.toString(),
         "sid": sid.toString(),
+        "taskid": taskid.toString(),
       };
       var response =
           await http.post(url, headers: headers, body: jsonEncode(payload));
@@ -781,6 +785,139 @@ class Services {
     } catch (e) {
        EasyLoading.dismiss();
       log(e.toString());
+    }
+  }
+
+
+
+  static Future<bool> addNewTaskByYuvak(
+      {BuildContext? context, String? yid,String? lastDate,String? title}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.addNewTaskByYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "yid": yid.toString(),
+        "lastdate": lastDate.toString(),
+        "title": title.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      EasyLoading.dismiss();
+      if (jsonDecode(response.body)['error'] == false) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+      return false;
+    }
+  }
+
+
+  static Future<bool> updateTaskByYuvak(
+      {BuildContext? context, String? taskid,String? lastDate,String? title,String? isComp}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.updateTaskByYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "taskid": taskid.toString(),
+        "lastdate": lastDate.toString(),
+        "title": title.toString(),
+        "isComp": isComp.toString(),
+      };
+      print(payload.toString());
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      EasyLoading.dismiss();
+      if (jsonDecode(response.body)['error'] == false) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+      return false;
+    }
+  }
+
+
+  static Future<Tasks> getAllTaskByYuvak(
+      {BuildContext? context, String? yid}) async {
+    try {
+    //  EasyLoading.show();
+      var url = Uri.parse(Global.getAllTaskByYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "yid": yid.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+     // print(response.body);
+
+      Tasks data = Tasks.fromJson(jsonDecode(response.body));
+      if (data.error == false) {
+        return data;
+      } else {
+        return Tasks();
+      }
+    } catch (e) {
+      //EasyLoading.dismiss();
+      log(e.toString());
+      return Tasks();
+    }
+  }
+
+  static Future<KKTask> getAllTaskByKK(
+      {BuildContext? context, String? kk_id, String? kk_level, String? tid}) async {
+    try {
+      //  EasyLoading.show();
+      var url = Uri.parse(Global.getAllTaskByKK);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_id": kk_id.toString(),
+        "kk_level": kk_level.toString(),
+        "tid": tid.toString(),
+      };
+
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+       print(response.body);
+
+      KKTask data = KKTask.fromJson(jsonDecode(response.body));
+      if (data.error == false) {
+        return data;
+      } else {
+        return KKTask();
+      }
+    } catch (e) {
+      //EasyLoading.dismiss();
+      log(e.toString());
+      return KKTask();
     }
   }
 }

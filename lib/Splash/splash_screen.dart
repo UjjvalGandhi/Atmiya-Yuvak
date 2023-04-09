@@ -20,7 +20,6 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-
 class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   var _visible = true;
@@ -36,48 +35,136 @@ class _SplashScreenState extends State<SplashScreen>
   void navigationPage() async {
     //await Preferences.getLoginData();
     print(Preferences.token);
-    if(Preferences.token.toString() != "null" && Preferences.token != "0"){
-
-      getAfterLoginData();
-      Navigator.pushReplacement(context,
-          CupertinoPageRoute(builder: (BuildContext context) => MyNevBar()));
-    }
-    else{
-      Navigator.pushReplacement(context,
-          CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
-    }
-  }
-
-  getData()async{
-    await Preferences.getLoginData();
-  }
-  getAfterLoginData()async{
-    await Preferences.getLoginData();
 
     await Services.getConditons().then((value) async {
-
       final info = await PackageInfo.fromPlatform();
 
-      if(Platform.isAndroid && (int.parse(info.buildNumber.toString()) != int.parse(value.data!.androidVersion.toString()))){
-        EasyLoading.showInfo("Please App Update !!",
-            duration: Duration(seconds: 99999));
+      if (Preferences.token.toString() != "null" && Preferences.token != "0") {
+        getAfterLoginData();
 
-        Future.delayed(const Duration(seconds: 5), () {
-          exit(0);
-        });
+        if (Platform.isAndroid &&
+            (int.parse(info.buildNumber.toString()) !=
+                int.parse(value.data!.androidVersion.toString()))) {
+
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (context) => AlertDialog(
+
+              shape: Global.cardBorder,
+              alignment: Alignment.center,
+              actionsAlignment: MainAxisAlignment.spaceEvenly,
+              title: Text(
+                "New App Version is available.\n\nPlease App Update first.",
+                style: TextStyle(fontSize: 16),
+                textAlign: TextAlign.center,
+              ),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: InkWell(
+                    onTap: () async {
+                      await launchInBrowser(value.data!.androidUrl.toString());
+                    },
+                    child: Text(
+                      "Yes",
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.green,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: InkWell(
+                    onTap: () {
+                      exit(0);
+                    },
+                    child: Text(
+                      "No",
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.red,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        } else if (Platform.isIOS &&
+            (int.parse(info.buildNumber.toString()) !=
+                int.parse(value.data!.iosVersion.toString()))) {
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (context) => AlertDialog(
+
+              shape: Global.cardBorder,
+              alignment: Alignment.center,
+              actionsAlignment: MainAxisAlignment.spaceEvenly,
+              title: Text(
+                "New App Version is available.\n\nPlease App Update first.",
+                style: TextStyle(fontSize: 16),
+                textAlign: TextAlign.center,
+              ),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: InkWell(
+                    onTap: () async {
+                      await launchInBrowser(value.data!.iosUrl.toString());
+                    },
+                    child: Text(
+                      "Yes",
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.green,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: InkWell(
+                    onTap: () {
+                      exit(0);
+                    },
+                    child: Text(
+                      "No",
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.red,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }else{
+          Navigator.pushReplacement(context,
+              CupertinoPageRoute(builder: (BuildContext context) => MyNevBar()));
+        }
+
+      } else {
+        Navigator.pushReplacement(context,
+            CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
       }
-      else if(Platform.isIOS && (int.parse(info.buildNumber.toString()) != int.parse(value.data!.iosVersion.toString()))){
-        EasyLoading.showInfo("Please App Update !!",
-            duration: Duration(seconds: 99999));
-
-        Future.delayed(const Duration(seconds: 5), () {
-          exit(0);
-        });
-      }
-
-
 
     });
+
+  }
+
+  getData() async {
+    await Preferences.getLoginData();
+  }
+
+  getAfterLoginData() async {
+    await Preferences.getLoginData();
+
+
 
     await Services.getEduOptions();
     await Services.getTeamsOption();
@@ -85,16 +172,16 @@ class _SplashScreenState extends State<SplashScreen>
 
   @override
   void initState() {
-     startTime();
-     getData();
+    startTime();
+    getData();
     SystemChrome.setPreferredOrientations(
         [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
     animationController =
-    AnimationController(vsync: this, duration: Duration(seconds: 1))
-      ..forward();
+        AnimationController(vsync: this, duration: Duration(seconds: 1))
+          ..forward();
 
-    animation =  CurvedAnimation(
-        parent: animationController!, curve: Curves.easeOut);
+    animation =
+        CurvedAnimation(parent: animationController!, curve: Curves.easeOut);
 
     animation!.addListener(() => this.setState(() {}));
 
@@ -120,13 +207,13 @@ class _SplashScreenState extends State<SplashScreen>
     ].request();
 
     if (statuses[Permission.location]!.isDenied ||
-        statuses[Permission.notification]!.isDenied
-       // || statuses[Permission.contacts]!.isDenied ||
-       // statuses[Permission.phone]!.isDenied ||
-       // statuses[Permission.manageExternalStorage]!.isDenied ||
-       // statuses[Permission.storage]!.isDenied ||
-       // statuses[Permission.camera]!.isDenied
-    ){
+            statuses[Permission.notification]!.isDenied
+        // || statuses[Permission.contacts]!.isDenied ||
+        // statuses[Permission.phone]!.isDenied ||
+        // statuses[Permission.manageExternalStorage]!.isDenied ||
+        // statuses[Permission.storage]!.isDenied ||
+        // statuses[Permission.camera]!.isDenied
+        ) {
       EasyLoading.showToast("Any Permission Is Denied.",
           duration: Duration(seconds: 1));
 
@@ -143,29 +230,43 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body:  SafeArea(
+      body: SafeArea(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Flexible(
                 fit: FlexFit.tight,
-                flex: 1,child: Container(child:  Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 20.0),
-                  child: Text(Global.appName,style: TextStyle(fontSize: 22,letterSpacing: 3,color: Colors.deepOrange),),
-                ),)),
-             Flexible(
-               fit: FlexFit.tight,
-               flex: 5,
-               child: Center(
+                flex: 1,
+                child: Container(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 20.0),
+                    child: Text(
+                      Global.appName,
+                      style: TextStyle(
+                          fontSize: 22,
+                          letterSpacing: 3,
+                          color: Colors.deepOrange),
+                    ),
+                  ),
+                )),
+            Flexible(
+              fit: FlexFit.tight,
+              flex: 5,
+              child: Center(
                 child: Image.asset(Global.avd,
-                    width: animation!.value * 25 * SizeConfig.heightMultiplier!),
+                    width:
+                        animation!.value * 25 * SizeConfig.heightMultiplier!),
+              ),
             ),
-             ),
-
             Flexible(
                 fit: FlexFit.tight,
-                flex: 1,child: Container(child: CupertinoActivityIndicator(radius: 20,color: Colors.blueGrey,),))
-
+                flex: 1,
+                child: Container(
+                  child: CupertinoActivityIndicator(
+                    radius: 20,
+                    color: Colors.blueGrey,
+                  ),
+                ))
           ],
         ),
       ),

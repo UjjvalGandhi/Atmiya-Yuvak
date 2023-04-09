@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:atmiyayuvak/Model/Yuvak.dart';
 import 'package:atmiyayuvak/Remark/remark_screen.dart';
 import 'package:atmiyayuvak/Services/services.dart';
+import 'package:atmiyayuvak/Task/task_yuvak_screen.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
 import 'package:atmiyayuvak/Ui/widgets/drawer_screen.dart';
 import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
@@ -56,21 +57,20 @@ class _MyHomePageState extends State<YuvakHome> {
     super.initState();
   }
 
-  getData()async {
+  getData() async {
     await Services.getYuvakByTeam(
-        kk_level: widget.kk_level.toString(),
-        kk_id: widget.yid.toString(),
-        tid: widget.tid.toString()).then((value) {
-
-            setState(() {
-              totalCount = value.totalCount.toString();
-              totalRegular = value.totalRegular.toString();
-              totalIrregular = value.totalIrregular.toString();
-            });
-
-
+            kk_level: widget.kk_level.toString(),
+            kk_id: widget.yid.toString(),
+            tid: widget.tid.toString())
+        .then((value) {
+      setState(() {
+        totalCount = value.totalCount.toString();
+        totalRegular = value.totalRegular.toString();
+        totalIrregular = value.totalIrregular.toString();
+      });
     });
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -158,39 +158,41 @@ class _MyHomePageState extends State<YuvakHome> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          Flexible(child:  Text(
-                           totalCount.toString()
-                                .padLeft(2, "0"),
-                            style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.blue,
-                                fontWeight: FontWeight.bold),
-                          ),),
-
+                          Flexible(
+                            child: Text(
+                              totalCount.toString().padLeft(2, "0"),
+                              style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.blue,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
                           Flexible(child: Text("|")),
-                          Flexible(child: Text(
-                            totalRegular .toString()
-                                .toString()
-                                .padLeft(2, "0"),
-                            style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.green,
-                                fontWeight:
-                                FontWeight.bold),
-                          ),),
-
+                          Flexible(
+                            child: Text(
+                              totalRegular
+                                  .toString()
+                                  .toString()
+                                  .padLeft(2, "0"),
+                              style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.green,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
                           Flexible(child: Text("|")),
-                          Flexible(child: Text(
-                              totalIrregular  .toString()
-                                .toString()
-                                .padLeft(2, "0"),
-                            style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.red,
-                                fontWeight:
-                                FontWeight.bold),
-                          ),),
-
+                          Flexible(
+                            child: Text(
+                              totalIrregular
+                                  .toString()
+                                  .toString()
+                                  .padLeft(2, "0"),
+                              style: TextStyle(
+                                  fontSize: 18,
+                                  color: Colors.red,
+                                  fontWeight: FontWeight.bold),
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -221,7 +223,6 @@ class _MyHomePageState extends State<YuvakHome> {
                       shrinkWrap: true,
                       itemCount: yuvak.data!.length,
                       itemBuilder: (context, index) {
-
                         return GestureDetector(
                           onTap: () async {
                             Navigator.push(
@@ -249,12 +250,14 @@ class _MyHomePageState extends State<YuvakHome> {
                                 padding: const EdgeInsets.all(8.0),
                                 child: Column(
                                   children: [
-
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
                                       children: [
-                                        if (yuvak.data![index].img.toString() == "")
+                                        if (yuvak.data![index].img.toString() ==
+                                            "")
                                           Flexible(
                                             fit: FlexFit.tight,
                                             flex: 2,
@@ -265,8 +268,10 @@ class _MyHomePageState extends State<YuvakHome> {
                                                   height: 90,
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(15),
-                                                    image: const DecorationImage(
+                                                        BorderRadius.circular(
+                                                            15),
+                                                    image:
+                                                        const DecorationImage(
                                                       fit: BoxFit.cover,
                                                       image: AssetImage(
                                                         Global.noImage,
@@ -277,7 +282,8 @@ class _MyHomePageState extends State<YuvakHome> {
                                               ],
                                             ),
                                           ),
-                                        if (yuvak.data![index].img.toString() != "")
+                                        if (yuvak.data![index].img.toString() !=
+                                            "")
                                           Flexible(
                                             fit: FlexFit.tight,
                                             flex: 2,
@@ -288,12 +294,14 @@ class _MyHomePageState extends State<YuvakHome> {
                                                   height: 90,
                                                   decoration: BoxDecoration(
                                                     borderRadius:
-                                                        BorderRadius.circular(15),
+                                                        BorderRadius.circular(
+                                                            15),
                                                     image: DecorationImage(
                                                       fit: BoxFit.cover,
                                                       image: NetworkImage(
                                                         Global.imgUrl +
-                                                            yuvak.data![index].img
+                                                            yuvak.data![index]
+                                                                .img
                                                                 .toString(),
                                                       ),
                                                     ),
@@ -319,7 +327,8 @@ class _MyHomePageState extends State<YuvakHome> {
                                                     yuvak.data![index].kkLevel
                                                                 .toString() ==
                                                             "2"
-                                                        ? yuvak.data![index].tname
+                                                        ? yuvak
+                                                            .data![index].tname
                                                             .toString()
                                                         : "${yuvak.data![index].name.toString()} ${yuvak.data![index].surname.toString()}",
                                                     style: yuvak.data![index]
@@ -334,7 +343,8 @@ class _MyHomePageState extends State<YuvakHome> {
                                                             letterSpacing: 1)
                                                         : TextStyle(
                                                             fontSize: 16,
-                                                            color: Colors.black),
+                                                            color:
+                                                                Colors.black),
                                                   ),
                                                 ),
                                                 Text(
@@ -357,32 +367,50 @@ class _MyHomePageState extends State<YuvakHome> {
                                                           Navigator.push(
                                                               context,
                                                               CupertinoPageRoute(
-                                                                builder: (context) =>
-                                                                    RemarksScreen(
-                                                                  title: "Remarks",
+                                                                builder:
+                                                                    (context) =>
+                                                                        RemarksScreen(
+                                                                  title:
+                                                                      "Remarks",
                                                                   yuvak: yuvak
-                                                                      .data![index],
+                                                                          .data![
+                                                                      index],
                                                                 ),
                                                               ));
                                                         },
-                                                        padding: EdgeInsets.zero,
+                                                        padding:
+                                                            EdgeInsets.zero,
                                                         splashRadius: 20,
                                                         icon: const Icon(
                                                           Icons.history_edu,
-                                                          color: Colors.blueGrey,
+                                                          color:
+                                                              Colors.blueGrey,
                                                         ),
                                                       ),
                                                     ),
                                                     Flexible(
                                                       child: IconButton(
                                                         onPressed: () {
-
+                                                          Navigator.push(
+                                                            context,
+                                                            CupertinoPageRoute(
+                                                              builder: (BuildContext
+                                                                      context) =>
+                                                                  TaskYuvakScreen(
+                                                                    yid: yuvak.data![index].yid.toString(),
+                                                                title:
+                                                                    "${yuvak.data![index].name.toString()} ${yuvak.data![index].surname.toString()}'s Tasks",
+                                                              ),
+                                                            ),
+                                                          );
                                                         },
-                                                        padding: EdgeInsets.zero,
+                                                        padding:
+                                                            EdgeInsets.zero,
                                                         splashRadius: 20,
                                                         icon: const Icon(
                                                           Icons.add_task,
-                                                          color: Colors.deepOrange,
+                                                          color:
+                                                              Colors.deepOrange,
                                                         ),
                                                       ),
                                                     ),
@@ -396,15 +424,16 @@ class _MyHomePageState extends State<YuvakHome> {
                                                                           context) =>
                                                                       UpdateYuvakScreen(
                                                                         yuvak: yuvak
-                                                                                .data![
-                                                                            index],
+                                                                            .data![index],
                                                                         title:
                                                                             "${yuvak.data![index].name.toString()} ${yuvak.data![index].surname.toString()}",
                                                                       ))).then(
                                                               (value) =>
-                                                                  setState(() {}));
+                                                                  setState(
+                                                                      () {}));
                                                         },
-                                                        padding: EdgeInsets.zero,
+                                                        padding:
+                                                            EdgeInsets.zero,
                                                         splashRadius: 20,
                                                         icon: const Icon(
                                                           Icons.edit,
@@ -417,26 +446,31 @@ class _MyHomePageState extends State<YuvakHome> {
                                                         onPressed: () async {
                                                           showDialog(
                                                             context: context,
-                                                            builder: (context) =>
-                                                                AlertDialog(
-                                                              shape:
-                                                                  Global.cardBorder,
+                                                            builder:
+                                                                (context) =>
+                                                                    AlertDialog(
+                                                              shape: Global
+                                                                  .cardBorder,
                                                               alignment:
-                                                                  Alignment.center,
+                                                                  Alignment
+                                                                      .center,
                                                               actionsAlignment:
                                                                   MainAxisAlignment
                                                                       .spaceEvenly,
                                                               title: Text(
                                                                 "Are you sure calling to ${yuvak.data![index].name.toString()} ${yuvak.data![index].surname.toString()}?",
                                                                 style: TextStyle(
-                                                                    fontSize: 20),
+                                                                    fontSize:
+                                                                        20),
                                                               ),
                                                               actions: [
                                                                 Padding(
                                                                   padding:
                                                                       const EdgeInsets
-                                                                          .all(8.0),
-                                                                  child: InkWell(
+                                                                              .all(
+                                                                          8.0),
+                                                                  child:
+                                                                      InkWell(
                                                                     onTap:
                                                                         () async {
                                                                       await callNumber(yuvak
@@ -445,8 +479,7 @@ class _MyHomePageState extends State<YuvakHome> {
                                                                               .mobile
                                                                               .toString())
                                                                           .whenComplete(() =>
-                                                                              Navigator.pop(
-                                                                                  context));
+                                                                              Navigator.pop(context));
                                                                     },
                                                                     child: Text(
                                                                       "Yes",
@@ -456,16 +489,17 @@ class _MyHomePageState extends State<YuvakHome> {
                                                                           color: Colors
                                                                               .green,
                                                                           fontWeight:
-                                                                              FontWeight
-                                                                                  .bold),
+                                                                              FontWeight.bold),
                                                                     ),
                                                                   ),
                                                                 ),
                                                                 Padding(
                                                                   padding:
                                                                       const EdgeInsets
-                                                                          .all(8.0),
-                                                                  child: InkWell(
+                                                                              .all(
+                                                                          8.0),
+                                                                  child:
+                                                                      InkWell(
                                                                     onTap: () {
                                                                       Navigator.pop(
                                                                           context);
@@ -478,8 +512,7 @@ class _MyHomePageState extends State<YuvakHome> {
                                                                           color: Colors
                                                                               .red,
                                                                           fontWeight:
-                                                                              FontWeight
-                                                                                  .bold),
+                                                                              FontWeight.bold),
                                                                     ),
                                                                   ),
                                                                 ),
@@ -488,7 +521,8 @@ class _MyHomePageState extends State<YuvakHome> {
                                                           );
                                                         },
                                                         splashRadius: 20,
-                                                        padding: EdgeInsets.zero,
+                                                        padding:
+                                                            EdgeInsets.zero,
                                                         icon: const Icon(
                                                           Icons.call,
                                                           color: Colors.blue,
@@ -579,54 +613,57 @@ class _MyHomePageState extends State<YuvakHome> {
                                       ],
                                     ),
                                     if (int.parse(yuvak
-                                        .data![index].totalSubYuvak
-                                        .toString()) !=
+                                            .data![index].totalSubYuvak
+                                            .toString()) !=
                                         0)
-                                    SizedBox(height: 5,),
+                                      SizedBox(
+                                        height: 5,
+                                      ),
                                     if (int.parse(yuvak
-                                        .data![index].totalSubYuvak
-                                        .toString()) !=
+                                            .data![index].totalSubYuvak
+                                            .toString()) !=
                                         0)
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                      children: [
-                                        Flexible(child:  Text(
-                                          yuvak.data![index].totalSubYuvak
-                                              .toString()
-                                              .padLeft(2, "0"),
-                                          style: TextStyle(
-                                              fontSize: 18,
-                                              color: Colors.blue,
-                                              fontWeight: FontWeight.bold),
-                                        ),),
-
-                                        Flexible(child: Text("|")),
-                                        Flexible(child: Text(
-                                          yuvak
-                                              .data![index].subRegular
-                                              .toString()
-                                              .padLeft(2, "0"),
-                                          style: TextStyle(
-                                              fontSize: 18,
-                                              color: Colors.green,
-                                              fontWeight:
-                                              FontWeight.bold),
-                                        ),),
-                                        Flexible(child: Text("|")),
-                                        Flexible(child: Text(
-                                          yuvak
-                                              .data![index].subIrregular
-                                              .toString()
-                                              .padLeft(2, "0"),
-                                          style: TextStyle(
-                                              fontSize: 18,
-                                              color: Colors.red,
-                                              fontWeight:
-                                              FontWeight.bold),
-                                        ),),
-
-                                      ],
-                                    ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceAround,
+                                        children: [
+                                          Flexible(
+                                            child: Text(
+                                              yuvak.data![index].totalSubYuvak
+                                                  .toString()
+                                                  .padLeft(2, "0"),
+                                              style: TextStyle(
+                                                  fontSize: 18,
+                                                  color: Colors.blue,
+                                                  fontWeight: FontWeight.bold),
+                                            ),
+                                          ),
+                                          Flexible(child: Text("|")),
+                                          Flexible(
+                                            child: Text(
+                                              yuvak.data![index].subRegular
+                                                  .toString()
+                                                  .padLeft(2, "0"),
+                                              style: TextStyle(
+                                                  fontSize: 18,
+                                                  color: Colors.green,
+                                                  fontWeight: FontWeight.bold),
+                                            ),
+                                          ),
+                                          Flexible(child: Text("|")),
+                                          Flexible(
+                                            child: Text(
+                                              yuvak.data![index].subIrregular
+                                                  .toString()
+                                                  .padLeft(2, "0"),
+                                              style: TextStyle(
+                                                  fontSize: 18,
+                                                  color: Colors.red,
+                                                  fontWeight: FontWeight.bold),
+                                            ),
+                                          ),
+                                        ],
+                                      ),
                                   ],
                                 ),
                               ),

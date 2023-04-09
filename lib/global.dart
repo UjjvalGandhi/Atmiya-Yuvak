@@ -70,6 +70,10 @@ class Global {
   static const getUpcomingBday = baseUrl+"getUpcomingBday";
   static const getConditons = baseUrl+"getConditons";
   static const sendAllNotification = baseUrl+"sendAllNotification";
+  static const addNewTaskByYuvak = baseUrl+"addNewTaskByYuvak";
+  static const updateTaskByYuvak = baseUrl+"updateTaskByYuvak";
+  static const getAllTaskByYuvak = baseUrl+"getAllTaskByYuvak";
+  static const getAllTaskByKK = baseUrl+"getAllTaskByKK";
 }
 
 InputDecoration inputDecoration({String? labelText}) {

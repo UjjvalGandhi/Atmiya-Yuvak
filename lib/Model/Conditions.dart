@@ -26,6 +26,8 @@ class Data {
   int? minSabha;
   int? changeTeam;
   int? no;
+  String? androidUrl;
+  String? iosUrl;
 
   Data(
       {this.androidVersion,
@@ -33,7 +35,9 @@ class Data {
         this.maxSabha,
         this.minSabha,
         this.changeTeam,
-        this.no});
+        this.no,
+        this.androidUrl,
+        this.iosUrl});
 
   Data.fromJson(Map<String, dynamic> json) {
     androidVersion = json['android_version'];
@@ -42,6 +46,8 @@ class Data {
     minSabha = json['minSabha'];
     changeTeam = json['change_team'];
     no = json['no'];
+    androidUrl = json['android_url'];
+    iosUrl = json['ios_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -52,6 +58,8 @@ class Data {
     data['minSabha'] = this.minSabha;
     data['change_team'] = this.changeTeam;
     data['no'] = this.no;
+    data['android_url'] = this.androidUrl;
+    data['ios_url'] = this.iosUrl;
     return data;
   }
 }
