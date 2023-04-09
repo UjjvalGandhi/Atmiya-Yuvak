@@ -74,6 +74,7 @@ class Global {
   static const updateTaskByYuvak = baseUrl+"updateTaskByYuvak";
   static const getAllTaskByYuvak = baseUrl+"getAllTaskByYuvak";
   static const getAllTaskByKK = baseUrl+"getAllTaskByKK";
+  static const yuvakXlReport = baseUrl+"yuvakXlReport";
 }
 
 InputDecoration inputDecoration({String? labelText}) {

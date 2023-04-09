@@ -8,6 +8,7 @@ import 'package:atmiyayuvak/Model/Edu.dart';
 import 'package:atmiyayuvak/Model/KKTask.dart';
 import 'package:atmiyayuvak/Model/LoginData.dart';
 import 'package:atmiyayuvak/Model/Remark.dart';
+import 'package:atmiyayuvak/Model/Report.dart';
 import 'package:atmiyayuvak/Model/Sabha.dart';
 import 'package:atmiyayuvak/Model/Tasks.dart';
 import 'package:atmiyayuvak/Model/Teams.dart';
@@ -614,12 +615,12 @@ class Services {
       if (data.error == false) {
         return data;
       } else {
-        return Yuvak();
+        return Yuvak(data: [],error: null,totalRegular: 0,totalIrregular: 0,totalCount: 0);
       }
     } catch (e) {
       // EasyLoading.dismiss();
       log(e.toString());
-      return Yuvak();
+      return Yuvak(data: [],error: null,totalRegular: 0,totalIrregular: 0,totalCount: 0);
     }
   }
 
@@ -918,6 +919,42 @@ class Services {
       //EasyLoading.dismiss();
       log(e.toString());
       return KKTask();
+    }
+  }
+
+
+  static Future<Report> yuvakXlReport(
+      {BuildContext? context, String? kk_id, String? kk_level, String? tid}) async {
+    try {
+       EasyLoading.show();
+      var url = Uri.parse(Global.yuvakXlReport);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_id": kk_id.toString(),
+        "kk_level": kk_level.toString(),
+        "tid": tid.toString(),
+      };
+
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      Report data = Report.fromJson(jsonDecode(response.body));
+      if (data.error == false) {
+        EasyLoading.dismiss();
+        return data;
+      } else {
+        EasyLoading.dismiss();
+        return Report();
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+      return Report();
     }
   }
 }

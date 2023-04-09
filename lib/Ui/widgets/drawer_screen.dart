@@ -1,4 +1,5 @@
 import 'package:atmiyayuvak/Auth/change_password.dart';
+import 'package:atmiyayuvak/Report/report_screen.dart';
 import 'package:atmiyayuvak/Splash/splash_screen.dart';
 import 'package:atmiyayuvak/broadcast/broadcast_message.dart';
 import 'package:atmiyayuvak/global.dart';
@@ -22,6 +23,8 @@ class DrawerWidget extends StatelessWidget {
             ),
             if (Preferences.img.toString() == "")
               Flexible(
+                flex: 2,
+                fit: FlexFit.tight,
                 child: Card(
                   shape: Global.cardBorder,
                   shadowColor: Global.shadowColor,
@@ -43,6 +46,8 @@ class DrawerWidget extends StatelessWidget {
               ),
             if (Preferences.img.toString() != "")
               Flexible(
+                flex: 2,
+                fit: FlexFit.tight,
                 child: Card(
                   shape: Global.cardBorder,
                   shadowColor: Global.shadowColor,
@@ -66,6 +71,8 @@ class DrawerWidget extends StatelessWidget {
               height: 10,
             ),
             Flexible(
+              flex: 1,
+              fit: FlexFit.loose,
               child: Container(
                 child: Text(
                   "${Preferences.name.toString()} ${Preferences.surname.toString()}",
@@ -77,6 +84,8 @@ class DrawerWidget extends StatelessWidget {
               height: 5,
             ),
             Flexible(
+              flex: 1,
+              fit: FlexFit.loose,
               child: Container(
                 child: Text(
                   "${Preferences.mobile.toString()}",
@@ -108,6 +117,26 @@ class DrawerWidget extends StatelessWidget {
                   ),
                   title: Text(
                     "Search Other Yuvak",
+                    style: TextStyle(letterSpacing: 1),
+                  ),
+                ),
+
+                ListTile(
+                  shape: Global.cardBorder,
+                  onTap: () {
+                    Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => ReportHomeScreen(),
+                        ));
+                  },
+                  minLeadingWidth: 0,
+                  leading: Icon(
+                    Icons.history_edu,
+                    color: Colors.green,
+                  ),
+                  title: Text(
+                    "Download Report",
                     style: TextStyle(letterSpacing: 1),
                   ),
                 ),

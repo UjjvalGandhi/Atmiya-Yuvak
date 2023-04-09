@@ -3,6 +3,10 @@ class Yuvak {
   int? totalCount= 0;
   int? totalRegular = 0;
   int? totalIrregular = 0;
+  int? totalAtt = 0;
+  int? p = 0;
+  int? ab = 0;
+  int? un = 0;
   List<Data>? data;
 
   Yuvak(
@@ -17,6 +21,10 @@ class Yuvak {
     totalCount = json['totalCount'];
     totalRegular = json['totalRegular'];
     totalIrregular = json['totalIrregular'];
+    totalAtt = json['totalAtt'];
+    p = json['P'];
+    ab = json['Ab'];
+    un = json['Un'];
     if (json['data'] != null) {
       data = <Data>[];
       json['data'].forEach((v) {
@@ -31,6 +39,10 @@ class Yuvak {
     data['totalCount'] = this.totalCount;
     data['totalRegular'] = this.totalRegular;
     data['totalIrregular'] = this.totalIrregular;
+    data['totalAtt'] = this.totalAtt;
+    data['P'] = this.p;
+    data['Ab'] = this.ab;
+    data['Un'] = this.un;
     if (this.data != null) {
       data['data'] = this.data!.map((v) => v.toJson()).toList();
     }
@@ -73,7 +85,14 @@ class Data {
   int? subIrregular;
   int? status;
   String? remark;
-
+  int? stotal;
+  int? sP;
+  int? sAb;
+  int? sUn;
+  int? total;
+  int? p;
+  int? ab;
+  int? un;
   Data(
       {this.yid,
         this.name,
@@ -109,6 +128,14 @@ class Data {
         this.subIrregular,
         this.status,
         this.remark,
+  this.stotal,
+  this.sP,
+  this.sAb,
+  this.sUn,
+  this.total,
+  this.p,
+  this.ab,
+  this.un
       });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -146,6 +173,14 @@ class Data {
     subIrregular = json['subIrregular'];
     status = json['status'];
     remark = json['remark'];
+    stotal = json['stotal'];
+    sP = json['sP'];
+    sAb = json['sAb'];
+    sUn = json['sUn'];
+    total = json['total'];
+    p = json['P'];
+    ab = json['Ab'];
+    un = json['Un'];
   }
 
   Map<String, dynamic> toJson() {
@@ -184,6 +219,14 @@ class Data {
     data['subIrregular'] = this.subIrregular;
     data['status'] = this.status;
     data['remark'] = this.remark;
+    data['stotal'] = this.stotal;
+    data['sP'] = this.sP;
+    data['sAb'] = this.sAb;
+    data['sUn'] = this.sUn;
+    data['total'] = this.total;
+    data['P'] = this.p;
+    data['Ab'] = this.ab;
+    data['Un'] = this.un;
     return data;
   }
 }

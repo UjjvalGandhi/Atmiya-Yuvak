@@ -32,6 +32,11 @@ class Data {
   String? time;
   int? isSabha;
   int? isDeleted;
+  String? cdt;
+  int? present;
+  int? absent;
+  int? undefine;
+  int? totalYuvak;
 
   Data(
       {this.sid,
@@ -40,7 +45,12 @@ class Data {
         this.date,
         this.time,
         this.isSabha,
-        this.isDeleted});
+        this.isDeleted,
+        this.cdt,
+        this.present,
+        this.absent,
+        this.totalYuvak,
+        this.undefine});
 
   Data.fromJson(Map<String, dynamic> json) {
     sid = json['sid'];
@@ -50,6 +60,11 @@ class Data {
     time = json['time'];
     isSabha = json['isSabha'];
     isDeleted = json['isDeleted'];
+    cdt = json['cdt'];
+    present = json['present'];
+    absent = json['absent'];
+    undefine = json['undefine'];
+    totalYuvak = json['totalYuvak'];
   }
 
   Map<String, dynamic> toJson() {
@@ -61,6 +76,11 @@ class Data {
     data['time'] = this.time;
     data['isSabha'] = this.isSabha;
     data['isDeleted'] = this.isDeleted;
+    data['cdt'] = this.cdt;
+    data['present'] = this.present;
+    data['absent'] = this.absent;
+    data['undefine'] = this.undefine;
+    data['totalYuvak'] = this.totalYuvak;
     return data;
   }
 }
