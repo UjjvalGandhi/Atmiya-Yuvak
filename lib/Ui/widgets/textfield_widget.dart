@@ -17,6 +17,7 @@ class TextFieldWidget extends StatelessWidget {
 
   final bool? obscureText;
   Function(dynamic value)? onSaved;
+  Function(dynamic value)? onChange;
 
   TextFieldWidget(
       {this.hintText,
@@ -27,12 +28,14 @@ class TextFieldWidget extends StatelessWidget {
       this.isPassword,
       this.isEmail,
       this.isPhone,
+      this.onChange,
       this.isFill,
       this.inputAction});
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      autofocus: false,
       textInputAction: inputAction,
       obscureText: obscureText!,
       cursorColor: Global.themeColor,
@@ -40,6 +43,7 @@ class TextFieldWidget extends StatelessWidget {
         fontSize: 14.0,
       ),
       decoration: InputDecoration(
+
         labelStyle: const TextStyle(color: Global.themeColor),
         focusColor: Global.themeColor,
         filled: isFill,
@@ -84,6 +88,7 @@ class TextFieldWidget extends StatelessWidget {
         return null;
       },
       onSaved: onSaved,
+      onChanged: onChange,
     );
   }
 }
