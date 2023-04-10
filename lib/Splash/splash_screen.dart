@@ -147,12 +147,10 @@ class _SplashScreenState extends State<SplashScreen>
           Navigator.pushReplacement(context,
               CupertinoPageRoute(builder: (BuildContext context) => MyNevBar()));
         }
-
       } else {
         Navigator.pushReplacement(context,
             CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
       }
-
     });
 
   }

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>611837879678-7i7nc6m455ri9d6el0klh1q7h4iti2pi.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.611837879678-7i7nc6m455ri9d6el0klh1q7h4iti2pi</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBDaXjJC87WWqqm57A0CJ6rBlT3JIT1Uk0</string>
+	<key>GCM_SENDER_ID</key>
+	<string>611837879678</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>org.avd.atmiyayuvak</string>
+	<key>PROJECT_ID</key>
+	<string>avdyuva-dadb4</string>
+	<key>STORAGE_BUCKET</key>
+	<string>avdyuva-dadb4.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:611837879678:ios:bfd412b2a3587f499f7f2f</string>
+	<key>DATABASE_URL</key>
+	<string>https://avdyuva-dadb4.firebaseio.com</string>
+</dict>
+</plist>
