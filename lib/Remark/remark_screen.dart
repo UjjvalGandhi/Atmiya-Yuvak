@@ -122,59 +122,66 @@ class _RemarksScreenState extends State<RemarksScreen> {
               ),
             IconButton(
               onPressed: () async {
-                showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    shape: Global.cardBorder,
-                    alignment: Alignment.center,
-                    actionsAlignment: MainAxisAlignment.spaceEvenly,
-                    title: Text(
-                      "Do you want to mark ${widget.yuvak!.name.toString()} ${widget.yuvak!.surname.toString()}'s location?",
-                      style: TextStyle(fontSize: 20),
-                    ),
-                    actions: [
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: InkWell(
-                          onTap: () async {
-                            EasyLoading.show();
-                            Position position =
-                                await Geolocator.getCurrentPosition(
-                                    desiredAccuracy: LocationAccuracy.high);
-                            EasyLoading.dismiss();
-                            await Services.updateLocation(
-                                    widget.yuvak!.yid.toString(),
-                                    position.longitude.toString(),
-                                    position.latitude.toString())
-                                .whenComplete(() => Navigator.pop(context));
-                          },
-                          child: Text(
-                            "     Yes    ",
-                            style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.green,
-                                fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: InkWell(
-                          onTap: () {
-                            Navigator.pop(context);
-                          },
-                          child: Text(
-                            "     No    ",
-                            style: TextStyle(
-                                fontSize: 18,
-                                color: Colors.red,
-                                fontWeight: FontWeight.bold),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
+                LocationPermission permission;
+                permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
+      showDialog(
+        context: context,
+        builder: (context) => AlertDialog(
+          shape: Global.cardBorder,
+          alignment: Alignment.center,
+          actionsAlignment: MainAxisAlignment.spaceEvenly,
+          title: Text(
+            "Do you want to mark ${widget.yuvak!.name.toString()} ${widget.yuvak!.surname.toString()}'s location?",
+            style: TextStyle(fontSize: 20),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: InkWell(
+                onTap: () async {
+                  EasyLoading.show();
+                  Position position =
+                  await Geolocator.getCurrentPosition(
+                      desiredAccuracy: LocationAccuracy.high);
+                  EasyLoading.dismiss();
+                  await Services.updateLocation(
+                      widget.yuvak!.yid.toString(),
+                      position.longitude.toString(),
+                      position.latitude.toString())
+                      .whenComplete(() => Navigator.pop(context));
+                },
+                child: Text(
+                  "     Yes    ",
+                  style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.green,
+                      fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: InkWell(
+                onTap: () {
+                  Navigator.pop(context);
+                },
+                child: Text(
+                  "     No    ",
+                  style: TextStyle(
+                      fontSize: 18,
+                      color: Colors.red,
+                      fontWeight: FontWeight.bold),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }else{
+      EasyLoading.showInfo("Please Accept Location Permission.");
+    }
+
               },
               splashRadius: 20,
               padding: EdgeInsets.zero,
