@@ -163,9 +163,6 @@ class _SplashScreenState extends State<SplashScreen>
 
   getAfterLoginData() async {
     await Preferences.getLoginData();
-
-
-
     await Services.getEduOptions();
     await Services.getTeamsOption();
   }

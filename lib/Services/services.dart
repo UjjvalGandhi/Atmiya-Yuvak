@@ -41,7 +41,8 @@ class Services {
       if (loginData.error == false) {
         await Preferences.setLoginData(loginData);
         await Preferences.getLoginData();
-        await Preferences.getLoginData();
+        await Services.getEduOptions();
+        await Services.getTeamsOption();
 
         await FirebaseMessaging.instance.subscribeToTopic('all');
         await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
