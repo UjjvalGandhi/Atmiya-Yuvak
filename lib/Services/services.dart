@@ -37,7 +37,7 @@ class Services {
           await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
       LoginData loginData = LoginData.fromJson(jsonDecode(response.body));
-      EasyLoading.dismiss();
+
       if (loginData.error == false) {
         await Preferences.setLoginData(loginData);
         await Preferences.getLoginData();
@@ -46,6 +46,7 @@ class Services {
 
         await FirebaseMessaging.instance.subscribeToTopic('all');
         await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
+        EasyLoading.dismiss();
         return true;
       } else {
         EasyLoading.showError("Invalid Mobile Number & Password.");
@@ -123,8 +124,8 @@ class Services {
         "Authorization": "Bearer ${Preferences.token}",
       };
       var response = await http.post(url, headers: headers);
-      print(response.body);
-      Global.teams = Teams.fromJson(jsonDecode(response.body));
+      print("ssssssssssssssssss  "+response.body);
+     // Global.teams = Teams.fromJson(jsonDecode(response.body));
     } catch (e) {
       // EasyLoading.dismiss();
       log(e.toString());

@@ -15,6 +15,7 @@ import 'package:atmiyayuvak/size_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:lottie/lottie.dart';
 
 class YuvakHome extends StatefulWidget {
@@ -148,6 +149,7 @@ class _MyHomePageState extends State<YuvakHome> {
           mini: true,
           onPressed: () {
             FocusManager.instance.primaryFocus?.unfocus();
+
             Navigator.push(
                 context,
                 CupertinoPageRoute(
@@ -298,7 +300,78 @@ class _MyHomePageState extends State<YuvakHome> {
 
   Widget showData(Data? yuvak){
     return GestureDetector(
+      onLongPress: (){
+        FocusManager.instance.primaryFocus?.unfocus();
+        showDialog(
+          context: context,
+          builder:
+              (context) =>
+              AlertDialog(
+                shape: Global
+                    .cardBorder,
+                alignment:
+                Alignment
+                    .center,
+                actionsAlignment:
+                MainAxisAlignment
+                    .spaceEvenly,
+                title: Text(
+                  "Do you want ${yuvak.name.toString()} ${yuvak.surname.toString()} to login??",
+                  style: TextStyle(
+                      fontSize:
+                      20),
+                ),
+                actions: [
+                  Padding(
+                    padding:
+                    const EdgeInsets
+                        .all(
+                        8.0),
+                    child:
+                    InkWell(
+                      onTap:
+                          () async {
 
+                      },
+                      child: Text(
+                        "Yes",
+                        style: TextStyle(
+                            fontSize:
+                            18,
+                            color: Colors
+                                .green,
+                            fontWeight:
+                            FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding:
+                    const EdgeInsets
+                        .all(
+                        8.0),
+                    child:
+                    InkWell(
+                      onTap: () {
+                        Navigator.pop(
+                            context);
+                      },
+                      child: Text(
+                        "No",
+                        style: TextStyle(
+                            fontSize:
+                            18,
+                            color: Colors
+                                .red,
+                            fontWeight:
+                            FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+        );
+      },
       onTap: () async {
         FocusManager.instance.primaryFocus?.unfocus();
         Navigator.push(

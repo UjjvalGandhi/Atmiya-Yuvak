@@ -33,7 +33,7 @@ class Global {
 
   //DropDown
   static Edu? edu;
-  static Teams? teams;
+  static Teams teams = Teams(error: true,data: []);
   static Conditions? conditions;
 
   //String
