@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'Model/LoginData.dart';
-
+import 'package:atmiyayuvak/Model/Yuvak.dart';
 class Preferences {
   static SharedPreferences? _preferences;
 
@@ -22,6 +22,7 @@ class Preferences {
   static String? eid;
   static String? token;
   static String? img;
+  static Data? data;
 
   static Future init() async {
     _preferences = await SharedPreferences.getInstance();
@@ -63,7 +64,10 @@ class Preferences {
     eid = await _preferences!.getString("eid");
     token = await _preferences!.getString("token");
     img = await _preferences!.getString("img");
+
+
   }
+
 
   static Future<void> setLogout() async {
 

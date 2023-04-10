@@ -125,7 +125,7 @@ class Services {
       };
       var response = await http.post(url, headers: headers);
       print("ssssssssssssssssss  "+response.body);
-     // Global.teams = Teams.fromJson(jsonDecode(response.body));
+      Global.teams = Teams.fromJson(jsonDecode(response.body));
     } catch (e) {
       // EasyLoading.dismiss();
       log(e.toString());
@@ -469,6 +469,36 @@ class Services {
       Map<String, String> payload = {
         "yid": yid.toString(),
         "password": password.toString(),
+      };
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      EasyLoading.dismiss();
+      if (jsonDecode(response.body)['error'] == false) {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+      return false;
+    }
+  }
+  static Future<bool> updateLogin(
+      {BuildContext? context, String? yid,String? status}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.updateLogin);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "yid": yid.toString(),
+        "status": status.toString(),
       };
       var response =
       await http.post(url, headers: headers, body: jsonEncode(payload));

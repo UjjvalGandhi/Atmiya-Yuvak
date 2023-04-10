@@ -331,10 +331,15 @@ class _MyHomePageState extends State<YuvakHome> {
                     InkWell(
                       onTap:
                           () async {
-
+                            Navigator.pop(context);
+                           await Services.updateLogin( yid: yuvak.yid.toString(),status: "1").then((value){
+                             if(value == true){
+                               EasyLoading.showSuccess("${yuvak.name.toString()} ${yuvak.surname.toString()}'s account is now activate.");
+                             }
+                           });
                       },
                       child: Text(
-                        "Yes",
+                        "Activate",
                         style: TextStyle(
                             fontSize:
                             18,
@@ -352,12 +357,16 @@ class _MyHomePageState extends State<YuvakHome> {
                         8.0),
                     child:
                     InkWell(
-                      onTap: () {
-                        Navigator.pop(
-                            context);
+                      onTap: () async{
+                        Navigator.pop(context);
+                        await Services.updateLogin( yid: yuvak.yid.toString(),status: "0").then((value){
+                          if(value == true){
+                            EasyLoading.showSuccess("${yuvak.name.toString()} ${yuvak.surname.toString()}'s account is now deactivate.");
+                          }
+                        });
                       },
                       child: Text(
-                        "No",
+                        "Deactivate",
                         style: TextStyle(
                             fontSize:
                             18,

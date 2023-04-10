@@ -1,6 +1,7 @@
 import 'package:atmiyayuvak/Auth/change_password.dart';
 import 'package:atmiyayuvak/Report/report_screen.dart';
 import 'package:atmiyayuvak/Splash/splash_screen.dart';
+import 'package:atmiyayuvak/Yuvak/update_yuvak.dart';
 import 'package:atmiyayuvak/broadcast/broadcast_message.dart';
 import 'package:atmiyayuvak/global.dart';
 import 'package:atmiyayuvak/preferences.dart';
@@ -22,22 +23,31 @@ class DrawerWidget extends StatelessWidget {
               height: 10,
             ),
             if (Preferences.img.toString() == "")
-              Flexible(
-                flex: 2,
-                fit: FlexFit.tight,
-                child: Card(
-                  shape: Global.cardBorder,
-                  shadowColor: Global.shadowColor,
-                  elevation: Global.elevation,
-                  child: Container(
-                    height: 150,
-                    width: 150,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      image: const DecorationImage(
-                        fit: BoxFit.cover,
-                        image: AssetImage(
-                          Global.noImage,
+              GestureDetector(
+                onTap: () {
+                  // Navigator.push(
+                  //     context,
+                  //     CupertinoPageRoute(
+                  //       builder: (context) => UpdateYuvakScreen(),
+                  //     ));
+                },
+                child: Flexible(
+                  flex: 2,
+                  fit: FlexFit.tight,
+                  child: Card(
+                    shape: Global.cardBorder,
+                    shadowColor: Global.shadowColor,
+                    elevation: Global.elevation,
+                    child: Container(
+                      height: 150,
+                      width: 150,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(15),
+                        image: const DecorationImage(
+                          fit: BoxFit.cover,
+                          image: AssetImage(
+                            Global.noImage,
+                          ),
                         ),
                       ),
                     ),
@@ -101,26 +111,25 @@ class DrawerWidget extends StatelessWidget {
               shrinkWrap: true,
               physics: const BouncingScrollPhysics(),
               children: [
-                ListTile(
-                  shape: Global.cardBorder,
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                          builder: (context) => SearchYuvakScreen(),
-                        ));
-                  },
-                  minLeadingWidth: 0,
-                  leading: Icon(
-                    Icons.search_outlined,
-                    color: Colors.blueGrey,
-                  ),
-                  title: Text(
-                    "Search Other Yuvak",
-                    style: TextStyle(letterSpacing: 1),
-                  ),
-                ),
-
+                // ListTile(
+                //   shape: Global.cardBorder,
+                //   onTap: () {
+                //     Navigator.push(
+                //         context,
+                //         CupertinoPageRoute(
+                //           builder: (context) => SearchYuvakScreen(),
+                //         ));
+                //   },
+                //   minLeadingWidth: 0,
+                //   leading: Icon(
+                //     Icons.search_outlined,
+                //     color: Colors.blueGrey,
+                //   ),
+                //   title: Text(
+                //     "Search Other Yuvak",
+                //     style: TextStyle(letterSpacing: 1),
+                //   ),
+                // ),
                 ListTile(
                   shape: Global.cardBorder,
                   onTap: () {

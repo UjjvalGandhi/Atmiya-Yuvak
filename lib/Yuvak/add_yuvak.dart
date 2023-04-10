@@ -480,6 +480,8 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                     .toString() ==
                                     "false") {
                                   Navigator.pop(context!);
+                                }else{
+                                  EasyLoading.showError("Other user used the same mobile number.");
                                 }
                               });
                             });
@@ -516,6 +518,8 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                         .toString() ==
                                     "false") {
                                   Navigator.pop(context!);
+                                }else{
+                                  EasyLoading.showError("Other user used the same mobile number.");
                                 }
                               });
                             });
