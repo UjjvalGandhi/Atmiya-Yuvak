@@ -522,6 +522,7 @@ class Services {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.addSabha);
+
       Map<String, String> headers = {
         "Content-Type": "application/json",
         "Authorization": "Bearer ${Preferences.token}",
@@ -534,8 +535,20 @@ class Services {
         "time": time.toString(),
         "isSabha": isSabha.toString(),
       };
+
+
       var response =
       await http.post(url, headers: headers, body: jsonEncode(payload));
+
+      if(isSabha.toString() == "1"){
+        var sabhaNoti = Uri.parse(Global.sendSabhaNotification);
+        Map<String, String> notiPayload = {
+          "kk_id": kk_id.toString(),
+          "title": title.toString(),
+        };
+        http.post(sabhaNoti, headers: headers, body: jsonEncode(notiPayload));
+      }
+
       print(response.body);
 
       EasyLoading.dismiss();
