@@ -51,7 +51,10 @@ class _TaskYuvakScreenState extends State<TaskYuvakScreen> {
     await Services.getAllTaskByYuvak(yid: widget.yid.toString()).then((value) {
 
       setState(() {
-        taskMainData = value.data!;
+        if(value.data != null){
+          taskMainData = value.data!;
+        }
+
       });
 
 

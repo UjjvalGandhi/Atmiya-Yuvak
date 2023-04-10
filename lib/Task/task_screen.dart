@@ -52,7 +52,9 @@ class _TaskScreenState extends State<TaskScreen> {
         kk_level: Preferences.kkLevel,
         kk_id: Preferences.kkId).then((value) {
       setState(() {
-        taskMainData = value.data!;
+        if(value.data != null){
+          taskMainData = value.data!;
+        }
       });
     });
   }

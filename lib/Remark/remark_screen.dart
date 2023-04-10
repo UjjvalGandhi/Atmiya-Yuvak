@@ -40,7 +40,10 @@ class _RemarksScreenState extends State<RemarksScreen> {
     await Services.getRemarkByYuvak(
         yid: widget.yuvak!.yid.toString()).then((value) {
       setState(() {
-        remarkMainData = value.ddata!;
+        if(value.ddata != null){
+          remarkMainData = value.ddata!;
+        }
+
       });
     });
   }
@@ -419,146 +422,152 @@ class _RemarksScreenState extends State<RemarksScreen> {
     return GestureDetector(
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
-        showDialog(
-          context: context,
-          builder: (context) => AlertDialog(
-            shape: Global.cardBorder,
-            alignment: Alignment.center,
-            actionsAlignment: MainAxisAlignment.spaceEvenly,
-            title: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  "Edit Remark",
-                  style: TextStyle(fontSize: 20),
+        if(ddata.rel.toString() !="2" && ddata.rel.toString() !="3"){
+          showDialog(
+            context: context,
+            builder: (context) => AlertDialog(
+              shape: Global.cardBorder,
+              alignment: Alignment.center,
+              actionsAlignment: MainAxisAlignment.spaceEvenly,
+              title: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Edit Remark",
+                    style: TextStyle(fontSize: 20),
+                  ),
+                ],
+              ),
+              content: Form(
+                key: formKey,
+                child: TextFormField(
+                  initialValue: ddata.remark,
+                  onSaved: (newValue) {
+                    setState(() {
+                      remark = newValue;
+                    });
+                  },
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return Global.req;
+                    }
+                    return null;
+                  },
+                  minLines: 3,
+                  maxLines: null,
+                  cursorColor: const Color.fromRGBO(25, 118, 218, 1),
+                  decoration: inputDecoration(labelText: "Remark....."),
+                ),
+              ),
+              actions: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3.0),
+                  child: InkWell(
+                    onTap: () async {
+                      formKey.currentState!.save();
+
+                      if (formKey.currentState!.validate()) {
+                        await Services.updateRemark(
+                            context: context,
+                            remark: remark.toString(),
+                            remarkType: "4",
+                            rid: ddata.rid.toString())
+                            .whenComplete(() => Navigator.pop(context))
+                            .whenComplete(() => setState(() {}));
+                        print(remark);
+                      }
+                    },
+                    child: Text(
+                      "Edu",
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.green,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
+                  child: Text(
+                    "|",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.blueGrey,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3.0),
+                  child: InkWell(
+                    onTap: () async {
+                      formKey.currentState!.save();
+
+                      if (formKey.currentState!.validate()) {
+                        await Services.updateRemark(
+                            context: context,
+                            remark: remark.toString(),
+                            remarkType: "1",
+                            rid: ddata.rid.toString())
+                            .whenComplete(() => Navigator.pop(context))
+                            .whenComplete(() => setState(() {}));
+                        print(remark);
+                      }
+                    },
+                    child: Text(
+                      "Personal",
+                      style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.red,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding:
+                  const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
+                  child: Text(
+                    "|",
+                    style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.blueGrey,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3.0),
+                  child: InkWell(
+                    onTap: () async {
+                      formKey.currentState!.save();
+
+                      if (formKey.currentState!.validate()) {
+                        await Services.updateRemark(
+                            context: context,
+                            remark: remark.toString(),
+                            remarkType: "5",
+                            rid: ddata.rid.toString())
+                            .whenComplete(() => Navigator.pop(context))
+                            .whenComplete(() => setState(() {}));
+                        print(remark);
+                      }
+                    },
+                    child: Text(
+                      "Job",
+                      style: TextStyle(
+                          fontSize: 16,
+                          color: Colors.blueAccent,
+                          fontWeight: FontWeight.bold),
+                    ),
+                  ),
                 ),
               ],
             ),
-            content: Form(
-              key: formKey,
-              child: TextFormField(
-                initialValue: ddata.remark,
-                onSaved: (newValue) {
-                  setState(() {
-                    remark = newValue;
-                  });
-                },
-                validator: (value) {
-                  if (value!.isEmpty) {
-                    return Global.req;
-                  }
-                  return null;
-                },
-                minLines: 3,
-                maxLines: null,
-                cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                decoration: inputDecoration(labelText: "Remark....."),
-              ),
-            ),
-            actions: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3.0),
-                child: InkWell(
-                  onTap: () async {
-                    formKey.currentState!.save();
+          );
+        }else{
+          EasyLoading.showInfo("Attendance and task remarks are not editable.",duration: Duration(milliseconds: 300));
+        }
 
-                    if (formKey.currentState!.validate()) {
-                      await Services.updateRemark(
-                              context: context,
-                              remark: remark.toString(),
-                              remarkType: "4",
-                              rid: ddata.rid.toString())
-                          .whenComplete(() => Navigator.pop(context))
-                          .whenComplete(() => setState(() {}));
-                      print(remark);
-                    }
-                  },
-                  child: Text(
-                    "Edu",
-                    style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.green,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
-                child: Text(
-                  "|",
-                  style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.blueGrey,
-                      fontWeight: FontWeight.bold),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3.0),
-                child: InkWell(
-                  onTap: () async {
-                    formKey.currentState!.save();
 
-                    if (formKey.currentState!.validate()) {
-                      await Services.updateRemark(
-                              context: context,
-                              remark: remark.toString(),
-                              remarkType: "1",
-                              rid: ddata.rid.toString())
-                          .whenComplete(() => Navigator.pop(context))
-                          .whenComplete(() => setState(() {}));
-                      print(remark);
-                    }
-                  },
-                  child: Text(
-                    "Personal",
-                    style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.red,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-              Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
-                child: Text(
-                  "|",
-                  style: TextStyle(
-                      fontSize: 16,
-                      color: Colors.blueGrey,
-                      fontWeight: FontWeight.bold),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3.0),
-                child: InkWell(
-                  onTap: () async {
-                    formKey.currentState!.save();
-
-                    if (formKey.currentState!.validate()) {
-                      await Services.updateRemark(
-                              context: context,
-                              remark: remark.toString(),
-                              remarkType: "5",
-                              rid: ddata.rid.toString())
-                          .whenComplete(() => Navigator.pop(context))
-                          .whenComplete(() => setState(() {}));
-                      print(remark);
-                    }
-                  },
-                  child: Text(
-                    "Job",
-                    style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.blueAccent,
-                        fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),

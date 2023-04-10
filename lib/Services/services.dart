@@ -43,6 +43,7 @@ class Services {
         await Preferences.getLoginData();
         await Services.getEduOptions();
         await Services.getTeamsOption();
+        await Services.getConditons();
 
         await FirebaseMessaging.instance.subscribeToTopic('all');
         await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());

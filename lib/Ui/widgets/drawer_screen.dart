@@ -23,31 +23,22 @@ class DrawerWidget extends StatelessWidget {
               height: 10,
             ),
             if (Preferences.img.toString() == "")
-              GestureDetector(
-                onTap: () {
-                  // Navigator.push(
-                  //     context,
-                  //     CupertinoPageRoute(
-                  //       builder: (context) => UpdateYuvakScreen(),
-                  //     ));
-                },
-                child: Flexible(
-                  flex: 2,
-                  fit: FlexFit.tight,
-                  child: Card(
-                    shape: Global.cardBorder,
-                    shadowColor: Global.shadowColor,
-                    elevation: Global.elevation,
-                    child: Container(
-                      height: 150,
-                      width: 150,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        image: const DecorationImage(
-                          fit: BoxFit.cover,
-                          image: AssetImage(
-                            Global.noImage,
-                          ),
+              Flexible(
+                flex: 2,
+                fit: FlexFit.tight,
+                child: Card(
+                  shape: Global.cardBorder,
+                  shadowColor: Global.shadowColor,
+                  elevation: Global.elevation,
+                  child: Container(
+                    height: 150,
+                    width: 150,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      image: const DecorationImage(
+                        fit: BoxFit.cover,
+                        image: AssetImage(
+                          Global.noImage,
                         ),
                       ),
                     ),

@@ -50,7 +50,10 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
       kkId: Preferences.yid,
     ).then((value) {
       setState(() {
-        sabhaMainData = value.data!;
+        if(value.data != null){
+          sabhaMainData = value.data!;
+        }
+
       });
     });
   }
