@@ -27,6 +27,64 @@ class _RemarksScreenState extends State<RemarksScreen> {
   GlobalKey<FormState> formKey = GlobalKey<FormState>();
   String? remark;
 
+  List<Ddata> remarkData = [];
+  List<Ddata> remarkMainData = [];
+
+  @override
+  void initState() {
+    super.initState();
+    getData();
+  }
+
+  getData() async {
+    await Services.getRemarkByYuvak(
+        yid: widget.yuvak!.yid.toString()).then((value) {
+      setState(() {
+        remarkMainData = value.ddata!;
+      });
+    });
+  }
+
+  void onSearch(String text) {
+    setState(() {
+      remarkData = [];
+    });
+    print(text);
+    if (text == "") {
+      return;
+    }
+
+    remarkMainData.forEach((e) {
+        if (e.remark
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          remarkData.add(e);
+        });
+      }
+      if (getType(e.rel.toString()).toLowerCase().toString()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          remarkData.add(e);
+        });
+      }
+      if (e.cdt
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          remarkData.add(e);
+        });
+      }
+    });
+
+    setState(() {
+      remarkData.toList().toSet();
+    });
+
+    print("sssss" + remarkData.toString());
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,18 +101,25 @@ class _RemarksScreenState extends State<RemarksScreen> {
             ),
           ),
           actions: [
-            if(int.parse(Preferences.kkLevel.toString()) <= int.parse(Global.conditions!.data!.changeTeam.toString()) )
-            IconButton(
-              onPressed: () async {
-                Navigator.push(context, CupertinoPageRoute(builder: (context) => ChnageTeamScreen(title: "Change Team", yid: widget.yuvak!.yid.toString()),));
-              },
-              splashRadius: 20,
-              padding: EdgeInsets.zero,
-              icon: const Icon(
-                Icons.airline_stops_outlined,
-                color: Colors.white70,
+            if (int.parse(Preferences.kkLevel.toString()) <=
+                int.parse(Global.conditions!.data!.changeTeam.toString()))
+              IconButton(
+                onPressed: () async {
+                  Navigator.push(
+                      context,
+                      CupertinoPageRoute(
+                        builder: (context) => ChnageTeamScreen(
+                            title: "Change Team",
+                            yid: widget.yuvak!.yid.toString()),
+                      ));
+                },
+                splashRadius: 20,
+                padding: EdgeInsets.zero,
+                icon: const Icon(
+                  Icons.airline_stops_outlined,
+                  color: Colors.white70,
+                ),
               ),
-            ),
             IconButton(
               onPressed: () async {
                 showDialog(
@@ -73,11 +138,15 @@ class _RemarksScreenState extends State<RemarksScreen> {
                         child: InkWell(
                           onTap: () async {
                             EasyLoading.show();
-                            Position position = await Geolocator.getCurrentPosition(
-                                desiredAccuracy: LocationAccuracy.high);
+                            Position position =
+                                await Geolocator.getCurrentPosition(
+                                    desiredAccuracy: LocationAccuracy.high);
                             EasyLoading.dismiss();
-                            await Services.updateLocation(widget.yuvak!.yid.toString(),
-                                position.longitude.toString(), position.latitude.toString()).whenComplete(() => Navigator.pop(context));
+                            await Services.updateLocation(
+                                    widget.yuvak!.yid.toString(),
+                                    position.longitude.toString(),
+                                    position.latitude.toString())
+                                .whenComplete(() => Navigator.pop(context));
                           },
                           child: Text(
                             "     Yes    ",
@@ -133,6 +202,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
       floatingActionButton: FloatingActionButton(
           mini: true,
           onPressed: () {
+            FocusManager.instance.primaryFocus?.unfocus();
             showDialog(
               context: context,
               builder: (context) => AlertDialog(
@@ -275,7 +345,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
         body: RefreshIndicator(
           onRefresh: () async {},
           child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
+            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
             child: Column(
               children: [
                 Padding(
@@ -292,40 +362,44 @@ class _RemarksScreenState extends State<RemarksScreen> {
                       hintText: 'Search by task remark....',
                       prefixIconData: Icons.search,
                       obscureText: false,
-                      onSaved: (value) {
-                        //email = value;
+                      onChange: (value) {
+                        onSearch(value);
                       },
                     ),
                   ),
                 ),
                 FutureBuilder<Remark>(
-                    future: Services.getRemarkByYuvak(
-                        yid: widget.yuvak!.yid.toString()),
-                    builder: (context, snapshot) {
-                      if (!snapshot.hasData) {
-                        return CupertinoActivityIndicator(
-                          radius: 18,
-                        );
-                      }
-                      Remark remark = snapshot.data!;
-
-                      if (remark.error == null) {
-                        return Center(
-                          child: Lottie.asset(Global.nodata,
-                              height: SizeConfig.heightMultiplier! * 50,
-                              width: SizeConfig.heightMultiplier! * 50),
-                        );
-                      }
-
-                      return ListView.builder(
-                        physics: const NeverScrollableScrollPhysics(),
-                        shrinkWrap: true,
-                        itemCount: remark.ddata!.length,
-                        itemBuilder: (context, index) {
-                          return showData(remark.ddata![index]);
-                        },
+                  future: Services.getRemarkByYuvak(
+                      yid: widget.yuvak!.yid.toString()),
+                  builder: (context, snapshot) {
+                    if (!snapshot.hasData) {
+                      return CupertinoActivityIndicator(
+                        radius: 18,
                       );
-                    }),
+                    }
+                    Remark remark = snapshot.data!;
+
+                    if (remark.error == null) {
+                      return Center(
+                        child: Lottie.asset(Global.nodata,
+                            height: SizeConfig.heightMultiplier! * 50,
+                            width: SizeConfig.heightMultiplier! * 50),
+                      );
+                    }
+
+                    return ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: remarkData.length != 0?remarkData.length:remark.ddata!.length,
+                      itemBuilder: (context, index) {
+                        if(remarkData.length != 0){
+                          return showData(remarkData[index]);
+                        }
+                        return showData(remark.ddata![index]);
+                      },
+                    );
+                  },
+                ),
               ],
             ),
           ),
@@ -337,6 +411,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
   Widget showData(Ddata ddata) {
     return GestureDetector(
       onTap: () {
+        FocusManager.instance.primaryFocus?.unfocus();
         showDialog(
           context: context,
           builder: (context) => AlertDialog(
@@ -386,7 +461,8 @@ class _RemarksScreenState extends State<RemarksScreen> {
                               remark: remark.toString(),
                               remarkType: "4",
                               rid: ddata.rid.toString())
-                          .whenComplete(() => Navigator.pop(context)).whenComplete(() => setState((){}));
+                          .whenComplete(() => Navigator.pop(context))
+                          .whenComplete(() => setState(() {}));
                       print(remark);
                     }
                   },
@@ -418,11 +494,12 @@ class _RemarksScreenState extends State<RemarksScreen> {
 
                     if (formKey.currentState!.validate()) {
                       await Services.updateRemark(
-                          context: context,
-                          remark: remark.toString(),
-                          remarkType: "1",
-                          rid: ddata.rid.toString())
-                          .whenComplete(() => Navigator.pop(context)).whenComplete(() => setState((){}));
+                              context: context,
+                              remark: remark.toString(),
+                              remarkType: "1",
+                              rid: ddata.rid.toString())
+                          .whenComplete(() => Navigator.pop(context))
+                          .whenComplete(() => setState(() {}));
                       print(remark);
                     }
                   },
@@ -454,11 +531,12 @@ class _RemarksScreenState extends State<RemarksScreen> {
 
                     if (formKey.currentState!.validate()) {
                       await Services.updateRemark(
-                          context: context,
-                          remark: remark.toString(),
-                          remarkType: "5",
-                          rid: ddata.rid.toString())
-                          .whenComplete(() => Navigator.pop(context)).whenComplete(() => setState((){}));
+                              context: context,
+                              remark: remark.toString(),
+                              remarkType: "5",
+                              rid: ddata.rid.toString())
+                          .whenComplete(() => Navigator.pop(context))
+                          .whenComplete(() => setState(() {}));
                       print(remark);
                     }
                   },

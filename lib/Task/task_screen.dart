@@ -1,5 +1,4 @@
 import 'package:atmiyayuvak/Model/KKTask.dart';
-import 'package:atmiyayuvak/Model/Tasks.dart';
 import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
 import 'package:atmiyayuvak/Ui/widgets/drawer_screen.dart';
@@ -31,6 +30,8 @@ class _TaskScreenState extends State<TaskScreen> {
   String? remark;
   bool? isCom = true;
   var isExpanded = false;
+  List<Data> taskData = [];
+  List<Data> taskMainData = [];
 
   @override
   void initState() {
@@ -40,6 +41,66 @@ class _TaskScreenState extends State<TaskScreen> {
     sabhaDate = DateFormat(Global.dateFormat).format(DateTime.now()).toString();
 
     isCom = true;
+    getData();
+  }
+
+
+  getData() async {
+    await Services.getAllTaskByKK(
+        context: context,
+        tid: Preferences.tid,
+        kk_level: Preferences.kkLevel,
+        kk_id: Preferences.kkId).then((value) {
+      setState(() {
+        taskMainData = value.data!;
+      });
+    });
+  }
+
+
+  void onSearch(String text) {
+    setState(() {
+      taskData = [];
+    });
+    print(text);
+    if (text == "") {
+      return;
+    }
+
+
+    taskMainData.forEach((e) {
+      if (e.subYuvak!.tname.toString().toLowerCase().contains(
+          text.toLowerCase().toString())) {
+        setState(() {
+          taskData.add(e);
+        });
+      }
+      if (e.subYuvak!.name.toString().toLowerCase().contains(
+          text.toLowerCase().toString())) {
+        setState(() {
+          taskData.add(e);
+        });
+      }
+      if (e.taskname.toString().toLowerCase().contains(
+          text.toLowerCase().toString())) {
+        setState(() {
+          taskData.add(e);
+        });
+      }
+      if (e.lastdate.toString().toLowerCase().contains(
+          text.toLowerCase().toString())) {
+        setState(() {
+          taskData.add(e);
+        });
+      }
+    });
+
+    setState(() {
+      taskData.toList().toSet();
+    });
+
+
+    print("sssss" + taskData.toString());
   }
 
   @override
@@ -53,19 +114,16 @@ class _TaskScreenState extends State<TaskScreen> {
           scaffoldKey: scaffoldKey,
           isDrawer: true,
           onPressed: () {
-
-
-              if (scaffoldKey.currentState!.isDrawerOpen) {
-                Navigator.pop(context);
-              } else {
-                scaffoldKey.currentState!.openDrawer();
-              }
-
+            if (scaffoldKey.currentState!.isDrawerOpen) {
+              Navigator.pop(context);
+            } else {
+              scaffoldKey.currentState!.openDrawer();
+            }
           },
         ),
       ),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
-      body:  Scaffold(
+      body: Scaffold(
 
         key: scaffoldKey,
         drawer: DrawerWidget(),
@@ -80,7 +138,7 @@ class _TaskScreenState extends State<TaskScreen> {
               children: [
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15),
+                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15),
                   child: Card(
                     elevation: Global.elevation,
                     shape: Global.cardBorder,
@@ -92,8 +150,8 @@ class _TaskScreenState extends State<TaskScreen> {
                       hintText: 'Search by task name,date....',
                       prefixIconData: Icons.search,
                       obscureText: false,
-                      onSaved: (value) {
-                        //email = value;
+                      onChange: (value) {
+                        onSearch(value);
                       },
                     ),
                   ),
@@ -123,612 +181,12 @@ class _TaskScreenState extends State<TaskScreen> {
                     return ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      itemCount: task.data!.length,
+                      itemCount: taskData.length != 0?taskData.length:task.data!.length,
                       itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () {
-                            if (task.data![index].kkRemarks!.length != 0) {
-                              showBottomSheet(
-                                  context,
-                                  task.data![index].kkRemarks!,
-                                  task.data![index].taskname,
-                                  DateFormat(Global.dateFormat)
-                                      .parse(
-                                          task.data![index].lastdate.toString())
-                                      .toString()
-                                      .split(" ")
-                                      .first
-                                      .toString());
-                            } else {
-                              EasyLoading.showToast("No Any Reamrks.");
-                            }
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8.0, vertical: 0),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                      horizontal: 12.0, vertical: 5),
-                                  child: Row(
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          DateFormat(Global.dateFormat)
-                                              .parse(task.data![index].cdt
-                                                  .toString())
-                                              .toString()
-                                              .split(" ")
-                                              .first
-                                              .toString(),
-                                          style: TextStyle(
-                                              fontSize: 14,
-                                              color: Colors.blueGrey),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Card(
-                                  elevation: Global.elevation,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.only(
-                                      bottomLeft: Radius.circular(15),
-                                      bottomRight: Radius.circular(15),
-                                    ),
-                                  ),
-                                  shadowColor: Global.shadowColor,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                        border: Border(
-                                      top: BorderSide(
-                                          width: 3.0,
-                                          strokeAlign: StrokeAlign.inside,
-                                          color: task.data![index].isCompleted
-                                              .toString() == "1"? Colors.green:Colors.red,
-                                          style: BorderStyle.solid),
-                                    )),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Column(
-                                        children: [
-                                          Row(
-                                            children: [
-                                              Flexible(
-                                                child: Text(
-                                                    task.data![index].taskname
-                                                        .toString(),
-                                                    maxLines: null,
-                                                    style: TextStyle(
-                                                        fontSize: 16,
-                                                        color: Colors.black)),
-                                              ),
-                                            ],
-                                          ),
-
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Flexible(
-                                                child: Text(
-                                                    "${task.data![index].subYuvak!.name.toString()} ${task.data![index].subYuvak!.surname.toString()}"
-                                                        .toString(),
-                                                    maxLines: null,
-                                                    style: TextStyle(
-                                                        fontSize: 16,
-                                                        color: Colors.blueGrey)),
-                                              ),
-                                              Flexible(
-                                                child: Text(
-                                                    "${task.data![index].subYuvak!.tname}  "
-                                                        .toString(),
-                                                    maxLines: null,
-                                                    style: TextStyle(
-                                                        fontSize: 14,
-                                                        color: Colors.blueGrey)),
-                                              ),
-                                            ],
-                                          ),
-                                          SizedBox(
-                                            height: 5,
-                                          ),
-                                          Row(
-                                            children: [
-                                              if (task.data![index].isCompleted
-                                                      .toString() ==
-                                                  "0")
-                                                Flexible(
-                                                  fit: FlexFit.loose,
-                                                  child: IconButton(
-                                                    onPressed: () {
-                                                      showDialog(
-                                                        context: context,
-                                                        builder: (context) =>
-                                                            AlertDialog(
-                                                          titlePadding: EdgeInsets
-                                                              .symmetric(
-                                                                  horizontal: 15,
-                                                                  vertical: 15),
-                                                          contentPadding:
-                                                              EdgeInsets
-                                                                  .symmetric(
-                                                                      horizontal:
-                                                                          20,
-                                                                      vertical:
-                                                                          0),
-                                                          actionsPadding:
-                                                              EdgeInsets
-                                                                  .symmetric(
-                                                                      vertical:
-                                                                          20),
-                                                          shape:
-                                                              Global.cardBorder,
-                                                          alignment:
-                                                              Alignment.center,
-                                                          actionsAlignment:
-                                                              MainAxisAlignment
-                                                                  .spaceEvenly,
-                                                          title: Row(
-                                                            mainAxisAlignment:
-                                                                MainAxisAlignment
-                                                                    .center,
-                                                            children: [
-                                                              Text(
-                                                                "New Remark",
-                                                                style: TextStyle(
-                                                                    fontSize: 20),
-                                                              ),
-                                                            ],
-                                                          ),
-                                                          content: Form(
-                                                            key: formKey,
-                                                            child: TextFormField(
-                                                              onSaved:
-                                                                  (newValue) {
-                                                                setState(() {
-                                                                  remark =
-                                                                      newValue;
-                                                                });
-                                                              },
-                                                              validator: (value) {
-                                                                if (value!
-                                                                    .isEmpty) {
-                                                                  return Global
-                                                                      .req;
-                                                                }
-                                                                return null;
-                                                              },
-                                                              minLines: 3,
-                                                              maxLines: null,
-                                                              cursorColor:
-                                                                  const Color
-                                                                          .fromRGBO(
-                                                                      25,
-                                                                      118,
-                                                                      218,
-                                                                      1),
-                                                              decoration:
-                                                                  inputDecoration(
-                                                                      labelText:
-                                                                          "Remark....."),
-                                                            ),
-                                                          ),
-                                                          actions: [
-                                                            Padding(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                          .symmetric(
-                                                                      horizontal:
-                                                                          3.0),
-                                                              child: InkWell(
-                                                                onTap: () async {
-                                                                  formKey
-                                                                      .currentState!
-                                                                      .save();
-
-                                                                  if (formKey
-                                                                      .currentState!
-                                                                      .validate()) {
-                                                                    await Services.addNewRemark(
-                                                                            context:
-                                                                                context,
-                                                                            remark: remark
-                                                                                .toString(),
-                                                                            remarkType:
-                                                                                "3",
-                                                                            taskid: task
-                                                                                .data![
-                                                                                    index]
-                                                                                .taskid
-                                                                                .toString(),
-                                                                            yid: task.data![
-                                                                                index].subYuvak!.yid.toString())
-                                                                        .whenComplete(() =>
-                                                                            Navigator.pop(
-                                                                                context));
-                                                                    // print(remark);
-                                                                  }
-                                                                },
-                                                                child: Text(
-                                                                  "Add",
-                                                                  style: TextStyle(
-                                                                      fontSize:
-                                                                          18,
-                                                                      color: Colors
-                                                                          .green,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .bold),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                            Padding(
-                                                              padding:
-                                                                  const EdgeInsets
-                                                                          .symmetric(
-                                                                      horizontal:
-                                                                          8.0,
-                                                                      vertical:
-                                                                          0),
-                                                              child: InkWell(
-                                                                onTap: () async {
-                                                                  Navigator.pop(
-                                                                      context);
-                                                                },
-                                                                child: const Text(
-                                                                  "Cancel",
-                                                                  style: TextStyle(
-                                                                      fontSize:
-                                                                          16,
-                                                                      color: Colors
-                                                                          .red,
-                                                                      fontWeight:
-                                                                          FontWeight
-                                                                              .bold),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      );
-                                                    },
-                                                    padding: EdgeInsets.zero,
-                                                    splashRadius: 20,
-                                                    icon: const Icon(
-                                                      Icons.history_edu,
-                                                      color: Colors.blueGrey,
-                                                    ),
-                                                  ),
-                                                ),
-                                              if (task.data![index].isCompleted
-                                                      .toString() ==
-                                                  "0")
-                                                Flexible(
-                                                  fit: FlexFit.loose,
-                                                  child: IconButton(
-                                                    onPressed: () {
-                                                      setState(() {
-                                                        sabhaDate = task
-                                                            .data![index].lastdate
-                                                            .toString();
-                                                        reason = task
-                                                            .data![index].taskname
-                                                            .toString();
-                                                      });
-                                                      showDialog(
-                                                        context: context,
-                                                        builder: (context) =>
-                                                            StatefulBuilder(
-                                                          builder: (context,
-                                                              ssetState) {
-                                                            return AlertDialog(
-                                                              titlePadding: EdgeInsets
-                                                                  .symmetric(
-                                                                      horizontal:
-                                                                          15,
-                                                                      vertical:
-                                                                          15),
-                                                              contentPadding:
-                                                                  EdgeInsets
-                                                                      .symmetric(
-                                                                          horizontal:
-                                                                              20,
-                                                                          vertical:
-                                                                              0),
-                                                              actionsPadding:
-                                                                  EdgeInsets
-                                                                      .symmetric(
-                                                                          vertical:
-                                                                              20),
-                                                              shape: Global
-                                                                  .cardBorder,
-                                                              alignment: Alignment
-                                                                  .center,
-                                                              actionsAlignment:
-                                                                  MainAxisAlignment
-                                                                      .spaceEvenly,
-                                                              title: Row(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .center,
-                                                                children: [
-                                                                  Text(
-                                                                    "Edit Task",
-                                                                    style: TextStyle(
-                                                                        fontSize:
-                                                                            20),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                              content: Form(
-                                                                key: formKey,
-                                                                child: Column(
-                                                                  mainAxisSize:
-                                                                      MainAxisSize
-                                                                          .min,
-                                                                  children: [
-                                                                    TextFormField(
-                                                                      initialValue:
-                                                                          reason
-                                                                              .toString(),
-                                                                      onSaved:
-                                                                          (newValue) {
-                                                                        ssetState(
-                                                                            () {
-                                                                          reason =
-                                                                              newValue;
-                                                                        });
-                                                                      },
-                                                                      validator:
-                                                                          (value) {
-                                                                        if (value!
-                                                                            .isEmpty) {
-                                                                          return Global
-                                                                              .req;
-                                                                        }
-                                                                        return null;
-                                                                      },
-                                                                      minLines: 2,
-                                                                      maxLines:
-                                                                          null,
-                                                                      cursorColor:
-                                                                          const Color.fromRGBO(
-                                                                              25,
-                                                                              118,
-                                                                              218,
-                                                                              1),
-                                                                      decoration: inputDecoration(
-                                                                          labelText:
-                                                                              "Title....."),
-                                                                    ),
-                                                                    SizedBox(
-                                                                      height: 10,
-                                                                    ),
-                                                                    TextFormField(
-                                                                      onTap:
-                                                                          () async {
-                                                                        final DateTime? picked = await showDatePicker(
-                                                                            context:
-                                                                                context,
-                                                                            helpText:
-                                                                                "Select Last Date ",
-                                                                            initialDate:
-                                                                                date!,
-                                                                            firstDate:
-                                                                                date!,
-                                                                            lastDate:
-                                                                                DateTime(2100));
-                                                                        if (date !=
-                                                                                null &&
-                                                                            picked !=
-                                                                                null) {
-                                                                          ssetState(
-                                                                            () {
-                                                                              sabhaDate =
-                                                                                  DateFormat(Global.dateFormat).format(picked).toString();
-                                                                            },
-                                                                          );
-                                                                          print(
-                                                                              sabhaDate);
-                                                                        }
-                                                                      },
-                                                                      controller:
-                                                                          TextEditingController(
-                                                                              text:
-                                                                                  sabhaDate),
-                                                                      onSaved:
-                                                                          (newValue) {
-                                                                        ssetState(
-                                                                            () {
-                                                                          sabhaDate =
-                                                                              newValue;
-                                                                        });
-                                                                      },
-                                                                      validator:
-                                                                          (value) {
-                                                                        if (value!
-                                                                            .isEmpty) {
-                                                                          return Global
-                                                                              .req;
-                                                                        }
-                                                                        return null;
-                                                                      },
-                                                                      readOnly:
-                                                                          true,
-                                                                      cursorColor:
-                                                                          const Color.fromRGBO(
-                                                                              25,
-                                                                              118,
-                                                                              218,
-                                                                              1),
-                                                                      decoration: inputDecoration(
-                                                                          labelText:
-                                                                              "Select Last Date"),
-                                                                    ),
-                                                                    SizedBox(
-                                                                      height: 10,
-                                                                    ),
-                                                                    Row(
-                                                                      children: [
-                                                                        Checkbox(
-                                                                          visualDensity:
-                                                                              VisualDensity.standard,
-                                                                          shape: RoundedRectangleBorder(
-                                                                              borderRadius:
-                                                                                  BorderRadius.circular(3)),
-                                                                          value:
-                                                                              isCom,
-                                                                          onChanged:
-                                                                              (value) {
-                                                                            ssetState(
-                                                                                () {
-                                                                              isCom =
-                                                                                  !isCom!;
-                                                                            });
-                                                                          },
-                                                                        ),
-                                                                        Text(
-                                                                            "Task Completed ?"),
-                                                                      ],
-                                                                    )
-                                                                  ],
-                                                                ),
-                                                              ),
-                                                              actions: [
-                                                                Padding(
-                                                                  padding: const EdgeInsets
-                                                                          .symmetric(
-                                                                      horizontal:
-                                                                          8.0,
-                                                                      vertical:
-                                                                          0),
-                                                                  child: InkWell(
-                                                                    onTap:
-                                                                        () async {
-                                                                      formKey
-                                                                          .currentState!
-                                                                          .save();
-
-                                                                      if (formKey
-                                                                          .currentState!
-                                                                          .validate()) {
-                                                                        await Services
-                                                                            .updateTaskByYuvak(
-                                                                          context:
-                                                                              context,
-                                                                          taskid: task
-                                                                              .data![index]
-                                                                              .taskid
-                                                                              .toString(),
-                                                                          title: reason
-                                                                              .toString(),
-                                                                          lastDate:
-                                                                              sabhaDate.toString(),
-                                                                          isComp: isCom ==
-                                                                                  true
-                                                                              ? "1"
-                                                                              : "0",
-                                                                        ).whenComplete(() =>
-                                                                            Navigator.pop(
-                                                                                context));
-                                                                        print(
-                                                                            reason);
-                                                                        print(
-                                                                            sabhaDate);
-                                                                      }
-                                                                    },
-                                                                    child:
-                                                                        const Text(
-                                                                      "Edit",
-                                                                      style: TextStyle(
-                                                                          fontSize:
-                                                                              18,
-                                                                          color: Colors
-                                                                              .green,
-                                                                          fontWeight:
-                                                                              FontWeight.bold),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                Padding(
-                                                                  padding: const EdgeInsets
-                                                                          .symmetric(
-                                                                      horizontal:
-                                                                          8.0,
-                                                                      vertical:
-                                                                          0),
-                                                                  child: InkWell(
-                                                                    onTap:
-                                                                        () async {
-                                                                      ssetState(
-                                                                          () {
-                                                                        sabhaDate =
-                                                                            "";
-
-                                                                        isCom =
-                                                                            true;
-                                                                      });
-                                                                      Navigator.pop(
-                                                                          context);
-                                                                    },
-                                                                    child:
-                                                                        const Text(
-                                                                      "Cancel",
-                                                                      style: TextStyle(
-                                                                          fontSize:
-                                                                              16,
-                                                                          color: Colors
-                                                                              .red,
-                                                                          fontWeight:
-                                                                              FontWeight.bold),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            );
-                                                          },
-                                                        ),
-                                                      ).whenComplete(
-                                                          () => setState(() {}));
-                                                    },
-                                                    padding: EdgeInsets.zero,
-                                                    splashRadius: 20,
-                                                    icon: const Icon(
-                                                      Icons.edit,
-                                                      color: Colors.purple,
-                                                    ),
-                                                  ),
-                                                ),
-                                              Flexible(
-                                                flex: 4,
-                                                fit: FlexFit.tight,
-                                                child: Text(
-                                                  DateFormat(Global.dateFormat)
-                                                      .parse(task
-                                                          .data![index].lastdate
-                                                          .toString())
-                                                      .toString()
-                                                      .split(" ")
-                                                      .first
-                                                      .toString(),
-                                                  style: TextStyle(
-                                                      fontSize: 14,
-                                                      color: Colors.blueGrey),
-                                                  textAlign: TextAlign.end,
-                                                ),
-                                              ),
-                                            ],
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        );
+                        if(taskData.length != 0){
+                          return showData(taskData[index]);
+                        }
+                        return showData(task.data![index]);
                       },
                     );
                   },
@@ -736,6 +194,616 @@ class _TaskScreenState extends State<TaskScreen> {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget showData(Data? data) {
+    return GestureDetector(
+      onTap: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+        if (data.kkRemarks!.length != 0) {
+          showBottomSheet(
+              context,
+              data.kkRemarks!,
+              data.taskname,
+              DateFormat(Global.dateFormat)
+                  .parse(
+                  data.lastdate.toString())
+                  .toString()
+                  .split(" ")
+                  .first
+                  .toString());
+        } else {
+          EasyLoading.showToast("No Any Reamrks.");
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+            horizontal: 8.0, vertical: 0),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 12.0, vertical: 5),
+              child: Row(
+                children: [
+                  Flexible(
+                    child: Text(
+                      DateFormat(Global.dateFormat)
+                          .parse(data!.cdt
+                          .toString())
+                          .toString()
+                          .split(" ")
+                          .first
+                          .toString(),
+                      style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.blueGrey),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Card(
+              elevation: Global.elevation,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(15),
+                  bottomRight: Radius.circular(15),
+                ),
+              ),
+              shadowColor: Global.shadowColor,
+              child: Container(
+                decoration: BoxDecoration(
+                    border: Border(
+                      top: BorderSide(
+                          width: 3.0,
+                          strokeAlign: StrokeAlign.inside,
+                          color: data!.isCompleted
+                              .toString() == "1" ? Colors.green : Colors.red,
+                          style: BorderStyle.solid),
+                    )),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                                data.taskname
+                                    .toString(),
+                                maxLines: null,
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.black)),
+                          ),
+                        ],
+                      ),
+
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            child: Text(
+                                "${data!.subYuvak!.name.toString()} ${data!
+                                    .subYuvak!.surname.toString()}"
+                                    .toString(),
+                                maxLines: null,
+                                style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.blueGrey)),
+                          ),
+                          Flexible(
+                            child: Text(
+                                "${data!.subYuvak!.tname}  "
+                                    .toString(),
+                                maxLines: null,
+                                style: TextStyle(
+                                    fontSize: 14,
+                                    color: Colors.blueGrey)),
+                          ),
+                        ],
+                      ),
+                      SizedBox(
+                        height: 5,
+                      ),
+                      Row(
+                        children: [
+                          if (data!.isCompleted
+                              .toString() ==
+                              "0")
+                            Flexible(
+                              fit: FlexFit.loose,
+                              child: IconButton(
+                                onPressed: () {
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) =>
+                                        AlertDialog(
+                                          titlePadding: EdgeInsets
+                                              .symmetric(
+                                              horizontal: 15,
+                                              vertical: 15),
+                                          contentPadding:
+                                          EdgeInsets
+                                              .symmetric(
+                                              horizontal:
+                                              20,
+                                              vertical:
+                                              0),
+                                          actionsPadding:
+                                          EdgeInsets
+                                              .symmetric(
+                                              vertical:
+                                              20),
+                                          shape:
+                                          Global.cardBorder,
+                                          alignment:
+                                          Alignment.center,
+                                          actionsAlignment:
+                                          MainAxisAlignment
+                                              .spaceEvenly,
+                                          title: Row(
+                                            mainAxisAlignment:
+                                            MainAxisAlignment
+                                                .center,
+                                            children: [
+                                              Text(
+                                                "New Remark",
+                                                style: TextStyle(
+                                                    fontSize: 20),
+                                              ),
+                                            ],
+                                          ),
+                                          content: Form(
+                                            key: formKey,
+                                            child: TextFormField(
+                                              onSaved:
+                                                  (newValue) {
+                                                setState(() {
+                                                  remark =
+                                                      newValue;
+                                                });
+                                              },
+                                              validator: (value) {
+                                                if (value!
+                                                    .isEmpty) {
+                                                  return Global
+                                                      .req;
+                                                }
+                                                return null;
+                                              },
+                                              minLines: 3,
+                                              maxLines: null,
+                                              cursorColor:
+                                              const Color
+                                                  .fromRGBO(
+                                                  25,
+                                                  118,
+                                                  218,
+                                                  1),
+                                              decoration:
+                                              inputDecoration(
+                                                  labelText:
+                                                  "Remark....."),
+                                            ),
+                                          ),
+                                          actions: [
+                                            Padding(
+                                              padding:
+                                              const EdgeInsets
+                                                  .symmetric(
+                                                  horizontal:
+                                                  3.0),
+                                              child: InkWell(
+                                                onTap: () async {
+                                                  formKey
+                                                      .currentState!
+                                                      .save();
+
+                                                  if (formKey
+                                                      .currentState!
+                                                      .validate()) {
+                                                    await Services.addNewRemark(
+                                                        context:
+                                                        context,
+                                                        remark: remark
+                                                            .toString(),
+                                                        remarkType:
+                                                        "3",
+                                                        taskid: data
+                                                            .taskid
+                                                            .toString(),
+                                                        yid: data.subYuvak!.yid
+                                                            .toString())
+                                                        .whenComplete(() =>
+                                                        Navigator.pop(
+                                                            context));
+                                                    // print(remark);
+                                                  }
+                                                },
+                                                child: Text(
+                                                  "Add",
+                                                  style: TextStyle(
+                                                      fontSize:
+                                                      18,
+                                                      color: Colors
+                                                          .green,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .bold),
+                                                ),
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding:
+                                              const EdgeInsets
+                                                  .symmetric(
+                                                  horizontal:
+                                                  8.0,
+                                                  vertical:
+                                                  0),
+                                              child: InkWell(
+                                                onTap: () async {
+                                                  Navigator.pop(
+                                                      context);
+                                                },
+                                                child: const Text(
+                                                  "Cancel",
+                                                  style: TextStyle(
+                                                      fontSize:
+                                                      16,
+                                                      color: Colors
+                                                          .red,
+                                                      fontWeight:
+                                                      FontWeight
+                                                          .bold),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                  );
+                                },
+                                padding: EdgeInsets.zero,
+                                splashRadius: 20,
+                                icon: const Icon(
+                                  Icons.history_edu,
+                                  color: Colors.blueGrey,
+                                ),
+                              ),
+                            ),
+                          if (data!.isCompleted
+                              .toString() ==
+                              "0")
+                            Flexible(
+                              fit: FlexFit.loose,
+                              child: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    sabhaDate = data.lastdate
+                                        .toString();
+                                    reason = data.taskname
+                                        .toString();
+                                  });
+                                  showDialog(
+                                    context: context,
+                                    builder: (context) =>
+                                        StatefulBuilder(
+                                          builder: (context,
+                                              ssetState) {
+                                            return AlertDialog(
+                                              titlePadding: EdgeInsets
+                                                  .symmetric(
+                                                  horizontal:
+                                                  15,
+                                                  vertical:
+                                                  15),
+                                              contentPadding:
+                                              EdgeInsets
+                                                  .symmetric(
+                                                  horizontal:
+                                                  20,
+                                                  vertical:
+                                                  0),
+                                              actionsPadding:
+                                              EdgeInsets
+                                                  .symmetric(
+                                                  vertical:
+                                                  20),
+                                              shape: Global
+                                                  .cardBorder,
+                                              alignment: Alignment
+                                                  .center,
+                                              actionsAlignment:
+                                              MainAxisAlignment
+                                                  .spaceEvenly,
+                                              title: Row(
+                                                mainAxisAlignment:
+                                                MainAxisAlignment
+                                                    .center,
+                                                children: [
+                                                  Text(
+                                                    "Edit Task",
+                                                    style: TextStyle(
+                                                        fontSize:
+                                                        20),
+                                                  ),
+                                                ],
+                                              ),
+                                              content: Form(
+                                                key: formKey,
+                                                child: Column(
+                                                  mainAxisSize:
+                                                  MainAxisSize
+                                                      .min,
+                                                  children: [
+                                                    TextFormField(
+                                                      initialValue:
+                                                      reason
+                                                          .toString(),
+                                                      onSaved:
+                                                          (newValue) {
+                                                        ssetState(
+                                                                () {
+                                                              reason =
+                                                                  newValue;
+                                                            });
+                                                      },
+                                                      validator:
+                                                          (value) {
+                                                        if (value!
+                                                            .isEmpty) {
+                                                          return Global
+                                                              .req;
+                                                        }
+                                                        return null;
+                                                      },
+                                                      minLines: 2,
+                                                      maxLines:
+                                                      null,
+                                                      cursorColor:
+                                                      const Color.fromRGBO(
+                                                          25,
+                                                          118,
+                                                          218,
+                                                          1),
+                                                      decoration: inputDecoration(
+                                                          labelText:
+                                                          "Title....."),
+                                                    ),
+                                                    SizedBox(
+                                                      height: 10,
+                                                    ),
+                                                    TextFormField(
+                                                      onTap:
+                                                          () async {
+                                                        final DateTime? picked = await showDatePicker(
+                                                            context:
+                                                            context,
+                                                            helpText:
+                                                            "Select Last Date ",
+                                                            initialDate:
+                                                            date!,
+                                                            firstDate:
+                                                            date!,
+                                                            lastDate:
+                                                            DateTime(2100));
+                                                        if (date !=
+                                                            null &&
+                                                            picked !=
+                                                                null) {
+                                                          ssetState(
+                                                                () {
+                                                              sabhaDate =
+                                                                  DateFormat(
+                                                                      Global
+                                                                          .dateFormat)
+                                                                      .format(
+                                                                      picked)
+                                                                      .toString();
+                                                            },
+                                                          );
+                                                          print(
+                                                              sabhaDate);
+                                                        }
+                                                      },
+                                                      controller:
+                                                      TextEditingController(
+                                                          text:
+                                                          sabhaDate),
+                                                      onSaved:
+                                                          (newValue) {
+                                                        ssetState(
+                                                                () {
+                                                              sabhaDate =
+                                                                  newValue;
+                                                            });
+                                                      },
+                                                      validator:
+                                                          (value) {
+                                                        if (value!
+                                                            .isEmpty) {
+                                                          return Global
+                                                              .req;
+                                                        }
+                                                        return null;
+                                                      },
+                                                      readOnly:
+                                                      true,
+                                                      cursorColor:
+                                                      const Color.fromRGBO(
+                                                          25,
+                                                          118,
+                                                          218,
+                                                          1),
+                                                      decoration: inputDecoration(
+                                                          labelText:
+                                                          "Select Last Date"),
+                                                    ),
+                                                    SizedBox(
+                                                      height: 10,
+                                                    ),
+                                                    Row(
+                                                      children: [
+                                                        Checkbox(
+                                                          visualDensity:
+                                                          VisualDensity
+                                                              .standard,
+                                                          shape: RoundedRectangleBorder(
+                                                              borderRadius:
+                                                              BorderRadius
+                                                                  .circular(3)),
+                                                          value:
+                                                          isCom,
+                                                          onChanged:
+                                                              (value) {
+                                                            ssetState(
+                                                                    () {
+                                                                  isCom =
+                                                                  !isCom!;
+                                                                });
+                                                          },
+                                                        ),
+                                                        Text(
+                                                            "Task Completed ?"),
+                                                      ],
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                              actions: [
+                                                Padding(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal:
+                                                      8.0,
+                                                      vertical:
+                                                      0),
+                                                  child: InkWell(
+                                                    onTap:
+                                                        () async {
+                                                      formKey
+                                                          .currentState!
+                                                          .save();
+
+                                                      if (formKey
+                                                          .currentState!
+                                                          .validate()) {
+                                                        await Services
+                                                            .updateTaskByYuvak(
+                                                          context:
+                                                          context,
+                                                          taskid: data
+                                                              .taskid
+                                                              .toString(),
+                                                          title: reason
+                                                              .toString(),
+                                                          lastDate:
+                                                          sabhaDate.toString(),
+                                                          isComp: isCom ==
+                                                              true
+                                                              ? "1"
+                                                              : "0",
+                                                        ).whenComplete(() =>
+                                                            Navigator.pop(
+                                                                context));
+                                                        print(
+                                                            reason);
+                                                        print(
+                                                            sabhaDate);
+                                                      }
+                                                    },
+                                                    child:
+                                                    const Text(
+                                                      "Edit",
+                                                      style: TextStyle(
+                                                          fontSize:
+                                                          18,
+                                                          color: Colors
+                                                              .green,
+                                                          fontWeight:
+                                                          FontWeight.bold),
+                                                    ),
+                                                  ),
+                                                ),
+                                                Padding(
+                                                  padding: const EdgeInsets
+                                                      .symmetric(
+                                                      horizontal:
+                                                      8.0,
+                                                      vertical:
+                                                      0),
+                                                  child: InkWell(
+                                                    onTap:
+                                                        () async {
+                                                      ssetState(
+                                                              () {
+                                                            sabhaDate =
+                                                            "";
+
+                                                            isCom =
+                                                            true;
+                                                          });
+                                                      Navigator.pop(
+                                                          context);
+                                                    },
+                                                    child:
+                                                    const Text(
+                                                      "Cancel",
+                                                      style: TextStyle(
+                                                          fontSize:
+                                                          16,
+                                                          color: Colors
+                                                              .red,
+                                                          fontWeight:
+                                                          FontWeight.bold),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            );
+                                          },
+                                        ),
+                                  ).whenComplete(
+                                          () => setState(() {}));
+                                },
+                                padding: EdgeInsets.zero,
+                                splashRadius: 20,
+                                icon: const Icon(
+                                  Icons.edit,
+                                  color: Colors.purple,
+                                ),
+                              ),
+                            ),
+                          Flexible(
+                            flex: 4,
+                            fit: FlexFit.tight,
+                            child: Text(
+                              DateFormat(Global.dateFormat)
+                                  .parse(data.lastdate
+                                  .toString())
+                                  .toString()
+                                  .split(" ")
+                                  .first
+                                  .toString(),
+                              style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.blueGrey),
+                              textAlign: TextAlign.end,
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -775,7 +843,7 @@ class _TaskScreenState extends State<TaskScreen> {
                         ),
                         Padding(
                           padding:
-                              EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                          EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                           child: Row(
                             children: [
                               Text(
@@ -791,7 +859,7 @@ class _TaskScreenState extends State<TaskScreen> {
                         ),
                         Padding(
                           padding:
-                              EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                          EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                           child: Row(
                             children: [
                               Text(

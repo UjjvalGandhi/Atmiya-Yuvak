@@ -30,6 +30,8 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
   String? sabhaDate;
   String? sabhaTime;
   bool? isSabha = true;
+  List<Data> sabhaData = [];
+  List<Data> sabhaMainData = [];
 
   @override
   void initState() {
@@ -40,6 +42,60 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
     sabhaDate = DateFormat(Global.dateFormat).format(DateTime.now()).toString();
     sabhaTime = "${time!.hour}:${time!.minute}";
     isSabha = true;
+    getData();
+  }
+
+  getData() async {
+    await Services.getSabhaByKK(
+      kkId: Preferences.yid,
+    ).then((value) {
+      setState(() {
+        sabhaMainData = value.data!;
+      });
+    });
+  }
+
+  void onSearch(String text) {
+    setState(() {
+      sabhaData = [];
+    });
+    print(text);
+    if (text == "") {
+      return;
+    }
+
+    sabhaMainData.forEach((e) {
+      if (e.title
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          sabhaData.add(e);
+        });
+      }
+      if (e.date
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          sabhaData.add(e);
+        });
+      }
+      if (e.time
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          sabhaData.add(e);
+        });
+      }
+    });
+
+    setState(() {
+      sabhaData.toList().toSet();
+    });
+
+    print("sssss" + sabhaData.toString());
   }
 
   @override
@@ -66,11 +122,14 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
       floatingActionButton: FloatingActionButton(
           mini: true,
           onPressed: () {
+            FocusManager.instance.primaryFocus?.unfocus();
             setState(() {
               date = DateTime.now();
               time = TimeOfDay(hour: 20, minute: 30);
 
-              sabhaDate = DateFormat(Global.dateFormat).format(DateTime.now()).toString();
+              sabhaDate = DateFormat(Global.dateFormat)
+                  .format(DateTime.now())
+                  .toString();
               sabhaTime = "${time!.hour}:${time!.minute}";
               isSabha = true;
             });
@@ -273,7 +332,8 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
             setState(() {});
           },
           child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+            physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics()),
             child: Column(
               children: [
                 Padding(
@@ -290,8 +350,8 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                       hintText: 'Search by title,date....',
                       prefixIconData: Icons.search,
                       obscureText: false,
-                      onSaved: (value) {
-                        //email = value;
+                      onChange: (value) {
+                        onSearch(value);
                       },
                     ),
                   ),
@@ -318,365 +378,457 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                       return ListView.builder(
                         physics: const NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
-                        itemCount: sabha.data!.length,
+                        itemCount: sabhaData.length != 0
+                            ? sabhaData.length
+                            : sabha.data!.length,
                         itemBuilder: (context, index) {
-                          return GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                  context,
-                                  CupertinoPageRoute(
-                                    builder: (context) =>  YuvakListScreen(
-                                      tid: Preferences.tid.toString(),
-                                      yid: Preferences.yid.toString(),
-                                      kk_level: Preferences.kkLevel.toString(),
-                                      sid: sabha.data![index].sid.toString(),
-                                        title: Global.att),
-                                  ));
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 8.0, vertical: 0),
-                              child: Card(
-                                elevation: Global.elevation,
-                                shape: Global.cardBorder,
-                                shadowColor: Global.shadowColor,
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        mainAxisAlignment: MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Flexible(
-                                            fit: FlexFit.tight,
-                                            flex: 3,
-                                            child: Padding(
-                                              padding: const EdgeInsets.symmetric(
-                                                  horizontal: 8.0, vertical: 0),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.start,
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Container(
-                                                    child: Text(
-                                                      sabha.data![index].title
-                                                          .toString(),
-                                                      style:
-                                                          TextStyle(fontSize: 18,fontWeight: FontWeight.w600),
-                                                    ),
-                                                  ),
-                                                  SizedBox(
-                                                    height: 5,
-                                                  ),
-
-                                                  Row(
-                                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                                    children: [
-                                                      Text(
-                                                        "${sabha.data![index].date.toString()} | ${DateFormat("h:m a").format(DateFormat("hh:mm").parse(sabha.data![index].time.toString()))}",
-                                                        style: TextStyle(
-                                                            color: Colors.blueGrey,
-                                                            fontSize: 14),
-                                                      ),
-
-                                                     Row(children: [
-                                                       if(DateFormat(Global.dateFormat).format(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day)).compareTo( DateFormat(Global.dateFormat).parse(sabha.data![index].date.toString()).toString()) <= 0)
-                                                       IconButton(
-                                                         visualDensity: VisualDensity.compact,
-                                                         onPressed: () async{
-                                                           setState(() {
-
-                                                             sabhaDate=sabha.data![index].date.toString();
-                                                             sabhaTime=sabha.data![index].time.toString();
-                                                             isSabha= sabha.data![index].isSabha.toString() == "0"? false:true;
-                                                           });
-                                                           showDialog(
-                                                             barrierDismissible: false,
-                                                             context: context,
-                                                             builder: (context) => StatefulBuilder(
-                                                               builder: (context, ssetState) {
-                                                                 return AlertDialog(
-                                                                   shape: Global.cardBorder,
-                                                                   alignment: Alignment.center,
-                                                                   actionsAlignment: MainAxisAlignment.spaceEvenly,
-                                                                   title: Row(
-                                                                     mainAxisAlignment: MainAxisAlignment.center,
-                                                                     children: [
-                                                                       Text(
-                                                                         "Edit Sabha",
-                                                                         style: TextStyle(fontSize: 20),
-                                                                       ),
-                                                                     ],
-                                                                   ),
-                                                                   content: Form(
-                                                                     key: formKey,
-                                                                     child: Column(
-                                                                       mainAxisSize: MainAxisSize.min,
-                                                                       children: [
-                                                                         TextFormField(
-                                                                           initialValue: sabha.data![index].title.toString(),
-                                                                           onSaved: (newValue) {
-                                                                             ssetState(() {
-                                                                               reason = newValue;
-                                                                             });
-                                                                           },
-                                                                           validator: (value) {
-                                                                             if (value!.isEmpty) {
-                                                                               return Global.req;
-                                                                             }
-                                                                             return null;
-                                                                           },
-
-                                                                           cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                                                                           decoration:
-                                                                           inputDecoration(labelText: "Title....."),
-                                                                         ),
-                                                                         SizedBox(
-                                                                           height: 10,
-                                                                         ),
-                                                                         TextFormField(
-                                                                           onTap: () async {
-                                                                             final DateTime? picked = await showDatePicker(
-                                                                                 context: context,
-                                                                                 helpText: "Select Date ",
-                                                                                 initialDate: date!,
-                                                                                 firstDate: DateTime(1900),
-                                                                                 lastDate: date!);
-                                                                             if (date != null && picked != null) {
-                                                                               ssetState(
-                                                                                     () {
-                                                                                   sabhaDate = DateFormat(Global.dateFormat)
-                                                                                       .format(picked)
-                                                                                       .toString();
-                                                                                 },
-                                                                               );
-                                                                               print(sabhaDate);
-                                                                             }
-                                                                           },
-                                                                           controller: TextEditingController(text: sabhaDate),
-                                                                           onSaved: (newValue) {
-                                                                             ssetState(() {
-                                                                               sabhaDate = newValue;
-                                                                             });
-                                                                           },
-                                                                           validator: (value) {
-                                                                             if (value!.isEmpty) {
-                                                                               return Global.req;
-                                                                             }
-                                                                             return null;
-                                                                           },
-                                                                           readOnly: true,
-                                                                           cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                                                                           decoration:
-                                                                           inputDecoration(labelText: "Select Date"),
-                                                                         ),
-                                                                         SizedBox(
-                                                                           height: 10,
-                                                                         ),
-                                                                         TextFormField(
-                                                                           onTap: () async {
-                                                                             time = await showTimePicker(
-                                                                                 context: context,
-                                                                                 initialTime: TimeOfDay.now());
-
-                                                                             if (time != null) {
-                                                                               ssetState(() {
-                                                                                 sabhaTime = "${time!.hour}:${time!.minute}";
-                                                                               });
-                                                                             }
-                                                                           },
-                                                                           controller: TextEditingController(text: sabhaTime),
-                                                                           onSaved: (newValue) {
-                                                                             ssetState(() {
-                                                                               sabhaTime = newValue;
-                                                                             });
-                                                                           },
-                                                                           validator: (value) {
-                                                                             if (value!.isEmpty) {
-                                                                               return Global.req;
-                                                                             }
-                                                                             return null;
-                                                                           },
-                                                                           readOnly: true,
-                                                                           cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                                                                           decoration:
-                                                                           inputDecoration(labelText: "Select Time"),
-                                                                         ),
-                                                                         SizedBox(
-                                                                           height: 10,
-                                                                         ),
-                                                                         Row(
-                                                                           children: [
-                                                                             Checkbox(
-                                                                               visualDensity: VisualDensity.standard,
-                                                                               shape: RoundedRectangleBorder(
-                                                                                   borderRadius: BorderRadius.circular(3)),
-                                                                               value: isSabha,
-                                                                               onChanged: (value) {
-                                                                                 ssetState(() {
-                                                                                   isSabha = !isSabha!;
-                                                                                 });
-                                                                               },
-                                                                             ),
-                                                                             Text("Sabha"),
-                                                                           ],
-                                                                         )
-                                                                       ],
-                                                                     ),
-                                                                   ),
-                                                                   actions: [
-                                                                     Padding(
-                                                                       padding: const EdgeInsets.all(8.0),
-                                                                       child: InkWell(
-                                                                         onTap: () async {
-                                                                           formKey.currentState!.save();
-
-                                                                           if (formKey.currentState!.validate()) {
-                                                                             await Services.updateSabha(
-                                                                               context: context,
-                                                                               sid: sabha.data![index].sid.toString(),
-                                                                               title: reason.toString(),
-                                                                               date: sabhaDate,
-                                                                               time: sabhaTime,
-                                                                               isSabha: isSabha == true ? "1" : "0",
-                                                                             ).whenComplete(() => Navigator.pop(context));
-                                                                             print(reason);
-                                                                             print(sabhaDate);
-                                                                             print(sabhaTime);
-                                                                           }
-                                                                         },
-                                                                         child: const Text(
-                                                                           "Edit",
-                                                                           style: TextStyle(
-                                                                               fontSize: 18,
-                                                                               color: Colors.green,
-                                                                               fontWeight: FontWeight.bold),
-                                                                         ),
-                                                                       ),
-                                                                     ),
-                                                                     Padding(
-                                                                       padding: const EdgeInsets.all(8.0),
-                                                                       child: InkWell(
-                                                                         onTap: () async {
-                                                                           ssetState(() {
-                                                                             sabhaDate = "";
-                                                                             sabhaTime = "";
-                                                                             isSabha = true;
-                                                                           });
-                                                                           Navigator.pop(context);
-                                                                         },
-                                                                         child: const Text(
-                                                                           "Cancel",
-                                                                           style: TextStyle(
-                                                                               fontSize: 16,
-                                                                               color: Colors.red,
-                                                                               fontWeight: FontWeight.bold),
-                                                                         ),
-                                                                       ),
-                                                                     ),
-                                                                   ],
-                                                                 );
-                                                               },
-                                                             ),
-                                                           ).whenComplete(() => setState(() {}));
-                                                         },
-                                                         padding: EdgeInsets.zero,
-                                                         splashRadius: 20,
-                                                         icon: const Icon(
-                                                           Icons.edit,
-                                                           color: Colors.purple,
-                                                         ),
-                                                       ),
-                                                       GestureDetector(
-                                                         onTap: () {},
-                                                         child: Container(
-                                                           alignment:
-                                                           Alignment.centerLeft,
-                                                           width: 35,
-                                                           height: 25,
-                                                           child: Image.asset(
-                                                               Global.wp),
-                                                         ),
-                                                       ),],)
-                                                    ],
-                                                  ),
-
-                                                ],
-                                              ),
-                                            ),
-                                          ),
-
-                                        ],
-                                      ),
-                                      SizedBox(
-                                        height: 5,
-                                      ),
-                                      Row(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.spaceAround,
-                                        children: [
-                                          Flexible(
-                                            child: Text(
-                                              sabha.data![index].totalYuvak
-                                                  .toString()
-                                                  .padLeft(2, "0"),
-                                              style: TextStyle(
-                                                  fontSize: 18,
-                                                  color: Colors.blue,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                          ),
-                                          Flexible(child: Text("|")),
-                                          Flexible(
-                                            child: Text(
-                                              sabha.data![index].present
-                                                  .toString()
-                                                  .padLeft(2, "0"),
-                                              style: TextStyle(
-                                                  fontSize: 18,
-                                                  color: Colors.green,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                          ),
-                                          Flexible(child: Text("|")),
-                                          Flexible(
-                                            child: Text(
-                                              sabha.data![index].absent
-                                                  .toString()
-                                                  .padLeft(2, "0"),
-                                              style: TextStyle(
-                                                  fontSize: 18,
-                                                  color: Colors.red,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                          ),
-                                          Flexible(child: Text("|")),
-                                          Flexible(
-                                            child: Text(
-                                              sabha.data![index].undefine
-                                                  .toString()
-                                                  .padLeft(2, "0"),
-                                              style: TextStyle(
-                                                  fontSize: 18,
-                                                  color: Colors.blueGrey,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          );
+                          if (sabhaData.length != 0) {
+                            return showData(sabhaData[index]);
+                          }
+                          return showData(sabha.data![index]);
                         },
                       );
                     }),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget showData(Data? data) {
+    return GestureDetector(
+      onTap: () {
+        FocusManager.instance.primaryFocus?.unfocus();
+        Navigator.push(
+            context,
+            CupertinoPageRoute(
+              builder: (context) => YuvakListScreen(
+                  tid: Preferences.tid.toString(),
+                  yid: Preferences.yid.toString(),
+                  kk_level: Preferences.kkLevel.toString(),
+                  sid: data.sid.toString(),
+                  title: Global.att),
+            ));
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
+        child: Card(
+          elevation: Global.elevation,
+          shape: Global.cardBorder,
+          shadowColor: Global.shadowColor,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Flexible(
+                      fit: FlexFit.tight,
+                      flex: 3,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8.0, vertical: 0),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              child: Text(
+                                data!.title.toString(),
+                                style: TextStyle(
+                                    fontSize: 18, fontWeight: FontWeight.w600),
+                              ),
+                            ),
+                            SizedBox(
+                              height: 5,
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  "${data.date.toString()} | ${DateFormat("h:m a").format(DateFormat("hh:mm").parse(data.time.toString()))}",
+                                  style: TextStyle(
+                                      color: Colors.blueGrey, fontSize: 14),
+                                ),
+                                Row(
+                                  children: [
+                                    if (DateFormat(Global.dateFormat)
+                                            .format(DateTime(
+                                                DateTime.now().year,
+                                                DateTime.now().month,
+                                                DateTime.now().day))
+                                            .compareTo(
+                                                DateFormat(Global.dateFormat)
+                                                    .parse(data.date.toString())
+                                                    .toString()) <=
+                                        0)
+                                      IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        onPressed: () async {
+                                          setState(() {
+                                            sabhaDate = data.date.toString();
+                                            sabhaTime = data.time.toString();
+                                            isSabha =
+                                                data.isSabha.toString() == "0"
+                                                    ? false
+                                                    : true;
+                                          });
+                                          showDialog(
+                                            barrierDismissible: false,
+                                            context: context,
+                                            builder: (context) =>
+                                                StatefulBuilder(
+                                              builder: (context, ssetState) {
+                                                return AlertDialog(
+                                                  shape: Global.cardBorder,
+                                                  alignment: Alignment.center,
+                                                  actionsAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceEvenly,
+                                                  title: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Text(
+                                                        "Edit Sabha",
+                                                        style: TextStyle(
+                                                            fontSize: 20),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  content: Form(
+                                                    key: formKey,
+                                                    child: Column(
+                                                      mainAxisSize:
+                                                          MainAxisSize.min,
+                                                      children: [
+                                                        TextFormField(
+                                                          initialValue: data
+                                                              .title
+                                                              .toString(),
+                                                          onSaved: (newValue) {
+                                                            ssetState(() {
+                                                              reason = newValue;
+                                                            });
+                                                          },
+                                                          validator: (value) {
+                                                            if (value!
+                                                                .isEmpty) {
+                                                              return Global.req;
+                                                            }
+                                                            return null;
+                                                          },
+                                                          cursorColor:
+                                                              const Color
+                                                                      .fromRGBO(
+                                                                  25,
+                                                                  118,
+                                                                  218,
+                                                                  1),
+                                                          decoration:
+                                                              inputDecoration(
+                                                                  labelText:
+                                                                      "Title....."),
+                                                        ),
+                                                        SizedBox(
+                                                          height: 10,
+                                                        ),
+                                                        TextFormField(
+                                                          onTap: () async {
+                                                            final DateTime?
+                                                                picked =
+                                                                await showDatePicker(
+                                                                    context:
+                                                                        context,
+                                                                    helpText:
+                                                                        "Select Date ",
+                                                                    initialDate:
+                                                                        date!,
+                                                                    firstDate:
+                                                                        DateTime(
+                                                                            1900),
+                                                                    lastDate:
+                                                                        date!);
+                                                            if (date != null &&
+                                                                picked !=
+                                                                    null) {
+                                                              ssetState(
+                                                                () {
+                                                                  sabhaDate = DateFormat(
+                                                                          Global
+                                                                              .dateFormat)
+                                                                      .format(
+                                                                          picked)
+                                                                      .toString();
+                                                                },
+                                                              );
+                                                              print(sabhaDate);
+                                                            }
+                                                          },
+                                                          controller:
+                                                              TextEditingController(
+                                                                  text:
+                                                                      sabhaDate),
+                                                          onSaved: (newValue) {
+                                                            ssetState(() {
+                                                              sabhaDate =
+                                                                  newValue;
+                                                            });
+                                                          },
+                                                          validator: (value) {
+                                                            if (value!
+                                                                .isEmpty) {
+                                                              return Global.req;
+                                                            }
+                                                            return null;
+                                                          },
+                                                          readOnly: true,
+                                                          cursorColor:
+                                                              const Color
+                                                                      .fromRGBO(
+                                                                  25,
+                                                                  118,
+                                                                  218,
+                                                                  1),
+                                                          decoration:
+                                                              inputDecoration(
+                                                                  labelText:
+                                                                      "Select Date"),
+                                                        ),
+                                                        SizedBox(
+                                                          height: 10,
+                                                        ),
+                                                        TextFormField(
+                                                          onTap: () async {
+                                                            time = await showTimePicker(
+                                                                context:
+                                                                    context,
+                                                                initialTime:
+                                                                    TimeOfDay
+                                                                        .now());
+
+                                                            if (time != null) {
+                                                              ssetState(() {
+                                                                sabhaTime =
+                                                                    "${time!.hour}:${time!.minute}";
+                                                              });
+                                                            }
+                                                          },
+                                                          controller:
+                                                              TextEditingController(
+                                                                  text:
+                                                                      sabhaTime),
+                                                          onSaved: (newValue) {
+                                                            ssetState(() {
+                                                              sabhaTime =
+                                                                  newValue;
+                                                            });
+                                                          },
+                                                          validator: (value) {
+                                                            if (value!
+                                                                .isEmpty) {
+                                                              return Global.req;
+                                                            }
+                                                            return null;
+                                                          },
+                                                          readOnly: true,
+                                                          cursorColor:
+                                                              const Color
+                                                                      .fromRGBO(
+                                                                  25,
+                                                                  118,
+                                                                  218,
+                                                                  1),
+                                                          decoration:
+                                                              inputDecoration(
+                                                                  labelText:
+                                                                      "Select Time"),
+                                                        ),
+                                                        SizedBox(
+                                                          height: 10,
+                                                        ),
+                                                        Row(
+                                                          children: [
+                                                            Checkbox(
+                                                              visualDensity:
+                                                                  VisualDensity
+                                                                      .standard,
+                                                              shape: RoundedRectangleBorder(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              3)),
+                                                              value: isSabha,
+                                                              onChanged:
+                                                                  (value) {
+                                                                ssetState(() {
+                                                                  isSabha =
+                                                                      !isSabha!;
+                                                                });
+                                                              },
+                                                            ),
+                                                            Text("Sabha"),
+                                                          ],
+                                                        )
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  actions: [
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              8.0),
+                                                      child: InkWell(
+                                                        onTap: () async {
+                                                          formKey.currentState!
+                                                              .save();
+
+                                                          if (formKey
+                                                              .currentState!
+                                                              .validate()) {
+                                                            await Services
+                                                                .updateSabha(
+                                                              context: context,
+                                                              sid: data.sid
+                                                                  .toString(),
+                                                              title: reason
+                                                                  .toString(),
+                                                              date: sabhaDate,
+                                                              time: sabhaTime,
+                                                              isSabha:
+                                                                  isSabha ==
+                                                                          true
+                                                                      ? "1"
+                                                                      : "0",
+                                                            ).whenComplete(() =>
+                                                                Navigator.pop(
+                                                                    context));
+                                                            print(reason);
+                                                            print(sabhaDate);
+                                                            print(sabhaTime);
+                                                          }
+                                                        },
+                                                        child: const Text(
+                                                          "Edit",
+                                                          style: TextStyle(
+                                                              fontSize: 18,
+                                                              color:
+                                                                  Colors.green,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    Padding(
+                                                      padding:
+                                                          const EdgeInsets.all(
+                                                              8.0),
+                                                      child: InkWell(
+                                                        onTap: () async {
+                                                          ssetState(() {
+                                                            sabhaDate = "";
+                                                            sabhaTime = "";
+                                                            isSabha = true;
+                                                          });
+                                                          Navigator.pop(
+                                                              context);
+                                                        },
+                                                        child: const Text(
+                                                          "Cancel",
+                                                          style: TextStyle(
+                                                              fontSize: 16,
+                                                              color: Colors.red,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .bold),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                );
+                                              },
+                                            ),
+                                          ).whenComplete(() => setState(() {}));
+                                        },
+                                        padding: EdgeInsets.zero,
+                                        splashRadius: 20,
+                                        icon: const Icon(
+                                          Icons.edit,
+                                          color: Colors.purple,
+                                        ),
+                                      ),
+                                    GestureDetector(
+                                      onTap: () {},
+                                      child: Container(
+                                        alignment: Alignment.centerLeft,
+                                        width: 35,
+                                        height: 25,
+                                        child: Image.asset(Global.wp),
+                                      ),
+                                    ),
+                                  ],
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(
+                  height: 5,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    Flexible(
+                      child: Text(
+                        data.totalYuvak.toString().padLeft(2, "0"),
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.blue,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Flexible(child: Text("|")),
+                    Flexible(
+                      child: Text(
+                        data.present.toString().padLeft(2, "0"),
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.green,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Flexible(child: Text("|")),
+                    Flexible(
+                      child: Text(
+                        data.absent.toString().padLeft(2, "0"),
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.red,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                    Flexible(child: Text("|")),
+                    Flexible(
+                      child: Text(
+                        data.undefine.toString().padLeft(2, "0"),
+                        style: TextStyle(
+                            fontSize: 18,
+                            color: Colors.blueGrey,
+                            fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),

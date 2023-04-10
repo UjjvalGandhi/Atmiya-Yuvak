@@ -50,9 +50,7 @@ class _MyHomePageState extends State<YuvakHome> {
   List<Data> yuvakData = [];
   List<Data> yuvakMainData = [];
 
-  Future<void> removeUrlFromCache(String photoUrl) async {
-    await CachedNetworkImage.evictFromCache(photoUrl);
-  }
+
 
   @override
   void initState() {
@@ -149,7 +147,7 @@ class _MyHomePageState extends State<YuvakHome> {
       floatingActionButton: FloatingActionButton(
           mini: true,
           onPressed: () {
-
+            FocusManager.instance.primaryFocus?.unfocus();
             Navigator.push(
                 context,
                 CupertinoPageRoute(
@@ -159,7 +157,10 @@ class _MyHomePageState extends State<YuvakHome> {
                           tid: widget.tid.toString(),
                           kkId: widget.kkId,
                           yid: widget.yid,
-                        ))).then((value) {
+                        ))).then((value) async {
+                          if(Preferences.kkLevel == "1"){
+                            await Services.getTeamsOption();
+                          }
 
               setState(() {});
             } );
@@ -440,6 +441,7 @@ class _MyHomePageState extends State<YuvakHome> {
                                     Flexible(
                                       child: IconButton(
                                         onPressed: () {
+                                          FocusManager.instance.primaryFocus?.unfocus();
                                           Navigator.push(
                                               context,
                                               CupertinoPageRoute(
@@ -465,6 +467,7 @@ class _MyHomePageState extends State<YuvakHome> {
                                     Flexible(
                                       child: IconButton(
                                         onPressed: () {
+                                          FocusManager.instance.primaryFocus?.unfocus();
                                           Navigator.push(
                                             context,
                                             CupertinoPageRoute(
@@ -491,6 +494,7 @@ class _MyHomePageState extends State<YuvakHome> {
                                     Flexible(
                                       child: IconButton(
                                         onPressed: () {
+                                          FocusManager.instance.primaryFocus?.unfocus();
                                           Navigator.push(
                                               context,
                                               CupertinoPageRoute(
