@@ -30,6 +30,7 @@ class Global {
   // Error Messages
   static const req = "Required";
   static const dateFormat = "yyyy-MM-dd";
+  static const viewDateFormat = "dd-MM-yyyy";
 
   //DropDown
   static Edu? edu;

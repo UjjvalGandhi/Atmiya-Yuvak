@@ -277,6 +277,7 @@ class _MyHomePageState extends State<YuvakHome> {
                       );
                     }
                     return ListView.builder(
+padding:EdgeInsets.only(bottom: 70),
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
                       itemCount: yuvakData.length != 0 ?yuvakData.length :yuvak.data!.length,

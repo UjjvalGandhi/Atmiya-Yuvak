@@ -580,9 +580,9 @@ class _RemarksScreenState extends State<RemarksScreen> {
                 children: [
                   Flexible(
                     child: Text(
-                      DateFormat(Global.dateFormat)
-                          .format(DateTime.parse(ddata.cdt.toString()))
-                          .toString(),
+                      DateFormat(Global.viewDateFormat)
+                          .format(DateTime.parse(ddata.cdt
+                          .toString())),
                       style: TextStyle(fontSize: 14, color: Colors.blueGrey),
                     ),
                   ),

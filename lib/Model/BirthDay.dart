@@ -47,6 +47,7 @@ class Data {
   int? isDeleted;
   int? gid;
   String? tname;
+  String? newDob;
   Kk? kk;
 
   Data(
@@ -72,6 +73,7 @@ class Data {
         this.isDeleted,
         this.gid,
         this.tname,
+        this.newDob,
         this.kk});
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -97,6 +99,7 @@ class Data {
     isDeleted = json['isDeleted'];
     gid = json['gid'];
     tname = json['tname'];
+    newDob = json['newDob'];
     kk = json['kk'] != null ? new Kk.fromJson(json['kk']) : null;
   }
 
@@ -124,6 +127,7 @@ class Data {
     data['isDeleted'] = this.isDeleted;
     data['gid'] = this.gid;
     data['tname'] = this.tname;
+    data['newDob'] = this.newDob;
     if (this.kk != null) {
       data['kk'] = this.kk!.toJson();
     }

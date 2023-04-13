@@ -131,6 +131,7 @@ class _AlertsHomeState extends State<AlertsHome> {
                           shrinkWrap: true,
                           itemCount: yuvak.data!.length,
                           itemBuilder: (context, index) {
+
                             return Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8.0, vertical: 0),
@@ -376,6 +377,8 @@ class _AlertsHomeState extends State<AlertsHome> {
                             );
                           },
                         ),
+
+                        if(yuvak.alters != null && yuvak.alters != [] && yuvak.alters.toString() != "[]" && yuvak.alters.toString() != "null")
                         Padding(
                           padding: EdgeInsets.symmetric(
                               horizontal: 20, vertical: 10),
@@ -401,18 +404,14 @@ class _AlertsHomeState extends State<AlertsHome> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8.0, vertical: 0),
                               child: Card(
-                                elevation: DateFormat(Global.dateFormat)
-                                            .format(DateTime.now())
-                                            .toString() ==
-                                        yuvak.alters![index].dob.toString()
+                                elevation: DateFormat("dd-MM").format(DateTime(0000,DateTime.now().month, DateTime.now().day )).toString() ==
+                                    DateFormat("dd-MM").format(DateTime.parse(yuvak.alters![index].dob.toString())).toString()
                                     ? 0
                                     : Global.elevation,
                                 shape: Global.cardBorder,
                                 shadowColor: Global.shadowColor,
-                                color: DateFormat(Global.dateFormat)
-                                            .format(DateTime.now())
-                                            .toString() ==
-                                        yuvak.alters![index].dob.toString()
+                                color: DateFormat("dd-MM").format(DateTime(0000,DateTime.now().month, DateTime.now().day )).toString() ==
+                            DateFormat("dd-MM").format(DateTime.parse(yuvak.alters![index].dob.toString())).toString()
                                     ? Colors.blue.withOpacity(0.1)
                                     : Colors.white,
                                 child: Padding(
@@ -495,7 +494,7 @@ class _AlertsHomeState extends State<AlertsHome> {
                                                 ),
                                               ),
                                               Text(
-                                                "${yuvak.alters![index].dob.toString()} | ${yuvak.alters![index].tname.toString()}",
+                                                "${DateFormat(Global.viewDateFormat).format(DateTime.parse(yuvak.alters![index].dob.toString()))} | ${yuvak.alters![index].tname.toString()}",
                                                 style: TextStyle(
                                                     color: Colors.blueGrey,
                                                     fontSize: 14),
@@ -685,20 +684,21 @@ class _AlertsHomeState extends State<AlertsHome> {
                         scrollDirection: Axis.horizontal,
                         itemCount: birth.data!.length,
                         itemBuilder: (context, index) {
+                          //print(DateFormat(Global.viewDateFormat).format(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 1)).toString());
                           return SizedBox(
                             width: SizeConfig.widthMultiplier! * 90,
                             child: Padding(
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 8.0, vertical: 0),
                               child: Card(
-                      elevation: DateFormat(Global.dateFormat).format(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 1)).toString() ==
-                      birth.data![index].dob.toString()
+                      elevation: DateFormat(Global.viewDateFormat).format(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 1)).toString() ==
+                      birth.data![index].newDob.toString()
                       ? 0
                           : Global.elevation,
                       shape: Global.cardBorder,
                       shadowColor: Global.shadowColor,
-                      color:DateFormat(Global.dateFormat).format(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 1)).toString() ==
-                          birth.data![index].dob.toString()
+                      color:DateFormat(Global.viewDateFormat).format(DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day + 1)).toString() ==
+                          birth.data![index].newDob.toString()
                       ? Colors.lightGreenAccent.withOpacity(0.1)
                           : Colors.white,
                                 child: Padding(
@@ -780,7 +780,7 @@ class _AlertsHomeState extends State<AlertsHome> {
                                                 ),
                                               ),
                                               Text(
-                                                "${birth.data![index].dob.toString()} | ${birth.data![index].tname.toString()}",
+                                                "${birth.data![index].newDob.toString()} | ${birth.data![index].tname.toString()}",
                                                 style: TextStyle(
                                                     color: Colors.blueGrey,
                                                     fontSize: 14),

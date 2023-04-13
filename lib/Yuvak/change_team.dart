@@ -32,10 +32,74 @@ class ChnageTeamScreen extends StatefulWidget {
 
 class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
-  Random random = Random(10000);
+  List<Data> yuvakData = [];
+  List<Data> yuvakMainData = [];
 
-  Future<void> removeUrlFromCache(String photoUrl) async {
-    await CachedNetworkImage.evictFromCache(photoUrl);
+  @override
+  void initState() {
+    getData();
+    super.initState();
+  }
+  getData() async {
+    await Services.getOnlyKK(context: context, yid: widget.yid.toString())
+        .then((value) {
+      setState(() {
+        if (value.data != null) {
+          yuvakMainData = value.data!;
+        }
+        print("ssss"+yuvakData.length.toString());
+      });
+    });
+  }
+
+  void onSearch(String text) {
+    setState(() {
+      yuvakData = [];
+    });
+    print(text);
+    if (text == "") {
+      return;
+    }
+    yuvakMainData.forEach((e) {
+      if (e.tname
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          yuvakData.add(e);
+        });
+      }
+      if (e.name
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          yuvakData.add(e);
+        });
+      }
+      if (e.surname
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          yuvakData.add(e);
+        });
+      }
+      if (e.mobile
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          yuvakData.add(e);
+        });
+      }
+    });
+
+    setState(() {
+      yuvakData.toList().toSet();
+    });
+
+    print("sssss" + yuvakData.toString());
   }
 
   @override
@@ -65,7 +129,7 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
               children: [
                 Padding(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15),
+                      const EdgeInsets.symmetric(horizontal: 8.0, vertical: 15),
                   child: Card(
                     elevation: Global.elevation,
                     shape: Global.cardBorder,
@@ -77,8 +141,8 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
                       hintText: 'Search by name, number....',
                       prefixIconData: Icons.search,
                       obscureText: false,
-                      onSaved: (value) {
-                        //email = value;
+                      onChange: (value) {
+                        onSearch(value.toString());
                       },
                     ),
                   ),
@@ -104,192 +168,172 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
                     return ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      itemCount: yuvak.data!.length,
+                      itemCount: yuvakData.length != 0 ?yuvakData.length :yuvak.data!.length ,
                       itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () async {
-
-                            showDialog(
-                              context: context,
-                              builder: (context) =>
-                                  AlertDialog(
-                                    shape:
-                                    Global.cardBorder,
-                                    alignment:
-                                    Alignment.center,
-                                    actionsAlignment:
-                                    MainAxisAlignment
-                                        .spaceEvenly,
-                                    title: Text(
-                                      "Do you want to join ${yuvak.data![index].name.toString()} ${yuvak.data![index].surname.toString()}'s team?",
-                                      style: TextStyle(
-                                          fontSize: 20),
-                                    ),
-                                    actions: [
-                                      Padding(
-                                        padding:
-                                        const EdgeInsets
-                                            .all(8.0),
-                                        child: InkWell(
-                                          onTap: ()async{
-                                            await Services.changeTeam(context: context,
-                                              new_kk: yuvak.data![index].yid.toString(),
-                                              old_kk:widget.yid.toString(),
-                                            );
-                                          },
-                                          child: Text(
-                                            "Yes",
-                                            style: TextStyle(
-                                                fontSize:
-                                                18,
-                                                color: Colors
-                                                    .green,
-                                                fontWeight:
-                                                FontWeight
-                                                    .bold),
-                                          ),
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding:
-                                        const EdgeInsets
-                                            .all(8.0),
-                                        child: InkWell(
-                                          onTap: () {
-                                            Navigator.pop(
-                                                context);
-                                          },
-                                          child: Text(
-                                            "No",
-                                            style: TextStyle(
-                                                fontSize:
-                                                18,
-                                                color: Colors
-                                                    .red,
-                                                fontWeight:
-                                                FontWeight
-                                                    .bold),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                            );
-
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8.0, vertical: 0),
-                            child: Card(
-                              elevation: Global.elevation,
-                              shape: Global.cardBorder,
-                              shadowColor: Global.shadowColor,
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    if (yuvak.data![index].img.toString() == "")
-                                      Flexible(
-                                        fit: FlexFit.tight,
-                                        flex: 2,
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Container(
-                                              height: 90,
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                BorderRadius.circular(15),
-                                                image: const DecorationImage(
-                                                  fit: BoxFit.cover,
-                                                  image: AssetImage(
-                                                    Global.noImage,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    if (yuvak.data![index].img.toString() != "")
-                                      Flexible(
-                                        fit: FlexFit.tight,
-                                        flex: 2,
-                                        child: Column(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Container(
-                                              height: 90,
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                BorderRadius.circular(15),
-                                                image: DecorationImage(
-                                                  fit: BoxFit.cover,
-                                                  image: NetworkImage(
-                                                    Global.imgUrl +
-                                                        yuvak.data![index].img
-                                                            .toString(),
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    Flexible(
-                                      fit: FlexFit.tight,
-                                      flex: 5,
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 8.0, vertical: 5),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                          children: [
-
-                                            Text(
-                                              "${yuvak.data![index].tname
-                                                  .toString()}",
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.teal),
-                                            ),
-                                            Text(
-                                              "${yuvak.data![index].name
-                                                  .toString()} ${yuvak
-                                                  .data![index].surname
-                                                  .toString()}",
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.black),
-                                            ),
-                                            Text(
-                                              "${yuvak.data![index].mobile
-                                                  .toString()}",
-                                              style: TextStyle(
-                                                  color: Colors.blueGrey,
-                                                  fontSize: 16),
-                                            ),
-
-
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
+                        if(yuvakData.length != 0){
+                          return showData(yuvakData[index]);
+                        }
+                        return showData(yuvak.data![index]);
                       },
                     );
                   },
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget showData(Data data){
+    return GestureDetector(
+      onTap: () async {
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            shape: Global.cardBorder,
+            alignment: Alignment.center,
+            actionsAlignment: MainAxisAlignment.spaceEvenly,
+            title: Text(
+              "Do you want to join ${data.name.toString()} ${data.surname.toString()}'s team?",
+              style: TextStyle(fontSize: 20),
+            ),
+            actions: [
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: InkWell(
+                  onTap: () async {
+                    await Services.changeTeam(
+                      context: context,
+                      new_kk:
+                      data.yid.toString(),
+                      old_kk: widget.yid.toString(),
+                    );
+                  },
+                  child: Text(
+                    "Yes",
+                    style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.green,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: InkWell(
+                  onTap: () {
+                    Navigator.pop(context);
+                  },
+                  child: Text(
+                    "No",
+                    style: TextStyle(
+                        fontSize: 18,
+                        color: Colors.red,
+                        fontWeight: FontWeight.bold),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+            horizontal: 8.0, vertical: 0),
+        child: Card(
+          elevation: Global.elevation,
+          shape: Global.cardBorder,
+          shadowColor: Global.shadowColor,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                if (data.img.toString() == "")
+                  Flexible(
+                    fit: FlexFit.tight,
+                    flex: 2,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          height: 90,
+                          decoration: BoxDecoration(
+                            borderRadius:
+                            BorderRadius.circular(15),
+                            image: const DecorationImage(
+                              fit: BoxFit.cover,
+                              image: AssetImage(
+                                Global.noImage,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                if (data.img.toString() != "")
+                  Flexible(
+                    fit: FlexFit.tight,
+                    flex: 2,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(
+                          height: 90,
+                          decoration: BoxDecoration(
+                            borderRadius:
+                            BorderRadius.circular(15),
+                            image: DecorationImage(
+                              fit: BoxFit.cover,
+                              image: NetworkImage(
+                                Global.imgUrl +
+                                    data.img
+                                        .toString(),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                Flexible(
+                  fit: FlexFit.tight,
+                  flex: 5,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 8.0, vertical: 5),
+                    child: Column(
+                      mainAxisAlignment:
+                      MainAxisAlignment.start,
+                      crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "${data.tname.toString()}",
+                          style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.teal),
+                        ),
+                        Text(
+                          "${data.name.toString()} ${data.surname.toString()}",
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.black),
+                        ),
+                        Text(
+                          "${data.mobile.toString()}",
+                          style: TextStyle(
+                              color: Colors.blueGrey,
+                              fontSize: 16),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),

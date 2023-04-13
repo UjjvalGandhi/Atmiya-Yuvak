@@ -369,9 +369,9 @@ class _TaskYuvakScreenState extends State<TaskYuvakScreen> {
                 children: [
                   Flexible(
                     child: Text(
-                      DateFormat(Global.dateFormat)
-                          .parse(data!.cdt
-                          .toString())
+                      DateFormat(Global.viewDateFormat)
+                          .format(DateTime.parse(data!.cdt
+                          .toString()))
                           .toString()
                           .split(" ")
                           .first
@@ -878,9 +878,9 @@ class _TaskYuvakScreenState extends State<TaskYuvakScreen> {
                             flex: 4,
                             fit: FlexFit.tight,
                             child: Text(
-                              DateFormat(Global.dateFormat)
-                                  .parse(data.lastdate
-                                  .toString())
+                              DateFormat(Global.viewDateFormat)
+                                  .format(DateTime.parse(data.lastdate
+                                  .toString()))
                                   .toString()
                                   .split(" ")
                                   .first
@@ -949,7 +949,9 @@ class _TaskYuvakScreenState extends State<TaskYuvakScreen> {
                           child: Row(
                             children: [
                               Text("Last Date: ",style: TextStyle(fontSize: 16),),
-                              Text(lastDate.toString(),style: TextStyle(fontSize: 16,color: Colors.deepOrange),),
+                              Text(    DateFormat(Global.viewDateFormat)
+                                  .format(DateTime.parse(lastDate
+                                  .toString())),style: TextStyle(fontSize: 16,color: Colors.deepOrange),),
                             ],
                           ),
                         ),

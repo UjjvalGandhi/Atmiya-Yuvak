@@ -453,7 +453,9 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "${data.date.toString()} | ${DateFormat("h:m a").format(DateFormat("hh:mm").parse(data.time.toString()))}",
+                                  "${  DateFormat(Global.viewDateFormat)
+                                      .format(DateTime.parse(data.date
+                                      .toString()))} | ${DateFormat("h:m a").format(DateFormat("hh:mm").parse(data.time.toString()))}",
                                   style: TextStyle(
                                       color: Colors.blueGrey, fontSize: 14),
                                 ),

@@ -10,6 +10,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class DrawerWidget extends StatelessWidget {
   @override
@@ -180,11 +181,13 @@ class DrawerWidget extends StatelessWidget {
                 ),
                 ListTile(
                   onTap: () async {
+                    EasyLoading.show();
                     await FirebaseMessaging.instance
                         .unsubscribeFromTopic(Preferences.yid.toString());
                     await FirebaseMessaging.instance
                         .unsubscribeFromTopic("all");
                     await Preferences.setLogout();
+                    EasyLoading.dismiss();
                     Navigator.pushReplacement(
                         context,
                         CupertinoPageRoute(

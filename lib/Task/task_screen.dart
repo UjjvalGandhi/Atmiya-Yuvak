@@ -166,7 +166,7 @@ class _TaskScreenState extends State<TaskScreen> {
                       kk_id: Preferences.kkId),
                   builder: (context, snapshot) {
                     if (!snapshot.hasData) {
-                      return CupertinoActivityIndicator(
+                      return const CupertinoActivityIndicator(
                         radius: 18,
                       );
                     }
@@ -240,7 +240,7 @@ class _TaskScreenState extends State<TaskScreen> {
                           .split(" ")
                           .first
                           .toString(),
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontSize: 14,
                           color: Colors.blueGrey),
                     ),
@@ -250,7 +250,7 @@ class _TaskScreenState extends State<TaskScreen> {
             ),
             Card(
               elevation: Global.elevation,
-              shape: RoundedRectangleBorder(
+              shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(15),
                   bottomRight: Radius.circular(15),
@@ -263,7 +263,7 @@ class _TaskScreenState extends State<TaskScreen> {
                       top: BorderSide(
                           width: 3.0,
                           strokeAlign: StrokeAlign.inside,
-                          color: data!.isCompleted
+                          color: data.isCompleted
                               .toString() == "1" ? Colors.green : Colors.red,
                           style: BorderStyle.solid),
                     )),
@@ -278,7 +278,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                 data.taskname
                                     .toString(),
                                 maxLines: null,
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.black)),
                           ),
@@ -290,31 +290,31 @@ class _TaskScreenState extends State<TaskScreen> {
                         children: [
                           Flexible(
                             child: Text(
-                                "${data!.subYuvak!.name.toString()} ${data!
+                                "${data.subYuvak!.name.toString()} ${data
                                     .subYuvak!.surname.toString()}"
                                     .toString(),
                                 maxLines: null,
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontSize: 16,
                                     color: Colors.blueGrey)),
                           ),
                           Flexible(
                             child: Text(
-                                "${data!.subYuvak!.tname}  "
+                                "${data.subYuvak!.tname}  "
                                     .toString(),
                                 maxLines: null,
-                                style: TextStyle(
+                                style: const TextStyle(
                                     fontSize: 14,
                                     color: Colors.blueGrey)),
                           ),
                         ],
                       ),
-                      SizedBox(
+                      const SizedBox(
                         height: 5,
                       ),
                       Row(
                         children: [
-                          if (data!.isCompleted
+                          if (data.isCompleted
                               .toString() ==
                               "0")
                             Flexible(
@@ -325,19 +325,19 @@ class _TaskScreenState extends State<TaskScreen> {
                                     context: context,
                                     builder: (context) =>
                                         AlertDialog(
-                                          titlePadding: EdgeInsets
+                                          titlePadding: const EdgeInsets
                                               .symmetric(
                                               horizontal: 15,
                                               vertical: 15),
                                           contentPadding:
-                                          EdgeInsets
+                                          const EdgeInsets
                                               .symmetric(
                                               horizontal:
                                               20,
                                               vertical:
                                               0),
                                           actionsPadding:
-                                          EdgeInsets
+                                          const EdgeInsets
                                               .symmetric(
                                               vertical:
                                               20),
@@ -353,7 +353,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                             MainAxisAlignment
                                                 .center,
                                             children: [
-                                              Text(
+                                              const Text(
                                                 "New Remark",
                                                 style: TextStyle(
                                                     fontSize: 20),
@@ -427,7 +427,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                                     // print(remark);
                                                   }
                                                 },
-                                                child: Text(
+                                                child: const Text(
                                                   "Add",
                                                   style: TextStyle(
                                                       fontSize:
@@ -478,7 +478,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                 ),
                               ),
                             ),
-                          if (data!.isCompleted
+                          if (data.isCompleted
                               .toString() ==
                               "0")
                             Flexible(
@@ -498,21 +498,21 @@ class _TaskScreenState extends State<TaskScreen> {
                                           builder: (context,
                                               ssetState) {
                                             return AlertDialog(
-                                              titlePadding: EdgeInsets
+                                              titlePadding: const EdgeInsets
                                                   .symmetric(
                                                   horizontal:
                                                   15,
                                                   vertical:
                                                   15),
                                               contentPadding:
-                                              EdgeInsets
+                                              const EdgeInsets
                                                   .symmetric(
                                                   horizontal:
                                                   20,
                                                   vertical:
                                                   0),
                                               actionsPadding:
-                                              EdgeInsets
+                                              const EdgeInsets
                                                   .symmetric(
                                                   vertical:
                                                   20),
@@ -528,7 +528,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                                 MainAxisAlignment
                                                     .center,
                                                 children: [
-                                                  Text(
+                                                  const Text(
                                                     "Edit Task",
                                                     style: TextStyle(
                                                         fontSize:
@@ -577,7 +577,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                                           labelText:
                                                           "Title....."),
                                                     ),
-                                                    SizedBox(
+                                                    const SizedBox(
                                                       height: 10,
                                                     ),
                                                     TextFormField(
@@ -646,7 +646,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                                           labelText:
                                                           "Select Last Date"),
                                                     ),
-                                                    SizedBox(
+                                                    const SizedBox(
                                                       height: 10,
                                                     ),
                                                     Row(
@@ -670,7 +670,7 @@ class _TaskScreenState extends State<TaskScreen> {
                                                                 });
                                                           },
                                                         ),
-                                                        Text(
+                                                        const Text(
                                                             "Task Completed ?"),
                                                       ],
                                                     )
@@ -785,14 +785,14 @@ class _TaskScreenState extends State<TaskScreen> {
                             flex: 4,
                             fit: FlexFit.tight,
                             child: Text(
-                              DateFormat(Global.dateFormat)
-                                  .parse(data.lastdate
-                                  .toString())
+                              DateFormat(Global.viewDateFormat)
+                                  .format(DateTime.parse(data.lastdate
+                                  .toString()))
                                   .toString()
                                   .split(" ")
                                   .first
                                   .toString(),
-                              style: TextStyle(
+                              style: const TextStyle(
                                   fontSize: 14,
                                   color: Colors.blueGrey),
                               textAlign: TextAlign.end,
@@ -821,7 +821,7 @@ class _TaskScreenState extends State<TaskScreen> {
         return GestureDetector(
           onTap: () => Navigator.of(context).pop(),
           child: Container(
-            color: Color.fromRGBO(0, 0, 0, 0.001),
+            color: const Color.fromRGBO(0, 0, 0, 0.001),
             child: GestureDetector(
               onTap: () {},
               child: DraggableScrollableSheet(
@@ -830,11 +830,11 @@ class _TaskScreenState extends State<TaskScreen> {
                 maxChildSize: 0.75,
                 builder: (_, controller) {
                   return Container(
-                    decoration: BoxDecoration(
+                    decoration: const BoxDecoration(
                       color: Colors.white,
                       borderRadius: BorderRadius.only(
-                        topLeft: const Radius.circular(25.0),
-                        topRight: const Radius.circular(25.0),
+                        topLeft: Radius.circular(25.0),
+                        topRight: Radius.circular(25.0),
                       ),
                     ),
                     child: Column(
@@ -845,32 +845,34 @@ class _TaskScreenState extends State<TaskScreen> {
                         ),
                         Padding(
                           padding:
-                          EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                          const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                           child: Row(
                             children: [
-                              Text(
+                              const Text(
                                 "Task: ",
                                 style: TextStyle(fontSize: 16),
                               ),
                               Text(
                                 title.toString(),
-                                style: TextStyle(fontSize: 16),
+                                style: const TextStyle(fontSize: 16),
                               ),
                             ],
                           ),
                         ),
                         Padding(
                           padding:
-                          EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                          const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
                           child: Row(
                             children: [
-                              Text(
+                              const Text(
                                 "Last Date: ",
                                 style: TextStyle(fontSize: 16),
                               ),
                               Text(
-                                lastDate.toString(),
-                                style: TextStyle(
+                                  DateFormat(Global.viewDateFormat)
+                                      .format(DateTime.parse(lastDate
+                                      .toString())).toString(),
+                                style: const TextStyle(
                                     fontSize: 16, color: Colors.deepOrange),
                               ),
                             ],
@@ -882,14 +884,14 @@ class _TaskScreenState extends State<TaskScreen> {
                             itemCount: taskRemark.length,
                             itemBuilder: (_, index) {
                               return Padding(
-                                padding: EdgeInsets.symmetric(
+                                padding: const EdgeInsets.symmetric(
                                     horizontal: 10, vertical: 5),
                                 child: Card(
                                   elevation: Global.elevation,
                                   shape: Global.cardBorder,
                                   shadowColor: Global.shadowColor,
                                   child: Padding(
-                                    padding: EdgeInsets.symmetric(
+                                    padding: const EdgeInsets.symmetric(
                                         horizontal: 10, vertical: 10),
                                     child: Text("${index + 1}) " +
                                         taskRemark[index].remark.toString()),
