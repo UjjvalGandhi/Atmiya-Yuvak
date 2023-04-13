@@ -154,6 +154,9 @@ class Services {
     String? tid,
     String? kkId,
     String? kkLevel,
+    String? eyear,
+    String? edesc,
+    String? edumark,
   }) async {
     try {
       EasyLoading.show();
@@ -187,7 +190,9 @@ class Services {
       request.fields["state"] = state.toString();
       request.fields["pincode"] = pincode.toString();
       request.fields["country"] = country.toString();
-
+      request.fields["emark"] = edumark.toString();
+      request.fields["edesc"] = edesc.toString();
+      request.fields["eyear"] = eyear.toString();
       print(request.fields);
 
       http.StreamedResponse res = await request.send();
@@ -223,6 +228,9 @@ class Services {
     String? kkId,
     String? aid,
     String? yid,
+    String? eyear,
+    String? edesc,
+    String? edumark,
     String? kkLevel,
   }) async {
     try {
@@ -259,6 +267,11 @@ class Services {
       request.fields["country"] = country.toString();
       request.fields["aid"] = aid.toString();
       request.fields["yid"] = yid.toString();
+      request.fields["emark"] = edumark.toString();
+      request.fields["edesc"] = edesc.toString();
+      request.fields["eyear"] = eyear.toString();
+
+
 
       print(request.fields);
 
@@ -1003,6 +1016,41 @@ class Services {
       EasyLoading.dismiss();
       log(e.toString());
       return Report();
+    }
+  }
+
+
+  static Future<bool> sendBdayNotificationToKK(
+      {BuildContext? context,String? new_kk_id, String? nid,String? yid,}) async {
+    try {
+      //  EasyLoading.show();
+      var url = Uri.parse(Global.sendBdayNotificationToKK);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "new_kk_id": new_kk_id.toString(),
+        "nid": nid.toString(),
+        "yid": yid.toString(),
+      };
+
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      KKTask data = KKTask.fromJson(jsonDecode(response.body));
+      if (data.error == false) {
+        EasyLoading.showSuccess("Successfully forwarded.");
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      //EasyLoading.dismiss();
+      log(e.toString());
+      return false;
     }
   }
 }

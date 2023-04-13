@@ -67,7 +67,7 @@ class _SplashScreenState extends State<SplashScreen>
                       await launchInBrowser(value.data!.androidUrl.toString());
                     },
                     child: Text(
-                      "Yes",
+                      "Update Now",
                       style: TextStyle(
                           fontSize: 18,
                           color: Colors.green,
@@ -82,7 +82,7 @@ class _SplashScreenState extends State<SplashScreen>
                       exit(0);
                     },
                     child: Text(
-                      "No",
+                      "Cancel",
                       style: TextStyle(
                           fontSize: 18,
                           color: Colors.red,
@@ -117,7 +117,7 @@ class _SplashScreenState extends State<SplashScreen>
                       await launchInBrowser(value.data!.iosUrl.toString());
                     },
                     child: Text(
-                      "Yes",
+                      "Update Now",
                       style: TextStyle(
                           fontSize: 18,
                           color: Colors.green,
@@ -132,7 +132,7 @@ class _SplashScreenState extends State<SplashScreen>
                       exit(0);
                     },
                     child: Text(
-                      "No",
+                      "Cancel",
                       style: TextStyle(
                           fontSize: 18,
                           color: Colors.red,

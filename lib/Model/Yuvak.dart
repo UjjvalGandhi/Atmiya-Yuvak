@@ -65,6 +65,9 @@ class Data {
   int? kkId;
   int? isLogin;
   int? eid;
+  String? edesc;
+  String? eyear;
+  String? emark;
   String? cdt;
   String? password;
   String? img;
@@ -135,7 +138,8 @@ class Data {
   this.total,
   this.p,
   this.ab,
-  this.un
+  this.un,
+        this.edesc,this.emark,this.eyear
       });
 
   Data.fromJson(Map<String, dynamic> json) {
@@ -181,6 +185,9 @@ class Data {
     p = json['P'];
     ab = json['Ab'];
     un = json['Un'];
+    emark = json['emark'];
+    eyear = json['eyear'];
+    edesc = json['edesc'];
   }
 
   Map<String, dynamic> toJson() {
@@ -227,6 +234,9 @@ class Data {
     data['P'] = this.p;
     data['Ab'] = this.ab;
     data['Un'] = this.un;
+    data['emark'] = this.emark;
+    data['eyear']=this.eyear;
+    data['edesc']-this.edesc;
     return data;
   }
 }

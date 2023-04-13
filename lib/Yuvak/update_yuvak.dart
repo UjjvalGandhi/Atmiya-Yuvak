@@ -46,6 +46,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
   String? country;
   String? remark;
   String? eduremark;
+  String? edumark;
+  String? edesc;
+  String? eyear;
   DateTime? date;
 
   @override
@@ -178,7 +181,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                     return null;
                   },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration: inputDecoration(labelText: "Yuvak Name"),
+                  decoration: inputDecoration(labelText: "Yuvak Name").copyWith(
+                      fillColor: Colors.redAccent.withOpacity(0.05),
+                      filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -188,12 +193,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                       fname = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Father Name"),
                 ),
@@ -205,12 +210,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                       sname = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Surname"),
                 ),
@@ -225,12 +230,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                       dob = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   readOnly: true,
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Date of Birth"),
@@ -257,7 +262,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                     ),
                   ],
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration: inputDecoration(labelText: "Phone Number"),
+                  decoration: inputDecoration(labelText: "Phone Number").copyWith(
+                      fillColor: Colors.redAccent.withOpacity(0.05),
+                      filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -267,12 +274,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                       address = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Address"),
                 ),
@@ -287,12 +294,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             city = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration:
                             inputDecoration(labelText: "City / Village"),
@@ -307,12 +314,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             pincode = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.allow(
@@ -336,12 +343,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             state = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration: inputDecoration(labelText: "State"),
                       ),
@@ -355,12 +362,12 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             country = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration: inputDecoration(labelText: "Country"),
                       ),
@@ -396,7 +403,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                 DropdownButtonFormField(
                   value: selectedEdu,
                   borderRadius: BorderRadius.circular(15),
-                  decoration: inputDecoration(labelText: "Select Education"),
+                  decoration: inputDecoration(labelText: "Select Education")  .copyWith(
+                      fillColor: Colors.redAccent.withOpacity(0.05),
+                      filled: true),
                   onChanged: (value) {
                     setState(() {
                       selectedEdu = value.toString();
@@ -408,6 +417,76 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             child: Text(e.name.toString()),
                           ))
                       .toList(),
+                ),
+
+                SizedBox(height: gap),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextFormField(
+                        initialValue: widget.yuvak!.edesc.toString(),
+                        onSaved: (newValue) {
+                          setState(() {
+                            edesc = newValue;
+                          });
+                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
+                        maxLines: null,
+                        minLines: 2,
+                        cursorColor: const Color.fromRGBO(25, 118, 218, 1),
+                        decoration:
+                        inputDecoration(labelText: "Edu description..."),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: gap),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextFormField(
+                        initialValue: widget.yuvak!.eyear.toString(),
+                        onSaved: (newValue) {
+                          setState(() {
+                            eyear = newValue;
+                          });
+                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
+                        cursorColor: const Color.fromRGBO(25, 118, 218, 1),
+                        decoration: inputDecoration(labelText: "Edu Year"),
+                      ),
+                    ),
+                    SizedBox(width: gap),
+                    Flexible(
+                      child: TextFormField(
+                        initialValue: widget.yuvak!.emark.toString(),
+                        onSaved: (newValue) {
+                          setState(() {
+                            edumark = newValue;
+                          });
+                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
+                        cursorColor: const Color.fromRGBO(25, 118, 218, 1),
+                        decoration:
+                        inputDecoration(labelText: "Edu Last Grade"),
+                      ),
+                    ),
+                  ],
                 ),
                 //SizedBox(height: gap),
                 // Row(
@@ -475,7 +554,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                 yid: widget.yuvak!.yid.toString(),
                                 kkId: widget.yuvak!.kkId.toString(),
                                 tid: widget.yuvak!.tid.toString(),
-                                    date: date.toString())
+                                edesc: edesc.toString(),
+                                edumark: edumark.toString(),
+                                eyear: eyear.toString())
                                 .then((value) async {
                               value.stream
                                   .bytesToString()
@@ -511,7 +592,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                 kkId: widget.yuvak!.kkId.toString(),
                                 tid: widget.yuvak!.tid.toString(),
                                 aid: widget.yuvak!.aid.toString(),
-                                    date: date.toString())
+                                edesc: edesc.toString(),
+                                edumark: edumark.toString(),
+                                eyear: eyear.toString())
                                 .then((value) async {
                               value.stream
                                   .bytesToString()

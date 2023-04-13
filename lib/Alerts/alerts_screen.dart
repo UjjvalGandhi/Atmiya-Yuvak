@@ -16,6 +16,7 @@ import 'package:atmiyayuvak/size_config.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:intl/intl.dart';
 import 'package:lottie/lottie.dart';
 
@@ -503,20 +504,23 @@ class _AlertsHomeState extends State<AlertsHome> {
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.start,
                                                 children: [
-                                                  // Flexible(
-                                                  //   child: IconButton(
-                                                  //     onPressed: () {
-                                                  //
-                                                  //   //    Navigator.push(context, CupertinoPageRoute(builder: (context) => RemarksScreen(title: "Remarks",yuvak: yuvak.alters![index],),));
-                                                  //     },
-                                                  //     padding: EdgeInsets.zero,
-                                                  //     splashRadius: 20,
-                                                  //     icon: const Icon(
-                                                  //       Icons.history_edu,
-                                                  //       color: Colors.blueGrey,
-                                                  //     ),
-                                                  //   ),
-                                                  // ),
+                                                  if(yuvak.alters![index].isForward.toString() =="0")
+                                                  Flexible(
+                                                    child: GestureDetector(
+                                                      onTap: () async {
+                                                        EasyLoading.show();
+                                                        await Services.sendBdayNotificationToKK(context: context,yid: yuvak.alters![index].yid.toString(),new_kk_id: Preferences.kkId,nid: yuvak.alters![index].nid.toString()).then((value) => setState((){}));
+                                                        EasyLoading.dismiss();
+                                                        },
+                                                      child: Container(
+                                                        width: 50,
+                                                        height: 25,
+                                                        child: Center(
+                                                            child: Icon(Icons.arrow_upward,color: Colors.redAccent,)
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
 
                                                   Flexible(
                                                     child: IconButton(
@@ -616,6 +620,8 @@ class _AlertsHomeState extends State<AlertsHome> {
                                                       ),
                                                     ),
                                                   ),
+
+
                                                 ],
                                               ),
                                             ],

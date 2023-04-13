@@ -23,7 +23,8 @@ class AddYuvakScreen extends StatefulWidget {
   String? kkId;
   String? yid;
 
-  AddYuvakScreen({Key? key, this.title, this.kkLevel, this.tid, this.kkId,this.yid})
+  AddYuvakScreen(
+      {Key? key, this.title, this.kkLevel, this.tid, this.kkId, this.yid})
       : super(key: key);
 
   @override
@@ -50,6 +51,9 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
   String? country;
   String? remark;
   String? eduremark;
+  String? edumark;
+  String? edesc;
+  String? eyear;
   DateTime? date;
 
   @override
@@ -74,7 +78,6 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
       );
     }
   }
-
 
   @override
   Widget build(BuildContext? context) {
@@ -150,6 +153,8 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                     borderRadius: BorderRadius.circular(15),
                     decoration: inputDecoration(labelText: "Select Team")
                         .copyWith(
+                            fillColor: Colors.redAccent.withOpacity(0.05),
+                            filled: true,
                             contentPadding:
                                 EdgeInsets.symmetric(horizontal: 10)),
                     onChanged: (value) {
@@ -158,7 +163,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                       });
                       print(selectedTeam);
                     },
-                    items: Global.teams!.data!
+                    items: Global.teams.data!
                         .map((e) => DropdownMenuItem(
                               value: e.tid,
                               child: Text(e.tname.toString()),
@@ -179,7 +184,9 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                     return null;
                   },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration: inputDecoration(labelText: "Yuvak Name"),
+                  decoration: inputDecoration(labelText: "Yuvak Name").copyWith(
+                      fillColor: Colors.redAccent.withOpacity(0.05),
+                      filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -188,12 +195,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                       fname = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Father Name"),
                 ),
@@ -204,12 +211,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                       sname = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Surname"),
                 ),
@@ -224,12 +231,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                       dob = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   readOnly: true,
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Date of Birth"),
@@ -238,7 +245,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                 TextFormField(
                   onSaved: (newValue) {
                     setState(() {
-                      phone = newValue;
+                      phone = newValue.toString().trim();
                     });
                   },
                   validator: (value) {
@@ -254,7 +261,10 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                     ),
                   ],
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration: inputDecoration(labelText: "Phone Number"),
+                  decoration: inputDecoration(labelText: "Phone Number")
+                      .copyWith(
+                          fillColor: Colors.redAccent.withOpacity(0.05),
+                          filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -263,12 +273,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                       address = newValue;
                     });
                   },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return Global.req;
-                    }
-                    return null;
-                  },
+                  // validator: (value) {
+                  //   if (value!.isEmpty) {
+                  //     return Global.req;
+                  //   }
+                  //   return null;
+                  // },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Address"),
                 ),
@@ -282,12 +292,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                             city = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration:
                             inputDecoration(labelText: "City / Village"),
@@ -301,12 +311,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                             pincode = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         keyboardType: TextInputType.number,
                         inputFormatters: [
                           FilteringTextInputFormatter.allow(
@@ -329,12 +339,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                             state = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration: inputDecoration(labelText: "State"),
                       ),
@@ -347,12 +357,12 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                             country = newValue;
                           });
                         },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return Global.req;
-                          }
-                          return null;
-                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration: inputDecoration(labelText: "Country"),
                       ),
@@ -387,7 +397,10 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                 SizedBox(height: gap),
                 DropdownButtonFormField(
                   borderRadius: BorderRadius.circular(15),
-                  decoration: inputDecoration(labelText: "Select Education"),
+                  decoration: inputDecoration(labelText: "Select Education")
+                      .copyWith(
+                          fillColor: Colors.redAccent.withOpacity(0.05),
+                          filled: true),
                   onChanged: (value) {
                     setState(() {
                       selectedEdu = value.toString();
@@ -426,6 +439,72 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                 //     ),
                 //   ],
                 // ),
+                SizedBox(height: gap),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextFormField(
+                        onSaved: (newValue) {
+                          setState(() {
+                            edesc = newValue;
+                          });
+                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
+                        maxLines: null,
+                        minLines: 2,
+                        cursorColor: const Color.fromRGBO(25, 118, 218, 1),
+                        decoration:
+                            inputDecoration(labelText: "Edu description..."),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: gap),
+                Row(
+                  children: [
+                    Flexible(
+                      child: TextFormField(
+                        onSaved: (newValue) {
+                          setState(() {
+                            eyear = newValue;
+                          });
+                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
+                        cursorColor: const Color.fromRGBO(25, 118, 218, 1),
+                        decoration: inputDecoration(labelText: "Edu Year"),
+                      ),
+                    ),
+                    SizedBox(width: gap),
+                    Flexible(
+                      child: TextFormField(
+                        onSaved: (newValue) {
+                          setState(() {
+                            edumark = newValue;
+                          });
+                        },
+                        // validator: (value) {
+                        //   if (value!.isEmpty) {
+                        //     return Global.req;
+                        //   }
+                        //   return null;
+                        // },
+                        cursorColor: const Color.fromRGBO(25, 118, 218, 1),
+                        decoration:
+                            inputDecoration(labelText: "Edu Last Grade"),
+                      ),
+                    ),
+                  ],
+                ),
                 SizedBox(height: gap! + gap! + gap!),
                 SizedBox(
                   width: SizeConfig.widthMultiplier! * 40,
@@ -450,38 +529,43 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                           if (image != null) {
                             print(image!.path);
                             await Services.addYuvak(
-                                context: context,
-                                isImg: true,
-                                image: image!.path.toString(),
-                                selectedEdu: selectedEdu,
-                                name: name,
-                                fname: fname,
-                                sname: sname,
-                                dob: dob,
-                                phone: phone,
-                                address: address,
-                                city: city,
-                                pincode: pincode,
-                                state: state,
-                                country: country,
-                                remark: remark,
-                                eduremark: eduremark,
-                                kkLevel: widget.kkLevel,
-                                kkId: widget.yid,
-                                tid: selectedTeam == null
-                                    ? widget.tid
-                                    : selectedTeam.toString(),
-                                date: date.toString())  .then((value) async {
+                                    context: context,
+                                    isImg: true,
+                                    image: image!.path.toString(),
+                                    selectedEdu: selectedEdu,
+                                    name: name,
+                                    fname: fname,
+                                    sname: sname,
+                                    dob: dob,
+                                    phone: phone,
+                                    address: address,
+                                    city: city,
+                                    pincode: pincode,
+                                    state: state,
+                                    country: country,
+                                    remark: remark,
+                                    eduremark: eduremark,
+                                    kkLevel: widget.kkLevel,
+                                    kkId: widget.yid,
+                                    tid: selectedTeam == null
+                                        ? widget.tid
+                                        : selectedTeam.toString(),
+                                    date: date.toString(),
+                                    edesc: edesc.toString(),
+                                    edumark: edumark.toString(),
+                                    eyear: eyear.toString())
+                                .then((value) async {
                               value.stream
                                   .bytesToString()
                                   .asStream()
                                   .listen((event) async {
                                 if (jsonDecode(event.toString())['error']
-                                    .toString() ==
+                                        .toString() ==
                                     "false") {
                                   Navigator.pop(context!);
-                                }else{
-                                  EasyLoading.showError("Other user used the same mobile number.");
+                                } else {
+                                  EasyLoading.showError(
+                                      "Other user used the same mobile number.");
                                 }
                               });
                             });
@@ -508,18 +592,22 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                     tid: selectedTeam == null
                                         ? widget.tid
                                         : selectedTeam.toString(),
-                                    date: date.toString())
+                                edesc: edesc.toString(),
+                                edumark: edumark.toString(),
+                                eyear: eyear.toString())
                                 .then((value) async {
                               value.stream
                                   .bytesToString()
                                   .asStream()
                                   .listen((event) async {
+                                print(jsonDecode(event.toString()));
                                 if (jsonDecode(event.toString())['error']
                                         .toString() ==
                                     "false") {
                                   Navigator.pop(context!);
-                                }else{
-                                  EasyLoading.showError("Other user used the same mobile number.");
+                                } else {
+                                  EasyLoading.showError(
+                                      "Other user used the same mobile number.");
                                 }
                               });
                             });

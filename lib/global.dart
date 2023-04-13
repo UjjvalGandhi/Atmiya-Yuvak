@@ -78,6 +78,7 @@ class Global {
   static const updateLogin = baseUrl+"updateLogin";
   static const yuvakXlReport = baseUrl+"yuvakXlReport";
   static const sendSabhaNotification = baseUrl+"sendSabhaNotification";
+  static const sendBdayNotificationToKK = baseUrl+"sendBdayNotificationToKK";
 }
 
 InputDecoration inputDecoration({String? labelText}) {
