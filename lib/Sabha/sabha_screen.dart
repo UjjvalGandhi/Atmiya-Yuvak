@@ -58,6 +58,11 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
     });
   }
 
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+  }
   void onSearch(String text) {
     setState(() {
       sabhaData = [];
