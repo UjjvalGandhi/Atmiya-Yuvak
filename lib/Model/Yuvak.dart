@@ -18,11 +18,11 @@ class Yuvak {
 
   Yuvak.fromJson(Map<String, dynamic> json) {
     error = json['error'];
-    totalCount = json['totalCount'];
-    totalRegular = json['totalRegular'];
-    totalIrregular = json['totalIrregular'];
-    totalAtt = json['totalAtt'];
-    p = json['P'];
+    totalCount = json['totalCount']??0;
+    totalRegular = json['totalRegular']??0;
+    totalIrregular = json['totalIrregular']??0;
+    totalAtt = json['totalAtt'] ?? 0;
+    p =json['P'];
     ab = json['Ab'];
     un = json['Un'];
     if (json['data'] != null) {
@@ -143,27 +143,27 @@ class Data {
       });
 
   Data.fromJson(Map<String, dynamic> json) {
-    yid = json['yid'];
+    yid = int.parse(json['yid']);
     name = json['name'];
     fname = json['fname'];
     surname = json['surname'];
     dob = json['dob'];
     mobile = json['mobile'];
-    aid = json['aid'];
-    fid = json['fid'];
-    mid = json['mid'];
-    tid = json['tid'];
-    kkLevel = json['kk_level'];
-    kkId = json['kk_id'];
-    isLogin = json['isLogin'];
-    eid = json['eid'];
+    aid = int.parse(json['aid']);
+    fid = int.parse(json['fid']);
+    mid = int.parse(json['mid']);
+    tid = int.parse(json['tid']);
+    kkLevel =int.parse( json['kk_level']);
+    kkId = int.parse(json['kk_id']);
+    isLogin = int.parse(json['isLogin']);
+    eid = int.parse(json['eid']);
     cdt = json['cdt'];
     password = json['password'];
     img = json['img'];
     longi = json['longi'];
     lat = json['lat'];
-    isDeleted = json['isDeleted'];
-    gid = json['gid'];
+    isDeleted = int.parse(json['isDeleted']);
+    gid = int.parse(json['gid']);
     tname = json['tname'];
     address = json['address'];
     city = json['city'];
@@ -175,12 +175,12 @@ class Data {
     totalSubYuvak = json['totalSubYuvak'];
     subRegular = json['subRegular'];
     subIrregular = json['subIrregular'];
-    status = json['status'];
+    status = int.parse(json['status'] ?? "0");
     remark = json['remark'];
-    stotal = json['stotal'];
-    sP = json['sP'];
-    sAb = json['sAb'];
-    sUn = json['sUn'];
+    stotal = int.parse(json['stotal']?? "0");
+    sP = int.parse(json['sP']?? "0");
+    sAb = int.parse(json['sAb']?? "0");
+    sUn = int.parse(json['sUn']?? "0");
     total = json['total'];
     p = json['P'];
     ab = json['Ab'];

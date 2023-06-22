@@ -34,8 +34,8 @@ class Ddata {
   Ddata({this.rid, this.yid, this.remark, this.rel, this.cdt});
 
   Ddata.fromJson(Map<String, dynamic> json) {
-    rid = json['rid'];
-    yid = json['yid'];
+    rid = int.parse(json['rid']);
+    yid = int.parse(json['yid']);
     remark = json['remark'];
     rel = json['rel'];
     cdt = json['cdt'];

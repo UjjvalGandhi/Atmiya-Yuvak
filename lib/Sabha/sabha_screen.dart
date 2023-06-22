@@ -773,15 +773,15 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                           color: Colors.purple,
                                         ),
                                       ),
-                                    GestureDetector(
-                                      onTap: () {},
-                                      child: Container(
-                                        alignment: Alignment.centerLeft,
-                                        width: 35,
-                                        height: 25,
-                                        child: Image.asset(Global.wp),
-                                      ),
-                                    ),
+                                    // GestureDetector(
+                                    //   onTap: () {},
+                                    //   child: Container(
+                                    //     alignment: Alignment.centerLeft,
+                                    //     width: 35,
+                                    //     height: 25,
+                                    //     child: Image.asset(Global.wp),
+                                    //   ),
+                                    // ),
                                   ],
                                 )
                               ],

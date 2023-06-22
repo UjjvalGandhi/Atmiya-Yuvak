@@ -77,27 +77,27 @@ class Data {
         this.kk});
 
   Data.fromJson(Map<String, dynamic> json) {
-    yid = json['yid'];
+    yid = int.parse(json['yid']);
     name = json['name'];
     fname = json['fname'];
     surname = json['surname'];
     dob = json['dob'];
     mobile = json['mobile'];
-    aid = json['aid'];
-    fid = json['fid'];
-    mid = json['mid'];
-    tid = json['tid'];
-    kkLevel = json['kk_level'];
-    kkId = json['kk_id'];
-    isLogin = json['isLogin'];
-    eid = json['eid'];
+    aid = int.parse(json['aid']);
+    fid = int.parse(json['fid']);
+    mid = int.parse(json['mid']);
+    tid = int.parse(json['tid']);
+    kkLevel = int.parse(json['kk_level']);
+    kkId = int.parse(json['kk_id']);
+    isLogin = int.parse(json['isLogin']);
+    eid = int.parse(json['eid']);
     cdt = json['cdt'];
     password = json['password'];
-    img = json['img'];
+    img =json['img'];
     longi = json['longi'];
     lat = json['lat'];
-    isDeleted = json['isDeleted'];
-    gid = json['gid'];
+    isDeleted = int.parse(json['isDeleted']);
+    gid = int.parse(json['gid']);
     tname = json['tname'];
     newDob = json['newDob'];
     kk = json['kk'] != null ? new Kk.fromJson(json['kk']) : null;
@@ -180,26 +180,26 @@ class Kk {
         this.isDeleted});
 
   Kk.fromJson(Map<String, dynamic> json) {
-    yid = json['yid'];
+    yid = int.parse(json['yid']);
     name = json['name'];
     fname = json['fname'];
     surname = json['surname'];
     dob = json['dob'];
     mobile = json['mobile'];
-    aid = json['aid'];
-    fid = json['fid'];
-    mid = json['mid'];
-    tid = json['tid'];
-    kkLevel = json['kk_level'];
-    kkId = json['kk_id'];
-    isLogin = json['isLogin'];
-    eid = json['eid'];
+    aid = int.parse(json['aid']);
+    fid = int.parse(json['fid']);
+    mid = int.parse(json['mid']);
+    tid = int.parse(json['tid']);
+    kkLevel = int.parse(json['kk_level']);
+    kkId = int.parse(json['kk_id']);
+    isLogin = int.parse(json['isLogin']);
+    eid = int.parse(json['eid']);
     cdt = json['cdt'];
     password = json['password'];
     img = json['img'];
     longi = json['longi'];
     lat = json['lat'];
-    isDeleted = json['isDeleted'];
+    isDeleted = int.parse(json['isDeleted']);
   }
 
   Map<String, dynamic> toJson() {

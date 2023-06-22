@@ -26,23 +26,22 @@ class Edu {
 
 class Data {
   int? eid;
-  int? gid;
   String? name;
   int? isshow;
 
-  Data({this.eid, this.gid, this.name, this.isshow});
+  Data({this.eid, this.name, this.isshow});
 
   Data.fromJson(Map<String, dynamic> json) {
-    eid = json['eid'];
-    gid = json['gid'];
+    eid = int.parse(json['eid']);
+
     name = json['name'];
-    isshow = json['isshow'];
+    isshow = int.parse(json['isshow']);
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['eid'] = this.eid;
-    data['gid'] = this.gid;
+
     data['name'] = this.name;
     data['isshow'] = this.isshow;
     return data;

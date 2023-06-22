@@ -91,30 +91,30 @@ class Data {
         this.kk});
 
   Data.fromJson(Map<String, dynamic> json) {
-    nid = json['nid'];
-    yid = json['yid'];
-    kkId = json['kk_id'];
-    isDeleted = json['isDeleted'];
-    isForward = json['isForward'];
+    nid = int.parse(json['nid']);
+    yid = int.parse(json['yid']);
+    kkId = int.parse(json['kk_id']);
+    isDeleted = int.parse(json['isDeleted']);
+    isForward = int.parse(json['isForward']);
     cdt = json['cdt'];
-    isRandom = json['isRandom'];
+    isRandom = int.parse(json['isRandom']);
     name = json['name'];
     fname = json['fname'];
     surname = json['surname'];
-    dob = json['dob'];
-    mobile = json['mobile'];
-    aid = json['aid'];
-    fid = json['fid'];
-    mid = json['mid'];
-    tid = json['tid'];
-    kkLevel = json['kk_level'];
-    isLogin = json['isLogin'];
-    eid = json['eid'];
-    password = json['password'];
+    dob =json['dob'];
+    mobile =json['mobile'];
+    aid = int.parse(json['aid']);
+    fid = int.parse(json['fid']);
+    mid = int.parse(json['mid']);
+    tid = int.parse(json['tid']);
+    kkLevel = int.parse(json['kk_level']);
+    isLogin = int.parse(json['isLogin']);
+    eid = int.parse(json['eid']);
+    password =json['password'];
     img = json['img'];
     longi = json['longi'];
     lat = json['lat'];
-    gid = json['gid'];
+    gid = int.parse(json['gid']);
     tname = json['tname'];
     kk = json['kk'] != null ? new Kk.fromJson(json['kk']) : null;
   }
@@ -198,26 +198,26 @@ class Kk {
         this.isDeleted});
 
   Kk.fromJson(Map<String, dynamic> json) {
-    yid = json['yid'];
+    yid = int.parse(json['yid']);
     name = json['name'];
     fname = json['fname'];
     surname = json['surname'];
     dob = json['dob'];
     mobile = json['mobile'];
-    aid = json['aid'];
-    fid = json['fid'];
-    mid = json['mid'];
-    tid = json['tid'];
-    kkLevel = json['kk_level'];
-    kkId = json['kk_id'];
-    isLogin = json['isLogin'];
-    eid = json['eid'];
+    aid = int.parse(json['aid']);
+    fid = int.parse(json['fid']);
+    mid = int.parse(json['mid']);
+    tid = int.parse(json['tid']);
+    kkLevel = int.parse(json['kk_level']);
+    kkId = int.parse(json['kk_id']);
+    isLogin = int.parse(json['isLogin']);
+    eid = int.parse(json['eid']);
     cdt = json['cdt'];
     password = json['password'];
     img = json['img'];
     longi = json['longi'];
     lat = json['lat'];
-    isDeleted = json['isDeleted'];
+    isDeleted = int.parse(json['isDeleted']);
   }
 
   Map<String, dynamic> toJson() {
@@ -301,31 +301,31 @@ class Alters {
         this.tname});
 
   Alters.fromJson(Map<String, dynamic> json) {
-    nid = json['nid'];
-    yid = json['yid'];
-    kkId = json['kk_id'];
-    isDeleted = json['isDeleted'];
-    isForward = json['isForward'];
+    nid = int.parse(json['nid']);
+    yid = int.parse(json['yid']);
+    kkId = int.parse(json['kk_id']);
+    isDeleted = int.parse(json['isDeleted']);
+    isForward = int.parse(json['isForward']);
     cdt = json['cdt'];
-    isRandom = json['isRandom'];
+    isRandom = int.parse(json['isRandom']);
     name = json['name'];
     fname = json['fname'];
     surname = json['surname'];
     dob = json['dob'];
     mobile = json['mobile'];
-    aid = json['aid'];
-    fid = json['fid'];
-    mid = json['mid'];
-    tid = json['tid'];
-    kkLevel = json['kk_level'];
-    isLogin = json['isLogin'];
-    eid = json['eid'];
+    aid = int.parse(json['aid']);
+    fid = int.parse(json['fid']);
+    mid = int.parse(json['mid']);
+    tid = int.parse(json['tid']);
+    kkLevel = int.parse(json['kk_level']);
+    isLogin = int.parse(json['isLogin']);
+    eid = int.parse(json['eid']);
     password = json['password'];
     img = json['img'];
     longi = json['longi'];
     lat = json['lat'];
-    gid = json['gid'];
-    tname = json['tname'];
+    gid = int.parse(json['gid']);
+    tname =json['tname'];
   }
 
   Map<String, dynamic> toJson() {

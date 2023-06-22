@@ -45,11 +45,11 @@ class Data {
         this.subYuvak});
 
   Data.fromJson(Map<String, dynamic> json) {
-    taskid = json['taskid'];
-    yid = json['yid'];
+    taskid = int.parse(json['taskid']);
+    yid = int.parse(json['yid']);
     taskname = json['taskname'];
     lastdate = json['lastdate'];
-    isCompleted = json['isCompleted'];
+    isCompleted = int.parse(json['isCompleted']);
     cdt = json['cdt'];
     if (json['kkRemarks'] != null) {
       kkRemarks = <KkRemarks>[];
@@ -99,12 +99,12 @@ class KkRemarks {
         this.cdt});
 
   KkRemarks.fromJson(Map<String, dynamic> json) {
-    rid = json['rid'];
-    yid = json['yid'];
+    rid = int.parse(json['rid']);
+    yid = int.parse(json['yid']);
     remark = json['remark'];
     rel = json['rel'];
-    sid = json['sid'];
-    taskid = json['taskid'];
+    sid = int.parse(json['sid']);
+    taskid = int.parse(json['taskid']);
     cdt = json['cdt'];
   }
 
@@ -170,27 +170,27 @@ class SubYuvak {
         this.tname});
 
   SubYuvak.fromJson(Map<String, dynamic> json) {
-    yid = json['yid'];
+    yid = int.parse(json['yid']);
     name = json['name'];
     fname = json['fname'];
     surname = json['surname'];
     dob = json['dob'];
     mobile = json['mobile'];
-    aid = json['aid'];
-    fid = json['fid'];
-    mid = json['mid'];
-    tid = json['tid'];
-    kkLevel = json['kk_level'];
-    kkId = json['kk_id'];
-    isLogin = json['isLogin'];
-    eid = json['eid'];
+    aid = int.parse(json['aid']);
+    fid = int.parse(json['fid']);
+    mid =int.parse( json['mid']);
+    tid = int.parse(json['tid']);
+    kkLevel = int.parse(json['kk_level']);
+    kkId = int.parse(json['kk_id']);
+    isLogin = int.parse(json['isLogin']);
+    eid = int.parse(json['eid']);
     cdt = json['cdt'];
     password = json['password'];
     img = json['img'];
     longi = json['longi'];
     lat = json['lat'];
-    isDeleted = json['isDeleted'];
-    gid = json['gid'];
+    isDeleted = int.parse(json['isDeleted']);
+    gid = int.parse(json['gid']);
     tname = json['tname'];
   }
 

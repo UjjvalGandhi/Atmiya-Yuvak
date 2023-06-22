@@ -24,46 +24,38 @@ class DrawerWidget extends StatelessWidget {
               height: 10,
             ),
             if (Preferences.img.toString() == "")
-              Flexible(
-                flex: 2,
-                fit: FlexFit.tight,
-                child: Card(
-                  shape: Global.cardBorder,
-                  shadowColor: Global.shadowColor,
-                  elevation: Global.elevation,
-                  child: Container(
-                    height: 150,
-                    width: 150,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      image: const DecorationImage(
-                        fit: BoxFit.cover,
-                        image: AssetImage(
-                          Global.noImage,
-                        ),
+              Card(
+                shape: Global.cardBorder,
+                shadowColor: Global.shadowColor,
+                elevation: Global.elevation,
+                child: Container(
+                  height: 150,
+                  width: 150,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    image: const DecorationImage(
+                      fit: BoxFit.cover,
+                      image: AssetImage(
+                        Global.noImage,
                       ),
                     ),
                   ),
                 ),
               ),
             if (Preferences.img.toString() != "")
-              Flexible(
-                flex: 2,
-                fit: FlexFit.tight,
-                child: Card(
-                  shape: Global.cardBorder,
-                  shadowColor: Global.shadowColor,
-                  elevation: Global.elevation,
-                  child: Container(
-                    height: 150,
-                    width: 150,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      image: DecorationImage(
-                        fit: BoxFit.cover,
-                        image: CachedNetworkImageProvider(
-                          Global.imgUrl + Preferences.img.toString(),
-                        ),
+              Card(
+                shape: Global.cardBorder,
+                shadowColor: Global.shadowColor,
+                elevation: Global.elevation,
+                child: Container(
+                  height: 150,
+                  width: 150,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    image: DecorationImage(
+                      fit: BoxFit.cover,
+                      image: CachedNetworkImageProvider(
+                        Global.imgUrl + Preferences.img.toString(),
                       ),
                     ),
                   ),
@@ -103,25 +95,25 @@ class DrawerWidget extends StatelessWidget {
               shrinkWrap: true,
               physics: const BouncingScrollPhysics(),
               children: [
-                // ListTile(
-                //   shape: Global.cardBorder,
-                //   onTap: () {
-                //     Navigator.push(
-                //         context,
-                //         CupertinoPageRoute(
-                //           builder: (context) => SearchYuvakScreen(),
-                //         ));
-                //   },
-                //   minLeadingWidth: 0,
-                //   leading: Icon(
-                //     Icons.search_outlined,
-                //     color: Colors.blueGrey,
-                //   ),
-                //   title: Text(
-                //     "Search Other Yuvak",
-                //     style: TextStyle(letterSpacing: 1),
-                //   ),
-                // ),
+                ListTile(
+                  shape: Global.cardBorder,
+                  onTap: () {
+                    Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => SearchYuvakScreen(),
+                        ));
+                  },
+                  minLeadingWidth: 0,
+                  leading: Icon(
+                    Icons.search_outlined,
+                    color: Colors.blueGrey,
+                  ),
+                  title: Text(
+                    "Search Other Yuvak",
+                    style: TextStyle(letterSpacing: 1),
+                  ),
+                ),
                 ListTile(
                   shape: Global.cardBorder,
                   onTap: () {
@@ -141,25 +133,25 @@ class DrawerWidget extends StatelessWidget {
                     style: TextStyle(letterSpacing: 1),
                   ),
                 ),
-                ListTile(
-                  shape: Global.cardBorder,
-                  onTap: () {
-                    Navigator.push(
-                        context,
-                        CupertinoPageRoute(
-                          builder: (context) => BroadCastScreen(),
-                        ));
-                  },
-                  minLeadingWidth: 0,
-                  leading: Icon(
-                    Icons.message_outlined,
-                    color: Colors.blue,
-                  ),
-                  title: Text(
-                    "Broadcast Message",
-                    style: TextStyle(letterSpacing: 1),
-                  ),
-                ),
+                // ListTile(
+                //   shape: Global.cardBorder,
+                //   onTap: () {
+                //     Navigator.push(
+                //         context,
+                //         CupertinoPageRoute(
+                //           builder: (context) => BroadCastScreen(),
+                //         ));
+                //   },
+                //   minLeadingWidth: 0,
+                //   leading: Icon(
+                //     Icons.message_outlined,
+                //     color: Colors.blue,
+                //   ),
+                //   title: Text(
+                //     "Broadcast Message",
+                //     style: TextStyle(letterSpacing: 1),
+                //   ),
+                // ),
                 ListTile(
                   onTap: () {
                     Navigator.push(

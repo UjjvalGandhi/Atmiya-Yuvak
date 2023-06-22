@@ -46,7 +46,7 @@ class LoginData {
     fname = json['fname'];
     surname = json['surname'];
     dob = json['dob'];
-    mobile = json['mobile'];
+    mobile = json['mobile'].toString();
     aid = json['aid'];
     fid = json['fid'];
     mid = json['mid'];

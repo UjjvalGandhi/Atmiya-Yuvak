@@ -15,8 +15,6 @@ class Global {
   static const Color dark = Color(0xff2a2a72);
   static  Color shadowColor = Color(0xff009ffd).withOpacity(0.3);
 
-
-
   static  ShapeBorder cardBorder =  RoundedRectangleBorder(borderRadius: BorderRadius.circular(15));
   static double elevation =3;
 
@@ -65,6 +63,7 @@ class Global {
   static const addSabha = baseUrl+"addSabha";
   static const updateSabha = baseUrl+"updateSabha";
   static const getSabhaByKK = baseUrl+"getSabhaByKK";
+  static const getSearchYuvak = baseUrl+"getSearchYuvak";
   static const getAttYuvak = baseUrl+"getAttYuvak";
   static const updateAtt = baseUrl+"updateAtt";
   static const getAltersByKK = baseUrl+"getAltersByKK";

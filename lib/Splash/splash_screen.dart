@@ -42,6 +42,7 @@ class _SplashScreenState extends State<SplashScreen>
       if (Preferences.token.toString() != "null" && Preferences.token != "0") {
         getAfterLoginData();
 
+        print("sssssss"+value.data.toString());
         if (Platform.isAndroid &&
             (int.parse(info.buildNumber.toString()) !=
                 int.parse(value.data!.androidVersion.toString()))) {

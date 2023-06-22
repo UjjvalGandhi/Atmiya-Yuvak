@@ -115,6 +115,7 @@ class _AlertsHomeState extends State<AlertsHome> {
                         ),
                       );
                     }
+
                     Alerts yuvak = snapshot.data!;
 
                     if (yuvak.error == null) {

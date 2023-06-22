@@ -262,7 +262,7 @@ class _TaskScreenState extends State<TaskScreen> {
                     border: Border(
                       top: BorderSide(
                           width: 3.0,
-                          strokeAlign: StrokeAlign.inside,
+                         // strokeAlign: StrokeAlign.inside,
                           color: data.isCompleted
                               .toString() == "1" ? Colors.green : Colors.red,
                           style: BorderStyle.solid),

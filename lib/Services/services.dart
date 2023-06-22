@@ -10,6 +10,7 @@ import 'package:atmiyayuvak/Model/LoginData.dart';
 import 'package:atmiyayuvak/Model/Remark.dart';
 import 'package:atmiyayuvak/Model/Report.dart';
 import 'package:atmiyayuvak/Model/Sabha.dart';
+import 'package:atmiyayuvak/Model/SearchYuvak.dart';
 import 'package:atmiyayuvak/Model/Tasks.dart';
 import 'package:atmiyayuvak/Model/Teams.dart';
 import 'package:atmiyayuvak/Model/Yuvak.dart';
@@ -46,7 +47,8 @@ class Services {
         await Services.getConditons();
 
         await FirebaseMessaging.instance.subscribeToTopic('all');
-        await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
+        await FirebaseMessaging.instance
+            .subscribeToTopic(Preferences.yid.toString());
         EasyLoading.dismiss();
         return true;
       } else {
@@ -55,7 +57,7 @@ class Services {
       }
     } catch (e) {
       EasyLoading.dismiss();
-      log(e.toString());
+      log("loginnn " + e.toString());
 
       return false;
     }
@@ -84,36 +86,46 @@ class Services {
       print(payload);
       var response =
           await http.post(url, headers: headers, body: jsonEncode(payload));
-      print(response.body);
+      print("sss " + response.body);
       Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
       // EasyLoading.dismiss();
       if (data.error == false) {
         return data;
       } else {
-        return Yuvak(totalCount: 0,data: [],error: null,totalIrregular: 0,totalRegular: 0);
+        return Yuvak(
+            totalCount: 0,
+            data: [],
+            error: null,
+            totalIrregular: 0,
+            totalRegular: 0);
       }
     } catch (e) {
       // EasyLoading.dismiss();
-      log(e.toString());
-      return Yuvak(totalCount: 0,data: [],error: null,totalIrregular: 0,totalRegular: 0);
+      log("sssssssssssssssssssssssss " + e.toString());
+      return Yuvak(
+          totalCount: 0,
+          data: [],
+          error: null,
+          totalIrregular: 0,
+          totalRegular: 0);
     }
   }
 
   static Future<void> getEduOptions(
       {BuildContext? context, String? gid}) async {
-    try {
-      var url = Uri.parse(Global.getEduOptions);
-      Map<String, String> headers = {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${Preferences.token}",
-      };
-      var response = await http.post(url, headers: headers);
-      print(response.body);
-      Global.edu = Edu.fromJson(jsonDecode(response.body));
-    } catch (e) {
-      // EasyLoading.dismiss();
-      log(e.toString());
-    }
+    // try {
+    var url = Uri.parse(Global.getEduOptions);
+    Map<String, String> headers = {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Preferences.token}",
+    };
+    var response = await http.post(url, headers: headers);
+    print(response.body);
+    Global.edu = Edu.fromJson(jsonDecode(response.body));
+    // } catch (e) {
+    //   // EasyLoading.dismiss();
+    //   log(e.toString());
+    // }
   }
 
   static Future<void> getTeamsOption(
@@ -125,7 +137,7 @@ class Services {
         "Authorization": "Bearer ${Preferences.token}",
       };
       var response = await http.post(url, headers: headers);
-      print("ssssssssssssssssss  "+response.body);
+      print("ssssssssssssssssss  " + response.body);
       Global.teams = Teams.fromJson(jsonDecode(response.body));
     } catch (e) {
       // EasyLoading.dismiss();
@@ -271,8 +283,6 @@ class Services {
       request.fields["edesc"] = edesc.toString();
       request.fields["eyear"] = eyear.toString();
 
-
-
       print(request.fields);
 
       http.StreamedResponse res = await request.send();
@@ -318,12 +328,11 @@ class Services {
     }
   }
 
-
   static Future<void> updateRemark(
       {BuildContext? context,
-        String? remark,
-        String? rid,
-        String? remarkType}) async {
+      String? remark,
+      String? rid,
+      String? remarkType}) async {
     try {
       print("sssssssssssssssss");
       EasyLoading.show();
@@ -339,7 +348,7 @@ class Services {
         "rel": remarkType.toString(),
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
       EasyLoading.dismiss();
     } catch (e) {
@@ -347,6 +356,7 @@ class Services {
       log(e.toString());
     }
   }
+
   static Future<Remark> getRemarkByYuvak(
       {BuildContext? context, String? yid}) async {
     try {
@@ -384,8 +394,7 @@ class Services {
         "Content-Type": "application/json",
         "Authorization": "Bearer ${Preferences.token}",
       };
-      var response =
-          await http.post(url, headers: headers);
+      var response = await http.post(url, headers: headers);
 
       Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
 
@@ -439,11 +448,8 @@ class Services {
     }
   }
 
-
   static Future<void> updateLocation(
-        String? yid,
-        String? longitude,
-        String? latitude) async {
+      String? yid, String? longitude, String? latitude) async {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.updateLongLate);
@@ -452,14 +458,13 @@ class Services {
         "Authorization": "Bearer ${Preferences.token}",
       };
 
-
       Map<String, String> payload = {
         "yid": yid.toString(),
         "longi": longitude.toString(),
         "lat": latitude.toString(),
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
       EasyLoading.dismiss();
       EasyLoading.showSuccess("Location Updated.");
@@ -469,9 +474,8 @@ class Services {
     }
   }
 
-
   static Future<bool> changePassword(
-      {BuildContext? context, String? yid,String? password}) async {
+      {BuildContext? context, String? yid, String? password}) async {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.changePassword);
@@ -485,7 +489,7 @@ class Services {
         "password": password.toString(),
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
 
       EasyLoading.dismiss();
@@ -500,8 +504,9 @@ class Services {
       return false;
     }
   }
+
   static Future<bool> updateLogin(
-      {BuildContext? context, String? yid,String? status}) async {
+      {BuildContext? context, String? yid, String? status}) async {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.updateLogin);
@@ -515,7 +520,7 @@ class Services {
         "status": status.toString(),
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
 
       EasyLoading.dismiss();
@@ -532,7 +537,12 @@ class Services {
   }
 
   static Future<bool> createSabha(
-      {BuildContext? context, String? kk_id,String? title,String? date,String? time,String? isSabha}) async {
+      {BuildContext? context,
+      String? kk_id,
+      String? title,
+      String? date,
+      String? time,
+      String? isSabha}) async {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.addSabha);
@@ -550,11 +560,10 @@ class Services {
         "isSabha": isSabha.toString(),
       };
 
-
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
 
-      if(isSabha.toString() == "1"){
+      if (isSabha.toString() == "1") {
         var sabhaNoti = Uri.parse(Global.sendSabhaNotification);
         Map<String, String> notiPayload = {
           "kk_id": kk_id.toString(),
@@ -578,9 +587,13 @@ class Services {
     }
   }
 
-
   static Future<bool> updateSabha(
-      {BuildContext? context, String? sid,String? title,String? date,String? time,String? isSabha}) async {
+      {BuildContext? context,
+      String? sid,
+      String? title,
+      String? date,
+      String? time,
+      String? isSabha}) async {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.updateSabha);
@@ -597,7 +610,7 @@ class Services {
         "isSabha": isSabha.toString(),
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
 
       EasyLoading.dismiss();
@@ -613,7 +626,8 @@ class Services {
     }
   }
 
-  static Future<Sabha> getSabhaByKK({BuildContext? context, String? kkId}) async {
+  static Future<Sabha> getSabhaByKK(
+      {BuildContext? context, String? kkId}) async {
     try {
       //EasyLoading.show();
       var url = Uri.parse(Global.getSabhaByKK);
@@ -623,11 +637,11 @@ class Services {
       };
       Map<String, String> payload = {
         "kk_id": kkId.toString(),
-
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
 
+      log(response.body);
       Sabha data = Sabha.fromJson(jsonDecode(response.body));
 
       if (data.error == false) {
@@ -642,13 +656,52 @@ class Services {
     }
   }
 
+  static Future<SearchYuvak> getSearchYuvak(
+      {BuildContext? context,
+      required String query,
+      required String type}) async {
+    try {
+     // EasyLoading.show();
+      await Preferences.getLoginData();
+      var url = Uri.parse(Global.getSearchYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+      Map<String, String> payload = {
+        "kk_level": Preferences.kkLevel.toString(),
+        "tid": Preferences.tid.toString(),
+        "query": query,
+        "type": type,
+      };
+
+      print(payload);
+      var response =
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+
+      log(response.body);
+      SearchYuvak data = SearchYuvak.fromJson(jsonDecode(response.body));
+
+      if (data.error == false) {
+       // EasyLoading.dismiss();
+        return data;
+      } else {
+       // EasyLoading.dismiss();
+        return SearchYuvak();
+      }
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log(e.toString());
+      return SearchYuvak();
+    }
+  }
 
   static Future<Yuvak> getAttYuvak(
       {BuildContext? context,
-        String? kk_level,
-        String? tid,
-        String? sid,
-        String? kk_id}) async {
+      String? kk_level,
+      String? tid,
+      String? sid,
+      String? kk_id}) async {
     try {
       print(kk_id);
       //EasyLoading.show();
@@ -667,27 +720,34 @@ class Services {
 
       print(payload);
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
-      print(response.body);
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      log(response.body);
       Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
       // EasyLoading.dismiss();
       if (data.error == false) {
         return data;
       } else {
-        return Yuvak(data: [],error: null,totalRegular: 0,totalIrregular: 0,totalCount: 0);
+        return Yuvak(
+            data: [],
+            error: null,
+            totalRegular: 0,
+            totalIrregular: 0,
+            totalCount: 0);
       }
     } catch (e) {
       // EasyLoading.dismiss();
       log(e.toString());
-      return Yuvak(data: [],error: null,totalRegular: 0,totalIrregular: 0,totalCount: 0);
+      return Yuvak(
+          data: [],
+          error: null,
+          totalRegular: 0,
+          totalIrregular: 0,
+          totalCount: 0);
     }
   }
 
   static Future<void> updateAtt(
-      {BuildContext? context,
-        String? sid,
-        String? yid,
-        String? status}) async {
+      {BuildContext? context, String? sid, String? yid, String? status}) async {
     try {
       print("sssssssssssssssss");
       EasyLoading.show();
@@ -703,7 +763,7 @@ class Services {
         "status": status.toString(),
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
       EasyLoading.dismiss();
     } catch (e) {
@@ -712,11 +772,10 @@ class Services {
     }
   }
 
-
-  static Future<Alerts> getAltersByKK(
-      {BuildContext? context,
-        String? kk_id,
-      }) async {
+  static Future<Alerts> getAltersByKK({
+    BuildContext? context,
+    String? kk_id,
+  }) async {
     try {
       print(kk_id);
       //EasyLoading.show();
@@ -732,8 +791,8 @@ class Services {
 
       print(payload);
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
-      print(response.body);
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      // log("aaaaaaaaaaa"+response.body);
       Alerts data = Alerts.fromJson(jsonDecode(response.body));
 
       if (data.error == false) {
@@ -742,19 +801,17 @@ class Services {
         return Alerts();
       }
     } catch (e) {
-
       log(e.toString());
       return Alerts();
     }
   }
 
-
-  static Future<BirthDay> getUpcomingBday(
-      {BuildContext? context,
-        String? kk_id,
-        String? kk_level,
-        String? tid,
-      }) async {
+  static Future<BirthDay> getUpcomingBday({
+    BuildContext? context,
+    String? kk_id,
+    String? kk_level,
+    String? tid,
+  }) async {
     try {
       print(kk_id);
       //EasyLoading.show();
@@ -770,10 +827,10 @@ class Services {
         "tid": tid.toString(),
       };
 
-    //  print(payload);
+      //  print(payload);
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
-      print("Birth "+response.body);
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      print("Birth " + response.body);
       BirthDay data = BirthDay.fromJson(jsonDecode(response.body));
 
       if (data.error == false) {
@@ -782,12 +839,10 @@ class Services {
         return BirthDay();
       }
     } catch (e) {
-
       log(e.toString());
       return BirthDay();
     }
   }
-
 
   static Future<Conditions> getConditons() async {
     try {
@@ -797,9 +852,8 @@ class Services {
         "Content-Type": "application/json",
         "Authorization": "Bearer ${Preferences.token}",
       };
-      var response =
-      await http.post(url, headers: headers);
-
+      var response = await http.post(url, headers: headers);
+      print(response.body);
       Conditions data = Conditions.fromJson(jsonDecode(response.body));
       Global.conditions = data;
       if (data.error == false) {
@@ -813,15 +867,12 @@ class Services {
     }
   }
 
-
-
   static Future<void> sendAllNotification(
       {BuildContext? context,
-        String? title,
-        String? body,
-        String? topic}) async {
+      String? title,
+      String? body,
+      String? topic}) async {
     try {
-
       EasyLoading.show();
       var url = Uri.parse(Global.sendAllNotification);
       Map<String, String> headers = {
@@ -835,23 +886,23 @@ class Services {
         "topic": topic.toString(),
       };
 
-
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
       EasyLoading.showSuccess("Message sent successfully.");
 
       EasyLoading.dismiss();
     } catch (e) {
-       EasyLoading.dismiss();
+      EasyLoading.dismiss();
       log(e.toString());
     }
   }
 
-
-
   static Future<bool> addNewTaskByYuvak(
-      {BuildContext? context, String? yid,String? lastDate,String? title}) async {
+      {BuildContext? context,
+      String? yid,
+      String? lastDate,
+      String? title}) async {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.addNewTaskByYuvak);
@@ -866,7 +917,7 @@ class Services {
         "title": title.toString(),
       };
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
 
       EasyLoading.dismiss();
@@ -882,9 +933,12 @@ class Services {
     }
   }
 
-
   static Future<bool> updateTaskByYuvak(
-      {BuildContext? context, String? taskid,String? lastDate,String? title,String? isComp}) async {
+      {BuildContext? context,
+      String? taskid,
+      String? lastDate,
+      String? title,
+      String? isComp}) async {
     try {
       EasyLoading.show();
       var url = Uri.parse(Global.updateTaskByYuvak);
@@ -901,7 +955,7 @@ class Services {
       };
       print(payload.toString());
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
 
       EasyLoading.dismiss();
@@ -917,41 +971,42 @@ class Services {
     }
   }
 
-
   static Future<Tasks> getAllTaskByYuvak(
       {BuildContext? context, String? yid}) async {
-    try {
+    //  try {
     //  EasyLoading.show();
-      var url = Uri.parse(Global.getAllTaskByYuvak);
-      Map<String, String> headers = {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer ${Preferences.token}",
-      };
+    var url = Uri.parse(Global.getAllTaskByYuvak);
+    Map<String, String> headers = {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Preferences.token}",
+    };
 
-      Map<String, String> payload = {
-        "yid": yid.toString(),
-      };
+    Map<String, String> payload = {
+      "yid": yid.toString(),
+    };
 
+    var response =
+        await http.post(url, headers: headers, body: jsonEncode(payload));
+    // print(response.body);
 
-      var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
-     // print(response.body);
-
-      Tasks data = Tasks.fromJson(jsonDecode(response.body));
-      if (data.error == false) {
-        return data;
-      } else {
-        return Tasks();
-      }
-    } catch (e) {
-      //EasyLoading.dismiss();
-      log(e.toString());
+    Tasks data = Tasks.fromJson(jsonDecode(response.body));
+    if (data.error == false) {
+      return data;
+    } else {
       return Tasks();
     }
+    // } catch (e) {
+    //   //EasyLoading.dismiss();
+    //   log(e.toString());
+    //   return Tasks();
+    // }
   }
 
   static Future<KKTask> getAllTaskByKK(
-      {BuildContext? context, String? kk_id, String? kk_level, String? tid}) async {
+      {BuildContext? context,
+      String? kk_id,
+      String? kk_level,
+      String? tid}) async {
     try {
       //  EasyLoading.show();
       var url = Uri.parse(Global.getAllTaskByKK);
@@ -967,8 +1022,8 @@ class Services {
       };
 
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
-       print(response.body);
+          await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
 
       KKTask data = KKTask.fromJson(jsonDecode(response.body));
       if (data.error == false) {
@@ -983,11 +1038,13 @@ class Services {
     }
   }
 
-
   static Future<Report> yuvakXlReport(
-      {BuildContext? context, String? kk_id, String? kk_level, String? tid}) async {
+      {BuildContext? context,
+      String? kk_id,
+      String? kk_level,
+      String? tid}) async {
     try {
-       EasyLoading.show();
+      EasyLoading.show();
       var url = Uri.parse(Global.yuvakXlReport);
       Map<String, String> headers = {
         "Content-Type": "application/json",
@@ -1001,7 +1058,7 @@ class Services {
       };
 
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
 
       Report data = Report.fromJson(jsonDecode(response.body));
@@ -1019,9 +1076,12 @@ class Services {
     }
   }
 
-
-  static Future<bool> sendBdayNotificationToKK(
-      {BuildContext? context,String? new_kk_id, String? nid,String? yid,}) async {
+  static Future<bool> sendBdayNotificationToKK({
+    BuildContext? context,
+    String? new_kk_id,
+    String? nid,
+    String? yid,
+  }) async {
     try {
       //  EasyLoading.show();
       var url = Uri.parse(Global.sendBdayNotificationToKK);
@@ -1037,7 +1097,7 @@ class Services {
       };
 
       var response =
-      await http.post(url, headers: headers, body: jsonEncode(payload));
+          await http.post(url, headers: headers, body: jsonEncode(payload));
       print(response.body);
 
       KKTask data = KKTask.fromJson(jsonDecode(response.body));

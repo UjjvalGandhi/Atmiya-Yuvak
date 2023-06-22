@@ -603,7 +603,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
                     border: Border(
                   top: BorderSide(
                       width: 3.0,
-                      strokeAlign: StrokeAlign.inside,
+                      //strokeAlign: StrokeAlign.inside,
                       color: getColor(ddata.rel.toString()),
                       style: BorderStyle.solid),
                 )),

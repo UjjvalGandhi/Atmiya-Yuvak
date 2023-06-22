@@ -33,8 +33,8 @@ class Data {
   Data({this.tid, this.gid, this.tname, this.cdt});
 
   Data.fromJson(Map<String, dynamic> json) {
-    tid = json['tid'];
-    gid = json['gid'];
+    tid = int.parse(json['tid']);
+    gid = int.parse(json['gid']);
     tname = json['tname'];
     cdt = json['cdt'];
   }
