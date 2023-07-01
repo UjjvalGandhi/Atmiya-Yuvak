@@ -5,7 +5,6 @@ import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
 import 'package:atmiyayuvak/Ui/widgets/button_widget.dart';
 import 'package:atmiyayuvak/global.dart';
-import 'package:atmiyayuvak/preferences.dart';
 import 'package:atmiyayuvak/size_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -242,16 +241,20 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                 ),
                 SizedBox(height: gap),
                 TextFormField(
-                  readOnly: true,
+                  //readOnly: true,
                   initialValue: widget.yuvak!.mobile.toString(),
                   onSaved: (newValue) {
                     setState(() {
                       phone = newValue;
                     });
                   },
+
                   validator: (value) {
                     if (value!.isEmpty) {
                       return Global.req;
+                    }
+                    else if(value.length != 10){
+                      return 'Mobile Number must be of 10 digit';
                     }
                     return null;
                   },
@@ -261,6 +264,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                       RegExp(r'[0-9]'),
                     ),
                   ],
+
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                   decoration: inputDecoration(labelText: "Phone Number").copyWith(
                       fillColor: Colors.redAccent.withOpacity(0.05),
@@ -532,6 +536,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                         if (formKey.currentState!.validate()) {
                           if (image != null) {
                             print(image!.path);
+
                             await Services.updateYuvak(
                                     context: context,
                                     isImg: true,
@@ -549,6 +554,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     country: country,
                                     remark: remark,
                                     eduremark: eduremark,
+                                newMobileNumber: widget.yuvak!.mobile.toString(),
                                 aid: widget.yuvak!.aid.toString(),
                                 kkLevel: widget.yuvak!.kkLevel.toString(),
                                 yid: widget.yuvak!.yid.toString(),
@@ -566,11 +572,16 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                         .toString() ==
                                     "false") {
                                   Navigator.pop(context!);
+                                } else {
+                                  EasyLoading.showError(
+                                      "Other user used the same mobile number.");
                                 }
                               });
                             });
                           } else {
                             print("sds");
+                            print(phone.toString());
+                            print(widget.yuvak!.mobile.toString());
                             await Services.updateYuvak(
                                     context: context,
                                     isImg: false,
@@ -587,6 +598,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     country: country,
                                     remark: remark,
                                     eduremark: eduremark,
+                                newMobileNumber: widget.yuvak!.mobile.toString(),
                                 yid: widget.yuvak!.yid.toString(),
                                 kkLevel: widget.yuvak!.kkLevel.toString(),
                                 kkId: widget.yuvak!.kkId.toString(),
@@ -606,6 +618,10 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                         .toString() ==
                                     "false") {
                                   Navigator.pop(context!);
+                                }
+                                else {
+                                  EasyLoading.showError(
+                                      "Other user used the same mobile number.");
                                 }
                               });
                             });

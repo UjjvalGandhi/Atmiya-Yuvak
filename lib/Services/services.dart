@@ -4,13 +4,13 @@ import 'dart:developer';
 import 'package:atmiyayuvak/Model/Alerts.dart';
 import 'package:atmiyayuvak/Model/BirthDay.dart';
 import 'package:atmiyayuvak/Model/Conditions.dart';
+import 'package:atmiyayuvak/Model/DefaultMsg.dart';
 import 'package:atmiyayuvak/Model/Edu.dart';
 import 'package:atmiyayuvak/Model/KKTask.dart';
 import 'package:atmiyayuvak/Model/LoginData.dart';
 import 'package:atmiyayuvak/Model/Remark.dart';
 import 'package:atmiyayuvak/Model/Report.dart';
 import 'package:atmiyayuvak/Model/Sabha.dart';
-import 'package:atmiyayuvak/Model/SearchYuvak.dart';
 import 'package:atmiyayuvak/Model/Tasks.dart';
 import 'package:atmiyayuvak/Model/Teams.dart';
 import 'package:atmiyayuvak/Model/Yuvak.dart';
@@ -244,6 +244,8 @@ class Services {
     String? edesc,
     String? edumark,
     String? kkLevel,
+    String? newMobile,
+    String? newMobileNumber,
   }) async {
     try {
       EasyLoading.show();
@@ -263,6 +265,7 @@ class Services {
 
       request.fields["isImage"] = isImg.toString();
       request.fields["name"] = name.toString();
+
       request.fields["fname"] = fname.toString();
       request.fields["surname"] = sname.toString();
       request.fields["dob"] = dob.toString();
@@ -282,6 +285,8 @@ class Services {
       request.fields["emark"] = edumark.toString();
       request.fields["edesc"] = edesc.toString();
       request.fields["eyear"] = eyear.toString();
+
+      request.fields["newMobileNumber"] = newMobileNumber.toString();
 
       print(request.fields);
 
@@ -656,7 +661,7 @@ class Services {
     }
   }
 
-  static Future<SearchYuvak> getSearchYuvak(
+  static Future<Yuvak> getSearchYuvak(
       {BuildContext? context,
       required String query,
       required String type}) async {
@@ -680,19 +685,19 @@ class Services {
           await http.post(url, headers: headers, body: jsonEncode(payload));
 
       log(response.body);
-      SearchYuvak data = SearchYuvak.fromJson(jsonDecode(response.body));
+      Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
 
       if (data.error == false) {
        // EasyLoading.dismiss();
         return data;
       } else {
        // EasyLoading.dismiss();
-        return SearchYuvak();
+        return Yuvak();
       }
     } catch (e) {
       // EasyLoading.dismiss();
       log(e.toString());
-      return SearchYuvak();
+      return Yuvak();
     }
   }
 
@@ -1111,6 +1116,72 @@ class Services {
       //EasyLoading.dismiss();
       log(e.toString());
       return false;
+    }
+  }
+
+  static Future<DefaultMsg> getDefaultMsg() async {
+    try {
+
+      //EasyLoading.show();
+      var url = Uri.parse(Global.defaultMsg);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_id": Preferences.yid.toString(),
+      };
+
+      print(payload);
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+      DefaultMsg data = DefaultMsg.fromJson(jsonDecode(response.body));
+
+      if (data.error == false) {
+        return data;
+      } else {
+        return DefaultMsg();
+      }
+    } catch (e) {
+      log(e.toString());
+      return DefaultMsg();
+    }
+  }
+
+  static Future<void> insertDefaultMsg({
+    BuildContext? context,
+    String? msg,
+    String? type,
+  }) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.insertDefaultMsg);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_id": Preferences.yid.toString(),
+        "type": type.toString(),
+        "msg": msg.toString(),
+      };
+
+      print(payload);
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+
+
+      if (jsonDecode(response.body)['error'] == false) {
+        EasyLoading.showSuccess("Successfully saved messages.");
+      } else {
+        EasyLoading.showSuccess("Unable to save your messages.");
+      }
+    } catch (e) {
+      log(e.toString());
+
     }
   }
 }

@@ -51,6 +51,7 @@ dependencies:
   flutter_phone_direct_caller: ^2.1.1   #ios add
   geolocator: ^9.0.2
   package_info_plus: ^3.0.1
+  flutter_staggered_animations: ^1.1.1
 
 
 

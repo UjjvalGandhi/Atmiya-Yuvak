@@ -78,6 +78,8 @@ class Global {
   static const yuvakXlReport = baseUrl+"yuvakXlReport";
   static const sendSabhaNotification = baseUrl+"sendSabhaNotification";
   static const sendBdayNotificationToKK = baseUrl+"sendBdayNotificationToKK";
+  static const defaultMsg = baseUrl+"defaultMsg";
+  static const insertDefaultMsg = baseUrl+"insertDefaultMsg";
 }
 
 InputDecoration inputDecoration({String? labelText}) {
@@ -116,4 +118,12 @@ Future<void> callNumber(String number) async{
     throw 'Could not launch $number';
   }
 
+}
+
+String? validateMobile(String value) {
+// Indian Mobile number are of 10 digit only
+  if (value.length != 10)
+    return 'Mobile Number must be of 10 digit';
+  else
+    return null;
 }

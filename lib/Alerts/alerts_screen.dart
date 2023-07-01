@@ -388,7 +388,7 @@ class _AlertsHomeState extends State<AlertsHome> {
                             mainAxisAlignment: MainAxisAlignment.start,
                             children: [
                               Text(
-                                "Today's Birthdays",
+                                "Till today's Birthdays",
                                 style: TextStyle(
                                     fontSize: 18,
                                     letterSpacing: 1,
@@ -505,7 +505,7 @@ class _AlertsHomeState extends State<AlertsHome> {
                                                 mainAxisAlignment:
                                                     MainAxisAlignment.start,
                                                 children: [
-                                                  if(yuvak.alters![index].isForward.toString() =="0")
+                                                  if(yuvak.alters![index].isForward.toString() =="0" && (DateTime.parse(yuvak.alters![index].dob.toString()).day == DateTime.now().day && DateTime.parse(yuvak.alters![index].dob.toString()).month == DateTime.now().month))
                                                   Flexible(
                                                     child: GestureDetector(
                                                       onTap: () async {
@@ -608,8 +608,21 @@ class _AlertsHomeState extends State<AlertsHome> {
                                                   Flexible(
                                                     child: GestureDetector(
                                                       onTap: () async {
-                                                        await launchInBrowser(
-                                                            "https://wa.me/+91${yuvak.alters![index].mobile}");
+                                                        EasyLoading.show();
+                                                        await Services.getDefaultMsg().then((value)async{
+                                                          EasyLoading.dismiss();
+print(value.data);
+                                                          if(value.data.toString() == "null"){
+                                                            await launchInBrowser(
+                                                                "https://wa.me/+91${yuvak.alters![index].mobile}");
+                                                          }else{
+                                                            String temp = (value.data!.first.message).toString().replaceAll('name',yuvak.alters![index].name.toString() );
+                                                            await launchInBrowser(
+                                                                "https://wa.me/+91${yuvak.alters![index].mobile}?text=${temp}");
+                                                          }
+
+                                                        });
+
                                                       },
                                                       child: Container(
                                                         width: 50,

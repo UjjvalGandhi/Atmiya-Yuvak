@@ -1,4 +1,5 @@
 import 'package:atmiyayuvak/Auth/change_password.dart';
+import 'package:atmiyayuvak/Messages/default_message.dart';
 import 'package:atmiyayuvak/Report/report_screen.dart';
 import 'package:atmiyayuvak/Splash/splash_screen.dart';
 import 'package:atmiyayuvak/Yuvak/update_yuvak.dart';
@@ -152,6 +153,25 @@ class DrawerWidget extends StatelessWidget {
                 //     style: TextStyle(letterSpacing: 1),
                 //   ),
                 // ),
+                ListTile(
+                  shape: Global.cardBorder,
+                  onTap: () {
+                    Navigator.push(
+                        context,
+                        CupertinoPageRoute(
+                          builder: (context) => DefaultMessageScreen(),
+                        ));
+                  },
+                  minLeadingWidth: 0,
+                  leading: Icon(
+                    Icons.message_outlined,
+                    color: Colors.blue,
+                  ),
+                  title: Text(
+                    "Birthday Message",
+                    style: TextStyle(letterSpacing: 1),
+                  ),
+                ),
                 ListTile(
                   onTap: () {
                     Navigator.push(

@@ -475,7 +475,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                                 DateFormat(Global.dateFormat)
                                                     .parse(data.date.toString())
                                                     .toString()) <=
-                                        0)
+                                        0 && Preferences.yid.toString() == data.kkId.toString())
                                       IconButton(
                                         visualDensity: VisualDensity.compact,
                                         onPressed: () async {

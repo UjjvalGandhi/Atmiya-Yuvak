@@ -28,7 +28,7 @@ class _SplashScreenState extends State<SplashScreen>
   Animation<double>? animation;
 
   startTime() async {
-    var _duration = Duration(seconds: 2);
+    var _duration = Duration(seconds: 0);
     return Timer(_duration, navigationPage);
   }
 
@@ -173,7 +173,7 @@ class _SplashScreenState extends State<SplashScreen>
     SystemChrome.setPreferredOrientations(
         [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
     animationController =
-        AnimationController(vsync: this, duration: Duration(seconds: 1))
+        AnimationController(vsync: this, duration: Duration(milliseconds: 300))
           ..forward();
 
     animation =

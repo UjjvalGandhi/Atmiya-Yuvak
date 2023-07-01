@@ -1,17 +1,9 @@
-import 'dart:math';
-
 import 'package:atmiyayuvak/Model/Yuvak.dart';
-import 'package:atmiyayuvak/Remark/remark_screen.dart';
 import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
-import 'package:atmiyayuvak/Ui/widgets/drawer_screen.dart';
 import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
-import 'package:atmiyayuvak/Yuvak/add_yuvak.dart';
-import 'package:atmiyayuvak/Yuvak/update_yuvak.dart';
 import 'package:atmiyayuvak/global.dart';
-import 'package:atmiyayuvak/preferences.dart';
 import 'package:atmiyayuvak/size_config.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
@@ -152,7 +144,7 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
                       context: context, yid: widget.yid.toString()),
                   builder: (context, snapshot) {
                     if (!snapshot.hasData) {
-                      return CupertinoActivityIndicator(
+                      return const CupertinoActivityIndicator(
                         radius: 18,
                       );
                     }
@@ -173,6 +165,7 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
                         if(yuvakData.length != 0){
                           return showData(yuvakData[index]);
                         }
+
                         return showData(yuvak.data![index]);
                       },
                     );
@@ -197,7 +190,7 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
             actionsAlignment: MainAxisAlignment.spaceEvenly,
             title: Text(
               "Do you want to join ${data.name.toString()} ${data.surname.toString()}'s team?",
-              style: TextStyle(fontSize: 20),
+              style: const TextStyle(fontSize: 20),
             ),
             actions: [
               Padding(
@@ -211,7 +204,7 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
                       old_kk: widget.yid.toString(),
                     );
                   },
-                  child: Text(
+                  child: const Text(
                     "Yes",
                     style: TextStyle(
                         fontSize: 18,
@@ -226,7 +219,7 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
                   onTap: () {
                     Navigator.pop(context);
                   },
-                  child: Text(
+                  child: const Text(
                     "No",
                     style: TextStyle(
                         fontSize: 18,
@@ -313,21 +306,21 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
                       CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "${data.tname.toString()}",
-                          style: TextStyle(
+                          data.tname.toString(),
+                          style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
                               color: Colors.teal),
                         ),
                         Text(
                           "${data.name.toString()} ${data.surname.toString()}",
-                          style: TextStyle(
+                          style: const TextStyle(
                               fontSize: 16,
                               color: Colors.black),
                         ),
                         Text(
-                          "${data.mobile.toString()}",
-                          style: TextStyle(
+                          data.mobile.toString(),
+                          style: const TextStyle(
                               color: Colors.blueGrey,
                               fontSize: 16),
                         ),

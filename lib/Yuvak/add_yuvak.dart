@@ -250,6 +250,9 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                     if (value!.isEmpty) {
                       return Global.req;
                     }
+                    else if(value.length != 10){
+                      return 'Mobile Number must be of 10 digit';
+                    }
                     return null;
                   },
                   keyboardType: TextInputType.number,

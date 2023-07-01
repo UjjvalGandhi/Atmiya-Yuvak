@@ -196,139 +196,147 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                             horizontal: 8.0, vertical: 0),
                         child: GestureDetector(
                           onTap: () async {
-                            if (yuvak.data![index].status.toString() != "0") {
-                              if (yuvak.data![index].total.toString() != "0") {
-                                Navigator.push(
-                                    context,
-                                    CupertinoPageRoute(
-                                      builder: (context) =>
-                                          YuvakListScreen(
-                                              title:
-                                              "${yuvak.data![index]
-                                                  .name} ${yuvak.data![index]
-                                                  .surname}",
-                                              sid: widget.sid.toString(),
-                                              yid:
-                                              yuvak.data![index].yid.toString(),
-                                              kk_level: yuvak.data![index]
-                                                  .kkLevel
-                                                  .toString(),
-                                              tid: yuvak.data![index].tid
-                                                  .toString()),
-                                    ));
-                              } else {
-                                EasyLoading.showToast("No Any Yuvak Found.",
-                                    duration: Duration(milliseconds: 200));
-                              }
-                            } else {
-                              showDialog(
-                                context: context,
-                                builder: (context) =>
-                                    AlertDialog(
-                                      shape: Global.cardBorder,
-                                      alignment: Alignment.center,
-                                      actionsAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                      title: Row(
-                                        mainAxisAlignment:
-                                        MainAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            "${yuvak.data![index].name} ${yuvak
-                                                .data![index].surname}",
-                                            style: TextStyle(fontSize: 20),
-                                          ),
-                                        ],
+                            showDialog(
+                              context: context,
+                              builder: (context) =>
+                                  AlertDialog(
+                                    shape: Global.cardBorder,
+                                    alignment: Alignment.center,
+                                    actionsAlignment:
+                                    MainAxisAlignment.spaceEvenly,
+                                    title: Row(
+                                      mainAxisAlignment:
+                                      MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "${yuvak.data![index].name} ${yuvak
+                                              .data![index].surname}",
+                                          style: TextStyle(fontSize: 20),
+                                        ),
+                                      ],
+                                    ),
+                                    content: Form(
+                                      key: formKey,
+                                      child: TextFormField(
+                                        onSaved: (newValue) {
+                                          setState(() {
+                                            remark = newValue;
+                                          });
+                                        },
+                                        validator: (value) {
+                                          if (value!.isEmpty) {
+                                            return Global.req;
+                                          }
+                                          return null;
+                                        },
+                                        minLines: 3,
+                                        maxLines: null,
+                                        cursorColor: const Color.fromRGBO(
+                                            25, 118, 218, 1),
+                                        decoration: inputDecoration(
+                                            labelText: "Remark....."),
                                       ),
-                                      content: Form(
-                                        key: formKey,
-                                        child: TextFormField(
-                                          onSaved: (newValue) {
-                                            setState(() {
-                                              remark = newValue;
-                                            });
+                                    ),
+                                    actions: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: InkWell(
+                                          onTap: () async {
+                                            await Services.updateAtt(
+                                                context: context,
+                                                yid: yuvak.data![index].yid
+                                                    .toString(),
+                                                sid: widget.sid.toString(),
+                                                status: "1")
+                                                .whenComplete(() =>
+                                                Navigator.pop(context))
+                                                .whenComplete(
+                                                    () => setState(() {}));
                                           },
-                                          validator: (value) {
-                                            if (value!.isEmpty) {
-                                              return Global.req;
-                                            }
-                                            return null;
-                                          },
-                                          minLines: 3,
-                                          maxLines: null,
-                                          cursorColor: const Color.fromRGBO(
-                                              25, 118, 218, 1),
-                                          decoration: inputDecoration(
-                                              labelText: "Remark....."),
+                                          child: const Text(
+                                            "Yes",
+                                            style: TextStyle(
+                                                fontSize: 18,
+                                                color: Colors.green,
+                                                fontWeight: FontWeight.bold),
+                                          ),
                                         ),
                                       ),
-                                      actions: [
-                                        Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: InkWell(
-                                            onTap: () async {
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: InkWell(
+                                          onTap: () async {
+                                            formKey.currentState!.save();
+
+                                            if (formKey.currentState!
+                                                .validate()) {
                                               await Services.updateAtt(
                                                   context: context,
                                                   yid: yuvak.data![index].yid
                                                       .toString(),
                                                   sid: widget.sid.toString(),
-                                                  status: "1")
+                                                  status: "2");
+                                              await Services.addNewRemark(
+                                                  context: context,
+                                                  yid: yuvak
+                                                      .data![index].yid
+                                                      .toString(),
+                                                  remark: remark.toString(),
+                                                  sid:
+                                                  widget.sid.toString(),
+                                                  remarkType: "2")
                                                   .whenComplete(() =>
                                                   Navigator.pop(context))
                                                   .whenComplete(
                                                       () => setState(() {}));
-                                            },
-                                            child: const Text(
-                                              "Yes",
-                                              style: TextStyle(
-                                                  fontSize: 18,
-                                                  color: Colors.green,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
+                                            }
+                                          },
+                                          child: const Text(
+                                            "No",
+                                            style: TextStyle(
+                                                fontSize: 16,
+                                                color: Colors.red,
+                                                fontWeight: FontWeight.bold),
                                           ),
                                         ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(8.0),
-                                          child: InkWell(
-                                            onTap: () async {
-                                              formKey.currentState!.save();
-
-                                              if (formKey.currentState!
-                                                  .validate()) {
-                                                await Services.updateAtt(
-                                                    context: context,
-                                                    yid: yuvak.data![index].yid
-                                                        .toString(),
-                                                    sid: widget.sid.toString(),
-                                                    status: "2");
-                                                await Services.addNewRemark(
-                                                    context: context,
-                                                    yid: yuvak
-                                                        .data![index].yid
-                                                        .toString(),
-                                                    remark: remark.toString(),
-                                                    sid:
-                                                    widget.sid.toString(),
-                                                    remarkType: "2")
-                                                    .whenComplete(() =>
-                                                    Navigator.pop(context))
-                                                    .whenComplete(
-                                                        () => setState(() {}));
-                                              }
-                                            },
-                                            child: const Text(
-                                              "No",
-                                              style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Colors.red,
-                                                  fontWeight: FontWeight.bold),
-                                            ),
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: InkWell(
+                                          onTap: () async {
+                                            await Services.updateAtt(
+                                                context: context,
+                                                yid: yuvak.data![index].yid
+                                                    .toString(),
+                                                sid: widget.sid.toString(),
+                                                status: "0")
+                                                .whenComplete(() =>
+                                                Navigator.pop(context))
+                                                .whenComplete(
+                                                    () => setState(() {}));
+                                          },
+                                          child: const Text(
+                                            "Clear",
+                                            style: TextStyle(
+                                                fontSize: 18,
+                                                color: Colors.blue,
+                                                fontWeight: FontWeight.bold),
                                           ),
                                         ),
-                                      ],
-                                    ),
-                              );
-                            }
+                                      ),
+                                    ],
+                                  ),
+                            );
+                            // if (yuvak.data![index].status.toString() != "0") {
+                            //   if (yuvak.data![index].total.toString() != "0") {
+                            //
+                            //   } else {
+                            //     EasyLoading.showToast("No Any Yuvak Found.",
+                            //         duration: Duration(milliseconds: 200));
+                            //   }
+                            // } else {
+                            //
+                            // }
                           },
                           child: Card(
                             elevation: Global.elevation,
@@ -528,6 +536,34 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                                                         child: Image.asset(
                                                             Global.wp),
                                                       ),
+                                                    ),
+                                                  ),
+                                                  if(yuvak.data![index].total.toString() != "0")
+                                                  IconButton(
+                                                    onPressed: () async {
+                                                      Navigator.push(
+                                                                  context,
+                                                                  CupertinoPageRoute(
+                                                                    builder: (context) =>
+                                                                        YuvakListScreen(
+                                                                            title:
+                                                                            "${yuvak.data![index]
+                                                                                .name} ${yuvak.data![index]
+                                                                                .surname}",
+                                                                            sid: widget.sid.toString(),
+                                                                            yid:
+                                                                            yuvak.data![index].yid.toString(),
+                                                                            kk_level: yuvak.data![index]
+                                                                                .kkLevel
+                                                                                .toString(),
+                                                                            tid: yuvak.data![index].tid
+                                                                                .toString()),
+                                                                  ));
+                                                    },
+                                                    padding: EdgeInsets.zero,
+                                                    icon: const Icon(
+                                                      Icons.people_alt_outlined,
+                                                      color: Colors.blueGrey,
                                                     ),
                                                   ),
                                                 ],
