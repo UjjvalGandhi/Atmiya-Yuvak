@@ -47,8 +47,8 @@ android {
         applicationId "org.avd.atmiyayuvak"
         minSdkVersion 21
         targetSdkVersion 33
-        versionCode flutterVersionCode.toInteger()
-        versionName flutterVersionName
+        versionCode 3
+        versionName "3.0"
     }
 
     buildTypes {

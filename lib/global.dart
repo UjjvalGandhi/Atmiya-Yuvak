@@ -78,6 +78,7 @@ class Global {
   static const yuvakXlReport = baseUrl+"yuvakXlReport";
   static const sendSabhaNotification = baseUrl+"sendSabhaNotification";
   static const sendBdayNotificationToKK = baseUrl+"sendBdayNotificationToKK";
+  static const getPresentYuvak = baseUrl+"getPresentYuvak";
   static const defaultMsg = baseUrl+"defaultMsg";
   static const insertDefaultMsg = baseUrl+"insertDefaultMsg";
 }

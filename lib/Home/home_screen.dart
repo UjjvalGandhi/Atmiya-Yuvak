@@ -773,15 +773,26 @@ class _MyHomePageState extends State<YuvakHome> {
             ),
           ),
           Positioned(
-              top: 8,
-              right: 15,
+            top: 8,
+            right: 15,
+            child: Icon(
+              Icons.circle,
+              size: 14,
+              color:
+                  yuvak.sabhaSta.toString() == "1" ? Colors.green : Colors.red,
+            ),
+          ),
+
+          if(yuvak.longi.toString() == "")
+            Positioned(
+              top: 5,
+              right: 30,
               child: Icon(
-                Icons.circle,
-                size: 14,
-                color: yuvak.sabhaSta.toString() == "1"
-                    ? Colors.green
-                    : Colors.red,
-              )),
+                Icons.location_off_outlined,
+                size: 22,
+                color: Colors.black.withOpacity(0.05),
+              ),
+            ),
         ],
       ),
     );

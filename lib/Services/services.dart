@@ -8,6 +8,7 @@ import 'package:atmiyayuvak/Model/DefaultMsg.dart';
 import 'package:atmiyayuvak/Model/Edu.dart';
 import 'package:atmiyayuvak/Model/KKTask.dart';
 import 'package:atmiyayuvak/Model/LoginData.dart';
+import 'package:atmiyayuvak/Model/Padharamani.dart';
 import 'package:atmiyayuvak/Model/Remark.dart';
 import 'package:atmiyayuvak/Model/Report.dart';
 import 'package:atmiyayuvak/Model/Sabha.dart';
@@ -1181,6 +1182,37 @@ class Services {
       }
     } catch (e) {
       log(e.toString());
+
+    }
+  }
+
+  static Future<Padharamani> getPresentYuvak({
+    BuildContext? context,
+    String? sid,
+  }) async {
+    try {
+      //  EasyLoading.show();
+      var url = Uri.parse(Global.getPresentYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "sid": sid.toString(),
+      };
+
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      Padharamani data = Padharamani.fromJson(jsonDecode(response.body));
+      return data;
+    } catch (e) {
+
+      //EasyLoading.dismiss();
+      log(e.toString());
+      return Padharamani();
 
     }
   }

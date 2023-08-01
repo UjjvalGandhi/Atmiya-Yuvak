@@ -327,16 +327,7 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                                     ],
                                   ),
                             );
-                            // if (yuvak.data![index].status.toString() != "0") {
-                            //   if (yuvak.data![index].total.toString() != "0") {
-                            //
-                            //   } else {
-                            //     EasyLoading.showToast("No Any Yuvak Found.",
-                            //         duration: Duration(milliseconds: 200));
-                            //   }
-                            // } else {
-                            //
-                            // }
+
                           },
                           child: Card(
                             elevation: Global.elevation,

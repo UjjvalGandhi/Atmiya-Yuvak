@@ -5,6 +5,7 @@ import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
 import 'package:atmiyayuvak/Ui/widgets/drawer_screen.dart';
 import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
 import 'package:atmiyayuvak/global.dart';
+import 'package:atmiyayuvak/padhramni_screen.dart';
 import 'package:atmiyayuvak/size_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -30,6 +31,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
   String? sabhaDate;
   String? sabhaTime;
   bool? isSabha = true;
+  bool? isPadhramni = false;
   List<Data> sabhaData = [];
   List<Data> sabhaMainData = [];
 
@@ -50,10 +52,9 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
       kkId: Preferences.yid,
     ).then((value) {
       setState(() {
-        if(value.data != null){
+        if (value.data != null) {
           sabhaMainData = value.data!;
         }
-
       });
     });
   }
@@ -63,6 +64,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
     // TODO: implement dispose
     super.dispose();
   }
+
   void onSearch(String text) {
     setState(() {
       sabhaData = [];
@@ -192,7 +194,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                   helpText: "Select Date ",
                                   initialDate: date!,
                                   firstDate: DateTime(1900),
-                                  lastDate: date!);
+                                  lastDate: DateTime(2200));
                               if (date != null && picked != null) {
                                 ssetState(
                                   () {
@@ -261,15 +263,29 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                               Checkbox(
                                 visualDensity: VisualDensity.standard,
                                 shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(3)),
+                                    borderRadius: BorderRadius.circular(5)),
                                 value: isSabha,
                                 onChanged: (value) {
                                   ssetState(() {
+                                    isPadhramni = !isPadhramni!;
                                     isSabha = !isSabha!;
                                   });
                                 },
                               ),
                               Text("Sabha"),
+                              Checkbox(
+                                visualDensity: VisualDensity.standard,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(5)),
+                                value: isPadhramni,
+                                onChanged: (value) {
+                                  ssetState(() {
+                                    isPadhramni = !isPadhramni!;
+                                    isSabha = !isSabha!;
+                                  });
+                                },
+                              ),
+                              Text("Padhramni"),
                             ],
                           )
                         ],
@@ -283,13 +299,18 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                             formKey.currentState!.save();
 
                             if (formKey.currentState!.validate()) {
+                              String st = isSabha == true
+                                  ? "1"
+                                  : isPadhramni == true
+                                      ? "2"
+                                      : "0";
                               await Services.createSabha(
                                 context: context,
                                 kk_id: Preferences.yid,
                                 title: reason.toString(),
                                 date: sabhaDate,
                                 time: sabhaTime,
-                                isSabha: isSabha == true ? "1" : "0",
+                                isSabha: st,
                               ).whenComplete(() => Navigator.pop(context));
                               print(reason);
                               print(sabhaDate);
@@ -458,24 +479,38 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  "${  DateFormat(Global.viewDateFormat)
-                                      .format(DateTime.parse(data.date
-                                      .toString()))} | ${DateFormat("h:m a").format(DateFormat("hh:mm").parse(data.time.toString()))}",
+                                  "${DateFormat(Global.viewDateFormat).format(DateTime.parse(data.date.toString()))} | ${DateFormat("h:m a").format(DateFormat("hh:mm").parse(data.time.toString()))}",
                                   style: TextStyle(
                                       color: Colors.blueGrey, fontSize: 14),
                                 ),
                                 Row(
                                   children: [
+                                    if(data.isSabha.toString() == "2" && Preferences.yid.toString() ==
+                                        data.kkId.toString())
+                                    IconButton(
+                                      visualDensity: VisualDensity.compact,
+                                      onPressed: () async {
+                                          Navigator.push(context, CupertinoPageRoute(builder: (context) => PadhramniPage(sid:data.sid.toString() ),));
+                                      },
+                                      padding: EdgeInsets.zero,
+                                      splashRadius: 20,
+                                      icon: const Icon(
+                                        Icons.people_alt_outlined,
+                                        color: Colors.blue,
+                                      ),
+                                    ),
                                     if (DateFormat(Global.dateFormat)
-                                            .format(DateTime(
-                                                DateTime.now().year,
-                                                DateTime.now().month,
-                                                DateTime.now().day))
-                                            .compareTo(
-                                                DateFormat(Global.dateFormat)
+                                                .format(DateTime(
+                                                    DateTime.now().year,
+                                                    DateTime.now().month,
+                                                    DateTime.now().day))
+                                                .compareTo(DateFormat(
+                                                        Global.dateFormat)
                                                     .parse(data.date.toString())
                                                     .toString()) <=
-                                        0 && Preferences.yid.toString() == data.kkId.toString())
+                                            0 &&
+                                        Preferences.yid.toString() ==
+                                            data.kkId.toString())
                                       IconButton(
                                         visualDensity: VisualDensity.compact,
                                         onPressed: () async {
@@ -672,17 +707,41 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                                                   borderRadius:
                                                                       BorderRadius
                                                                           .circular(
-                                                                              3)),
+                                                                              5)),
                                                               value: isSabha,
                                                               onChanged:
                                                                   (value) {
                                                                 ssetState(() {
+                                                                  isPadhramni =
+                                                                      !isPadhramni!;
                                                                   isSabha =
                                                                       !isSabha!;
                                                                 });
                                                               },
                                                             ),
                                                             Text("Sabha"),
+                                                            Checkbox(
+                                                              visualDensity:
+                                                                  VisualDensity
+                                                                      .standard,
+                                                              shape: RoundedRectangleBorder(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              5)),
+                                                              value:
+                                                                  isPadhramni,
+                                                              onChanged:
+                                                                  (value) {
+                                                                ssetState(() {
+                                                                  isPadhramni =
+                                                                      !isPadhramni!;
+                                                                  isSabha =
+                                                                      !isSabha!;
+                                                                });
+                                                              },
+                                                            ),
+                                                            Text("Padhramni"),
                                                           ],
                                                         )
                                                       ],
@@ -697,7 +756,11 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                                         onTap: () async {
                                                           formKey.currentState!
                                                               .save();
-
+                                                          String st = isSabha == true
+                                                              ? "1"
+                                                              : isPadhramni == true
+                                                              ? "2"
+                                                              : "0";
                                                           if (formKey
                                                               .currentState!
                                                               .validate()) {
@@ -711,10 +774,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                                               date: sabhaDate,
                                                               time: sabhaTime,
                                                               isSabha:
-                                                                  isSabha ==
-                                                                          true
-                                                                      ? "1"
-                                                                      : "0",
+                                                              st,
                                                             ).whenComplete(() =>
                                                                 Navigator.pop(
                                                                     context));
@@ -769,10 +829,12 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                         padding: EdgeInsets.zero,
                                         splashRadius: 20,
                                         icon: const Icon(
-                                          Icons.edit,
+                                          Icons.edit_outlined,
                                           color: Colors.purple,
                                         ),
                                       ),
+
+
                                     // GestureDetector(
                                     //   onTap: () {},
                                     //   child: Container(
@@ -792,9 +854,11 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                     ),
                   ],
                 ),
+                if(data.isSabha.toString() != "2")
                 SizedBox(
                   height: 5,
                 ),
+                if(data.isSabha.toString() != "2")
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -839,6 +903,43 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                     ),
                   ],
                 ),
+
+                // if(data.isSabha.toString() == "2")
+                // Row(
+                //   mainAxisAlignment: MainAxisAlignment.spaceAround,
+                //   children: [
+                //     Flexible(
+                //       child: Text(
+                //         data.totalYuvak.toString().padLeft(2, "0"),
+                //         style: TextStyle(
+                //             fontSize: 18,
+                //             color: Colors.blue,
+                //             fontWeight: FontWeight.bold),
+                //       ),
+                //     ),
+                //     Flexible(child: Text("|")),
+                //     Flexible(
+                //       child: Text(
+                //         (int.parse(data.absent.toString())+int.parse(data.present.toString())).toString().padLeft(2, "0"),
+                //         style: TextStyle(
+                //             fontSize: 18,
+                //             color: Colors.green,
+                //             fontWeight: FontWeight.bold),
+                //       ),
+                //     ),
+                //
+                //     Flexible(child: Text("|")),
+                //     Flexible(
+                //       child: Text(
+                //         data.undefine.toString().padLeft(2, "0"),
+                //         style: TextStyle(
+                //             fontSize: 18,
+                //             color: Colors.blueGrey,
+                //             fontWeight: FontWeight.bold),
+                //       ),
+                //     ),
+                //   ],
+                // ),
               ],
             ),
           ),
