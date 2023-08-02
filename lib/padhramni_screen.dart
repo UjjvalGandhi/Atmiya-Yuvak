@@ -1,5 +1,6 @@
 import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
+import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
 import 'package:atmiyayuvak/Yuvak/update_yuvak.dart';
 import 'package:atmiyayuvak/global.dart';
 import 'package:atmiyayuvak/size_config.dart';
@@ -44,7 +45,50 @@ class _PadhramniPageState extends State<PadhramniPage> {
     print(padharamani!.data!.length);
   }
 
-  void onSearch(int index){
+  void onSearch(String text) {
+    setState(() {
+      searchData = [];
+    });
+    print(text);
+    if (text == "") {
+      return;
+    }
+
+    padharamani!.data!.forEach((e) {
+      if (e.tname
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          searchData.add(e);
+        });
+      }
+      if (e.name
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          searchData.add(e);
+        });
+      }
+      if (e.surname
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          searchData.add(e);
+        });
+      }
+
+    });
+
+    setState(() {
+      searchData.toList().toSet();
+    });
+
+    print("sssss" + searchData.toString());
+  }
+  void onSearchTap(int index){
 
       setState(() {
         searchData = [];
@@ -85,12 +129,12 @@ class _PadhramniPageState extends State<PadhramniPage> {
           isDrawer: false,
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {},
-        child: Icon(
-          Icons.location_on_outlined,
-        ),
-      ),
+      // floatingActionButton: FloatingActionButton(
+      //   onPressed: () {},
+      //   child: Icon(
+      //     Icons.location_on_outlined,
+      //   ),
+      // ),
       body: FutureBuilder<Padharamani>(
           future: Services.getPresentYuvak(context: context, sid: widget.sid),
           builder: (context, snapshot) {
@@ -110,108 +154,133 @@ class _PadhramniPageState extends State<PadhramniPage> {
                     width: SizeConfig.heightMultiplier! * 50),
               );
             }
-            return SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 10.0, vertical: 10),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        border: Border.all(
-                          width: 2,
-                          color: Colors.blueGrey.withOpacity(0.3),
-                        ),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceAround,
-                          children: [
-                            Flexible(
-                              child:  InkWell(
-                                onTap: () {
-                                  setState(() {
-                                    searchData = [];
-                                  });
-                                },
-                                child: Text(
-                                  padharamani.total.toString().padLeft(2, "0"),
-                                  style: TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.blue,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                            ),
-                            Flexible(child: Text("|")),
-                            Flexible(
-                              child: InkWell(
-                                onTap: () {
-                                   onSearch(2);
-                                },
-                                child: Text(
-                                  padharamani.doneP.toString().padLeft(2, "0"),
-                                  style: TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.green,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                            ),
-                            Flexible(child: Text("|")),
-                            Flexible(
-                              child: InkWell(
-                                onTap: () {
-                                  onSearch(3);
-                                },
-                                child: Text(
-                                  padharamani.cancel.toString().padLeft(2, "0"),
-                                  style: TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.red,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                            ),
-                            Flexible(child: Text("|")),
-                            Flexible(
-                              child:  InkWell(
-                                onTap: () {
-                                  onSearch(4);
-                                },
-                                child: Text(
-                                  padharamani.remaining
-                                      .toString()
-                                      .padLeft(2, "0"),
-                                  style: TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.blueGrey,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                            ),
-                          ],
+            return GestureDetector(
+              onTap: (){
+                FocusManager.instance.primaryFocus?.unfocus();
+              },
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 8.0, right: 8, top: 15, bottom: 0),
+                      child: Card(
+                        elevation: Global.elevation,
+                        shape: Global.cardBorder,
+                        shadowColor: Global.shadowColor,
+                        child: TextFieldWidget(
+                          isEmail: false,
+                          isPassword: false,
+                          inputAction: TextInputAction.next,
+                          hintText: 'Search by name....',
+                          prefixIconData: Icons.search,
+                          obscureText: false,
+                          onChange: (value) {
+                            onSearch(value.toString());
+                          },
                         ),
                       ),
                     ),
-                  ),
-                  ListView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount:
-                        searchData.length != 0 ?  searchData.length : padharamani.data!.length,
-                    itemBuilder: (context, index) {
-                      if(searchData.length != 0){
-                        return showData(searchData[index]);
-                      }
-                      return showData(padharamani.data![index]);
-                    },
-                  ),
-                  SizedBox(height: 20,)
-                ],
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10.0, vertical: 10),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          border: Border.all(
+                            width: 2,
+                            color: Colors.blueGrey.withOpacity(0.3),
+                          ),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              Flexible(
+                                child:  InkWell(
+                                  onTap: () {
+                                    setState(() {
+                                      searchData = [];
+                                    });
+                                  },
+                                  child: Text(
+                                    padharamani.total.toString().padLeft(2, "0"),
+                                    style: TextStyle(
+                                        fontSize: 18,
+                                        color: Colors.blue,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ),
+                              Flexible(child: Text("|")),
+                              Flexible(
+                                child: InkWell(
+                                  onTap: () {
+                                    onSearchTap(2);
+                                  },
+                                  child: Text(
+                                    padharamani.doneP.toString().padLeft(2, "0"),
+                                    style: TextStyle(
+                                        fontSize: 18,
+                                        color: Colors.green,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ),
+                              Flexible(child: Text("|")),
+                              Flexible(
+                                child: InkWell(
+                                  onTap: () {
+                                    onSearchTap(3);
+                                  },
+                                  child: Text(
+                                    padharamani.cancel.toString().padLeft(2, "0"),
+                                    style: TextStyle(
+                                        fontSize: 18,
+                                        color: Colors.red,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ),
+                              Flexible(child: Text("|")),
+                              Flexible(
+                                child:  InkWell(
+                                  onTap: () {
+                                    onSearchTap(4);
+                                  },
+                                  child: Text(
+                                    padharamani.remaining
+                                        .toString()
+                                        .padLeft(2, "0"),
+                                    style: TextStyle(
+                                        fontSize: 18,
+                                        color: Colors.blueGrey,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount:
+                          searchData.length != 0 ?  searchData.length : padharamani.data!.length,
+                      itemBuilder: (context, index) {
+                        if(searchData.length != 0){
+                          return showData(searchData[index]);
+                        }
+                        return showData(padharamani.data![index]);
+                      },
+                    ),
+                    SizedBox(height: 20,)
+                  ],
+                ),
               ),
             );
           }),
@@ -575,7 +644,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
                   child: Icon(
                     Icons.location_off_outlined,
                     size: 22,
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withOpacity(0.5),
                   ),
                 ),
             ],

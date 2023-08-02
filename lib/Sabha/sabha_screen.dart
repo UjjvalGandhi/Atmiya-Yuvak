@@ -485,8 +485,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                 ),
                                 Row(
                                   children: [
-                                    if(data.isSabha.toString() == "2" && Preferences.yid.toString() ==
-                                        data.kkId.toString())
+                                    if(data.isSabha.toString() == "2")
                                     IconButton(
                                       visualDensity: VisualDensity.compact,
                                       onPressed: () async {

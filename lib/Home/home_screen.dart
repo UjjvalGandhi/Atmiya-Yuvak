@@ -790,7 +790,7 @@ class _MyHomePageState extends State<YuvakHome> {
               child: Icon(
                 Icons.location_off_outlined,
                 size: 22,
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withOpacity(0.5),
               ),
             ),
         ],
