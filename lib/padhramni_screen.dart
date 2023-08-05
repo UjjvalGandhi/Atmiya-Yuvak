@@ -1,15 +1,15 @@
+import 'package:atmiyayuvak/Map/map_screen.dart';
 import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
 import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
-import 'package:atmiyayuvak/Yuvak/update_yuvak.dart';
 import 'package:atmiyayuvak/global.dart';
 import 'package:atmiyayuvak/size_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_reorderable_list/flutter_reorderable_list.dart';
-import 'package:lottie/lottie.dart';
+import 'package:geolocator/geolocator.dart';
+import 'package:lottie/lottie.dart' as lottie;
 import 'Model/Padharamani.dart';
+
 
 class PadhramniPage extends StatefulWidget {
   String? sid;
@@ -25,10 +25,25 @@ class _PadhramniPageState extends State<PadhramniPage> {
   String? remark;
   Padharamani? padharamani;
   List<Data> searchData = [];
+  Position? currentPosition;
+  bool isButtonShow = false;
+
+
   @override
   void initState() {
+
+
     getData();
+    getLocation();
     super.initState();
+  }
+
+  getLocation() async {
+    await Geolocator.getCurrentPosition().then((value) {
+      setState(() {
+        currentPosition = value;
+      });
+    });
   }
 
   getData() async {
@@ -36,7 +51,12 @@ class _PadhramniPageState extends State<PadhramniPage> {
       searchData = [];
     });
 
-    await  Services.getPresentYuvak(context: context, sid: widget.sid).then((value){
+    await Services.getPresentYuvak(context: context, sid: widget.sid)
+        .then((value) {
+
+          setState(() {
+            isButtonShow = true;
+          });
       setState(() {
         padharamani = value;
       });
@@ -79,7 +99,6 @@ class _PadhramniPageState extends State<PadhramniPage> {
           searchData.add(e);
         });
       }
-
     });
 
     setState(() {
@@ -88,25 +107,23 @@ class _PadhramniPageState extends State<PadhramniPage> {
 
     print("sssss" + searchData.toString());
   }
-  void onSearchTap(int index){
 
-      setState(() {
-        searchData = [];
-      });
+  void onSearchTap(int index) {
+    setState(() {
+      searchData = [];
+    });
 
     padharamani!.data!.forEach((ele) {
-
-      if(ele.st.toString() == "2" && index == 2){
+      if (ele.st.toString() == "2" && index == 2) {
         setState(() {
           searchData.add(ele);
         });
-      }
-      else if(ele.st.toString() == "3" && index == 3){
+      } else if (ele.st.toString() == "3" && index == 3) {
         setState(() {
           searchData.add(ele);
         });
-      }
-      else if(!(ele.st.toString() == "2" || ele.st.toString() == "3") &&  index == 4){
+      } else if (!(ele.st.toString() == "2" || ele.st.toString() == "3") &&
+          index == 4) {
         setState(() {
           searchData.add(ele);
         });
@@ -115,6 +132,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
 
     print(searchData.length);
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -129,17 +147,55 @@ class _PadhramniPageState extends State<PadhramniPage> {
           isDrawer: false,
         ),
       ),
-      // floatingActionButton: FloatingActionButton(
-      //   onPressed: () {},
-      //   child: Icon(
-      //     Icons.location_on_outlined,
-      //   ),
-      // ),
+      floatingActionButton: Visibility(
+        visible: isButtonShow,
+        child: FloatingActionButton(
+          onPressed: () async {
+
+
+            Navigator.push(
+                context,
+                CupertinoPageRoute(
+                  builder: (context) => MapScreen(
+                      currentPosition: currentPosition!, padharamani: padharamani!),
+                ));
+
+            // MapsSheet.show(
+            //   context: context,
+            //   onMapTap: (map) {
+            //     map.showDirections(
+            //       destination: Coords(
+            //         markers.last.position.latitude,
+            //         markers.last.position.longitude,
+            //       ),
+            //       destinationTitle:markers.last.infoWindow.title.toString(),
+            //       origin: Coords(
+            //         markers.first.position.latitude,
+            //         markers.first.position.longitude,
+            //       ),
+            //       originTitle: markers.first.infoWindow.title.toString(),
+            //       waypoints: coords,
+            //
+            //       directionsMode: DirectionsMode.driving,
+            //     );
+            //   },
+            // );
+            // Navigator.push(
+            //     context,
+            //     CupertinoPageRoute(
+            //       builder: (context) => ShowDirections(),
+            //     ));
+          },
+          child: const Icon(
+            Icons.location_on_outlined,
+          ),
+        ),
+      ),
       body: FutureBuilder<Padharamani>(
           future: Services.getPresentYuvak(context: context, sid: widget.sid),
           builder: (context, snapshot) {
             if (!snapshot.hasData) {
-              return Center(
+              return const Center(
                 child: CupertinoActivityIndicator(
                   radius: 18,
                 ),
@@ -149,13 +205,13 @@ class _PadhramniPageState extends State<PadhramniPage> {
 
             if (padharamani.error == null) {
               return Center(
-                child: Lottie.asset(Global.nodata,
+                child: lottie.Lottie.asset(Global.nodata,
                     height: SizeConfig.heightMultiplier! * 50,
                     width: SizeConfig.heightMultiplier! * 50),
               );
             }
             return GestureDetector(
-              onTap: (){
+              onTap: () {
                 FocusManager.instance.primaryFocus?.unfocus();
               },
               child: SingleChildScrollView(
@@ -199,54 +255,60 @@ class _PadhramniPageState extends State<PadhramniPage> {
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
                             children: [
                               Flexible(
-                                child:  InkWell(
+                                child: InkWell(
                                   onTap: () {
                                     setState(() {
                                       searchData = [];
                                     });
                                   },
                                   child: Text(
-                                    padharamani.total.toString().padLeft(2, "0"),
-                                    style: TextStyle(
+                                    padharamani.total
+                                        .toString()
+                                        .padLeft(2, "0"),
+                                    style: const TextStyle(
                                         fontSize: 18,
                                         color: Colors.blue,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ),
-                              Flexible(child: Text("|")),
+                              const Flexible(child: Text("|")),
                               Flexible(
                                 child: InkWell(
                                   onTap: () {
                                     onSearchTap(2);
                                   },
                                   child: Text(
-                                    padharamani.doneP.toString().padLeft(2, "0"),
-                                    style: TextStyle(
+                                    padharamani.doneP
+                                        .toString()
+                                        .padLeft(2, "0"),
+                                    style: const TextStyle(
                                         fontSize: 18,
                                         color: Colors.green,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ),
-                              Flexible(child: Text("|")),
+                              const Flexible(child: Text("|")),
                               Flexible(
                                 child: InkWell(
                                   onTap: () {
                                     onSearchTap(3);
                                   },
                                   child: Text(
-                                    padharamani.cancel.toString().padLeft(2, "0"),
-                                    style: TextStyle(
+                                    padharamani.cancel
+                                        .toString()
+                                        .padLeft(2, "0"),
+                                    style: const TextStyle(
                                         fontSize: 18,
                                         color: Colors.red,
                                         fontWeight: FontWeight.bold),
                                   ),
                                 ),
                               ),
-                              Flexible(child: Text("|")),
+                              const Flexible(child: Text("|")),
                               Flexible(
-                                child:  InkWell(
+                                child: InkWell(
                                   onTap: () {
                                     onSearchTap(4);
                                   },
@@ -254,7 +316,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
                                     padharamani.remaining
                                         .toString()
                                         .padLeft(2, "0"),
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontSize: 18,
                                         color: Colors.blueGrey,
                                         fontWeight: FontWeight.bold),
@@ -269,16 +331,19 @@ class _PadhramniPageState extends State<PadhramniPage> {
                     ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      itemCount:
-                          searchData.length != 0 ?  searchData.length : padharamani.data!.length,
+                      itemCount: searchData.length != 0
+                          ? searchData.length
+                          : padharamani.data!.length,
                       itemBuilder: (context, index) {
-                        if(searchData.length != 0){
+                        if (searchData.length != 0) {
                           return showData(searchData[index]);
                         }
                         return showData(padharamani.data![index]);
                       },
                     ),
-                    SizedBox(height: 20,)
+                    const SizedBox(
+                      height: 20,
+                    )
                   ],
                 ),
               ),
@@ -301,7 +366,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
               children: [
                 Text(
                   "${yuvak.name} ${yuvak.surname}",
-                  style: TextStyle(fontSize: 20),
+                  style: const TextStyle(fontSize: 20),
                 ),
               ],
             ),
@@ -464,7 +529,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
                                   context: context,
                                   builder: (BuildContext context) {
                                     return AlertDialog(
-                                      contentPadding: EdgeInsets.all(5),
+                                      contentPadding: const EdgeInsets.all(5),
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(0)),
@@ -508,7 +573,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
                                 Container(
                                   child: Text(
                                     "${yuvak.name.toString()} ${yuvak.surname.toString()}",
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black,
@@ -517,12 +582,12 @@ class _PadhramniPageState extends State<PadhramniPage> {
                                 ),
                                 Text(
                                   "${yuvak.mobile.toString()} | ${yuvak.tname.toString()} ",
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       color: Colors.blueGrey, fontSize: 14),
                                 ),
                                 Text(
                                   "${yuvak.kname.toString()} ${yuvak.ksname.toString()} ",
-                                  style: TextStyle(
+                                  style: const TextStyle(
                                       color: Colors.blueGrey, fontSize: 14),
                                 ),
                                 Row(
@@ -540,7 +605,8 @@ class _PadhramniPageState extends State<PadhramniPage> {
                                                   MainAxisAlignment.spaceEvenly,
                                               title: Text(
                                                 "Are you sure calling to ${yuvak.name.toString()} ${yuvak.surname.toString()}?",
-                                                style: TextStyle(fontSize: 20),
+                                                style: const TextStyle(
+                                                    fontSize: 20),
                                               ),
                                               actions: [
                                                 Padding(
@@ -555,7 +621,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
                                                               Navigator.pop(
                                                                   context));
                                                     },
-                                                    child: Text(
+                                                    child: const Text(
                                                       "Yes",
                                                       style: TextStyle(
                                                           fontSize: 18,
@@ -572,7 +638,7 @@ class _PadhramniPageState extends State<PadhramniPage> {
                                                     onTap: () {
                                                       Navigator.pop(context);
                                                     },
-                                                    child: Text(
+                                                    child: const Text(
                                                       "No",
                                                       style: TextStyle(
                                                           fontSize: 18,

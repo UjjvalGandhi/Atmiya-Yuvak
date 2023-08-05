@@ -7,6 +7,7 @@ import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
 import 'package:atmiyayuvak/global.dart';
 import 'package:atmiyayuvak/padhramni_screen.dart';
 import 'package:atmiyayuvak/size_config.dart';
+import 'package:custom_info_window/custom_info_window.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -34,7 +35,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
   bool? isPadhramni = false;
   List<Data> sabhaData = [];
   List<Data> sabhaMainData = [];
-
+  CustomInfoWindowController customInfoWindowController = CustomInfoWindowController();
   @override
   void initState() {
     super.initState();

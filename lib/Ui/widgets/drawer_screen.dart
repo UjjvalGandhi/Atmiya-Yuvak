@@ -1,6 +1,7 @@
 import 'package:atmiyayuvak/Auth/change_password.dart';
 import 'package:atmiyayuvak/Messages/default_message.dart';
 import 'package:atmiyayuvak/Report/report_screen.dart';
+import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Splash/splash_screen.dart';
 import 'package:atmiyayuvak/Yuvak/update_yuvak.dart';
 import 'package:atmiyayuvak/broadcast/broadcast_message.dart';
@@ -12,6 +13,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:geolocator/geolocator.dart';
 
 class DrawerWidget extends StatelessWidget {
   @override
@@ -173,6 +175,37 @@ class DrawerWidget extends StatelessWidget {
                   ),
                 ),
                 ListTile(
+                  onTap: () async{
+                    EasyLoading.show();
+                    LocationPermission permission;
+                    permission = await Geolocator.requestPermission();
+                    if (permission == LocationPermission.always ||
+                        permission == LocationPermission.whileInUse) {
+
+                      Position position = await Geolocator.getCurrentPosition(desiredAccuracy:LocationAccuracy.high );
+
+                      await Services.updateLocation(
+                          Preferences.yid.toString(),
+                          position.longitude.toString(),
+                          position.latitude.toString());
+
+                    } else {
+                      EasyLoading.showInfo("Please Accept Location Permission.");
+                    }
+                    EasyLoading.dismiss();
+                  },
+                  shape: Global.cardBorder,
+                  minLeadingWidth: 0,
+                  leading: Icon(
+                    Icons.location_on_outlined,
+                    color: Colors.deepOrange.withOpacity(0.8),
+                  ),
+                  title: Text(
+                    "Set My Location",
+                    style: TextStyle(letterSpacing: 1),
+                  ),
+                ),
+                ListTile(
                   onTap: () {
                     Navigator.push(
                         context,
@@ -191,6 +224,8 @@ class DrawerWidget extends StatelessWidget {
                     style: TextStyle(letterSpacing: 1),
                   ),
                 ),
+
+
                 ListTile(
                   onTap: () async {
                     EasyLoading.show();

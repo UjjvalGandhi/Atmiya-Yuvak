@@ -1,3 +1,4 @@
+import 'package:atmiyayuvak/Map/update_location.dart';
 import 'package:atmiyayuvak/Model/Remark.dart';
 import 'package:atmiyayuvak/Model/Yuvak.dart';
 import 'package:atmiyayuvak/Services/services.dart';
@@ -37,13 +38,12 @@ class _RemarksScreenState extends State<RemarksScreen> {
   }
 
   getData() async {
-    await Services.getRemarkByYuvak(
-        yid: widget.yuvak!.yid.toString()).then((value) {
+    await Services.getRemarkByYuvak(yid: widget.yuvak!.yid.toString())
+        .then((value) {
       setState(() {
-        if(value.ddata != null){
+        if (value.ddata != null) {
           remarkMainData = value.ddata!;
         }
-
       });
     });
   }
@@ -58,7 +58,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
     }
 
     remarkMainData.forEach((e) {
-        if (e.remark
+      if (e.remark
           .toString()
           .toLowerCase()
           .contains(text.toLowerCase().toString())) {
@@ -66,7 +66,9 @@ class _RemarksScreenState extends State<RemarksScreen> {
           remarkData.add(e);
         });
       }
-      if (getType(e.rel.toString()).toLowerCase().toString()
+      if (getType(e.rel.toString())
+          .toLowerCase()
+          .toString()
           .contains(text.toLowerCase().toString())) {
         setState(() {
           remarkData.add(e);
@@ -88,6 +90,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
 
     print("sssss" + remarkData.toString());
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -127,64 +130,18 @@ class _RemarksScreenState extends State<RemarksScreen> {
               onPressed: () async {
                 LocationPermission permission;
                 permission = await Geolocator.requestPermission();
-    if (permission == LocationPermission.always || permission == LocationPermission.whileInUse) {
-      showDialog(
-        context: context,
-        builder: (context) => AlertDialog(
-          shape: Global.cardBorder,
-          alignment: Alignment.center,
-          actionsAlignment: MainAxisAlignment.spaceEvenly,
-          title: Text(
-            "Do you want to mark ${widget.yuvak!.name.toString()} ${widget.yuvak!.surname.toString()}'s location?",
-            style: TextStyle(fontSize: 20),
-          ),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: InkWell(
-                onTap: () async {
-                  EasyLoading.show();
-                  Position position =
-                  await Geolocator.getCurrentPosition(
-                      desiredAccuracy: LocationAccuracy.high);
-                  EasyLoading.dismiss();
-                  await Services.updateLocation(
-                      widget.yuvak!.yid.toString(),
-                      position.longitude.toString(),
-                      position.latitude.toString())
-                      .whenComplete(() => Navigator.pop(context));
-                },
-                child: Text(
-                  "     Yes    ",
-                  style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.green,
-                      fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: InkWell(
-                onTap: () {
-                  Navigator.pop(context);
-                },
-                child: Text(
-                  "     No    ",
-                  style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.red,
-                      fontWeight: FontWeight.bold),
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    }else{
-      EasyLoading.showInfo("Please Accept Location Permission.");
-    }
+                if (permission == LocationPermission.always ||
+                    permission == LocationPermission.whileInUse) {
 
+                  Navigator.pushReplacement(
+                      context,
+                      CupertinoPageRoute(
+                        builder: (context) =>
+                            UpdateLocationScreen(yuvak: widget.yuvak),
+                      ));
+                } else {
+                  EasyLoading.showInfo("Please Accept Location Permission.");
+                }
               },
               splashRadius: 20,
               padding: EdgeInsets.zero,
@@ -355,7 +312,8 @@ class _RemarksScreenState extends State<RemarksScreen> {
         body: RefreshIndicator(
           onRefresh: () async {},
           child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
+            physics: const BouncingScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics()),
             child: Column(
               children: [
                 Padding(
@@ -400,9 +358,11 @@ class _RemarksScreenState extends State<RemarksScreen> {
                     return ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      itemCount: remarkData.length != 0?remarkData.length:remark.ddata!.length,
+                      itemCount: remarkData.length != 0
+                          ? remarkData.length
+                          : remark.ddata!.length,
                       itemBuilder: (context, index) {
-                        if(remarkData.length != 0){
+                        if (remarkData.length != 0) {
                           return showData(remarkData[index]);
                         }
                         return showData(remark.ddata![index]);
@@ -422,7 +382,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
     return GestureDetector(
       onTap: () {
         FocusManager.instance.primaryFocus?.unfocus();
-        if(ddata.rel.toString() !="2" && ddata.rel.toString() !="3"){
+        if (ddata.rel.toString() != "2" && ddata.rel.toString() != "3") {
           showDialog(
             context: context,
             builder: (context) => AlertDialog(
@@ -468,10 +428,10 @@ class _RemarksScreenState extends State<RemarksScreen> {
 
                       if (formKey.currentState!.validate()) {
                         await Services.updateRemark(
-                            context: context,
-                            remark: remark.toString(),
-                            remarkType: "4",
-                            rid: ddata.rid.toString())
+                                context: context,
+                                remark: remark.toString(),
+                                remarkType: "4",
+                                rid: ddata.rid.toString())
                             .whenComplete(() => Navigator.pop(context))
                             .whenComplete(() => setState(() {}));
                         print(remark);
@@ -488,7 +448,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
                 ),
                 Padding(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
+                      const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
                   child: Text(
                     "|",
                     style: TextStyle(
@@ -505,10 +465,10 @@ class _RemarksScreenState extends State<RemarksScreen> {
 
                       if (formKey.currentState!.validate()) {
                         await Services.updateRemark(
-                            context: context,
-                            remark: remark.toString(),
-                            remarkType: "1",
-                            rid: ddata.rid.toString())
+                                context: context,
+                                remark: remark.toString(),
+                                remarkType: "1",
+                                rid: ddata.rid.toString())
                             .whenComplete(() => Navigator.pop(context))
                             .whenComplete(() => setState(() {}));
                         print(remark);
@@ -525,7 +485,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
                 ),
                 Padding(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
+                      const EdgeInsets.symmetric(horizontal: 0, vertical: 8.0),
                   child: Text(
                     "|",
                     style: TextStyle(
@@ -542,10 +502,10 @@ class _RemarksScreenState extends State<RemarksScreen> {
 
                       if (formKey.currentState!.validate()) {
                         await Services.updateRemark(
-                            context: context,
-                            remark: remark.toString(),
-                            remarkType: "5",
-                            rid: ddata.rid.toString())
+                                context: context,
+                                remark: remark.toString(),
+                                remarkType: "5",
+                                rid: ddata.rid.toString())
                             .whenComplete(() => Navigator.pop(context))
                             .whenComplete(() => setState(() {}));
                         print(remark);
@@ -563,11 +523,10 @@ class _RemarksScreenState extends State<RemarksScreen> {
               ],
             ),
           );
-        }else{
-          EasyLoading.showInfo("Attendance and task remarks are not editable.",duration: Duration(milliseconds: 300));
+        } else {
+          EasyLoading.showInfo("Attendance and task remarks are not editable.",
+              duration: Duration(milliseconds: 300));
         }
-
-
       },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
@@ -581,8 +540,7 @@ class _RemarksScreenState extends State<RemarksScreen> {
                   Flexible(
                     child: Text(
                       DateFormat(Global.viewDateFormat)
-                          .format(DateTime.parse(ddata.cdt
-                          .toString())),
+                          .format(DateTime.parse(ddata.cdt.toString())),
                       style: TextStyle(fontSize: 14, color: Colors.blueGrey),
                     ),
                   ),

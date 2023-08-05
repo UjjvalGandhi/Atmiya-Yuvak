@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
@@ -19,7 +20,7 @@ class UpdateYuvakScreen extends StatefulWidget {
   Data? yuvak;
   String? title;
 
-  UpdateYuvakScreen({Key? key, this.yuvak,this.title}) : super(key: key);
+  UpdateYuvakScreen({Key? key, this.yuvak, this.title}) : super(key: key);
 
   @override
   _UpdateYuvakScreenState createState() => _UpdateYuvakScreenState();
@@ -60,7 +61,6 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
       selectedEdu = widget.yuvak!.eid.toString();
       dob = widget.yuvak!.dob.toString();
     });
-
   }
 
   Future<void> selectDob(BuildContext context) async {
@@ -125,43 +125,46 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                           ),
                         ),
                       )
-                    : widget.yuvak!.img.toString() != ""?GestureDetector(
-                  onTap: () async {
-                    await showFileOptionPicker(context!, setState);
-                  },
-                  child: Card(
-                    shape: Global.cardBorder,
-                    child: Container(
-                      width: SizeConfig.imageSizeMultiplier! * 40,
-                      height: SizeConfig.heightMultiplier! * 20,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(15),
-                        image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: NetworkImage(Global.imgUrl+widget.yuvak!.img.toString()),
-                        ),
-                      ),
-                    ),
-                  ),
-                ):GestureDetector(
-                        onTap: () async {
-                          await showFileOptionPicker(context!, setState);
-                        },
-                        child: Card(
-                          shape: Global.cardBorder,
-                          child: Container(
-                            width: SizeConfig.imageSizeMultiplier! * 40,
-                            height: SizeConfig.heightMultiplier! * 20,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                              image: DecorationImage(
-                                fit: BoxFit.cover,
-                                image: AssetImage(Global.noImage),
+                    : widget.yuvak!.img.toString() != ""
+                        ? GestureDetector(
+                            onTap: () async {
+                              await showFileOptionPicker(context!, setState);
+                            },
+                            child: Card(
+                              shape: Global.cardBorder,
+                              child: Container(
+                                width: SizeConfig.imageSizeMultiplier! * 40,
+                                height: SizeConfig.heightMultiplier! * 20,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15),
+                                  image: DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: NetworkImage(Global.imgUrl +
+                                        widget.yuvak!.img.toString()),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                        : GestureDetector(
+                            onTap: () async {
+                              await showFileOptionPicker(context!, setState);
+                            },
+                            child: Card(
+                              shape: Global.cardBorder,
+                              child: Container(
+                                width: SizeConfig.imageSizeMultiplier! * 40,
+                                height: SizeConfig.heightMultiplier! * 20,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(15),
+                                  image: DecorationImage(
+                                    fit: BoxFit.cover,
+                                    image: AssetImage(Global.noImage),
+                                  ),
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ),
                 SizedBox(
                   height: SizeConfig.heightMultiplier! * 2,
                 ),
@@ -252,8 +255,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                   validator: (value) {
                     if (value!.isEmpty) {
                       return Global.req;
-                    }
-                    else if(value.length != 10){
+                    } else if (value.length != 10) {
                       return 'Mobile Number must be of 10 digit';
                     }
                     return null;
@@ -266,13 +268,14 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                   ],
 
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration: inputDecoration(labelText: "Phone Number").copyWith(
-                      fillColor: Colors.redAccent.withOpacity(0.05),
-                      filled: true),
+                  decoration: inputDecoration(labelText: "Phone Number")
+                      .copyWith(
+                          fillColor: Colors.redAccent.withOpacity(0.05),
+                          filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
-                 initialValue: widget.yuvak!.address.toString(),
+                  initialValue: widget.yuvak!.address.toString(),
                   onSaved: (newValue) {
                     setState(() {
                       address = newValue;
@@ -407,9 +410,10 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                 DropdownButtonFormField(
                   value: selectedEdu,
                   borderRadius: BorderRadius.circular(15),
-                  decoration: inputDecoration(labelText: "Select Education")  .copyWith(
-                      fillColor: Colors.redAccent.withOpacity(0.05),
-                      filled: true),
+                  decoration: inputDecoration(labelText: "Select Education")
+                      .copyWith(
+                          fillColor: Colors.redAccent.withOpacity(0.05),
+                          filled: true),
                   onChanged: (value) {
                     setState(() {
                       selectedEdu = value.toString();
@@ -444,7 +448,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                         minLines: 2,
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration:
-                        inputDecoration(labelText: "Edu description..."),
+                            inputDecoration(labelText: "Edu description..."),
                       ),
                     ),
                   ],
@@ -487,7 +491,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                         // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
                         decoration:
-                        inputDecoration(labelText: "Edu Last Grade"),
+                            inputDecoration(labelText: "Edu Last Grade"),
                       ),
                     ),
                   ],
@@ -518,6 +522,41 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                 //     ),
                 //   ],
                 // ),
+                if (widget.yuvak!.lat.toString() != "")
+                  SizedBox(height: gap! + gap!),
+                if (widget.yuvak!.lat.toString() != "")
+                  Card(
+                    elevation: 5,
+                    shadowColor: Colors.blue.withOpacity(0.3),
+                  
+                    child: Container(
+                   
+                      height: SizeConfig.heightMultiplier! * 25,
+                      width: SizeConfig.widthMultiplier! * 90,
+                      child: GoogleMap(
+                        mapType: MapType.terrain,
+                        myLocationButtonEnabled: false,
+                        zoomControlsEnabled: false,
+                        initialCameraPosition: CameraPosition(
+                          target: LatLng(
+                            double.parse(widget.yuvak!.lat.toString()),
+                            double.parse(widget.yuvak!.longi.toString()),
+                          ),
+                          zoom: 15.5,
+                        ),
+                        buildingsEnabled: true,
+
+                        markers: Set<Marker>.from([
+                          Marker(
+                            markerId: MarkerId(widget.yuvak!.yid.toString()),
+                            infoWindow:  InfoWindow(title: widget.yuvak!.name.toString()+ " " +widget.yuvak!.surname.toString()),
+                            position: LatLng( double.parse(widget.yuvak!.lat.toString()), double.parse(widget.yuvak!.longi.toString())),
+                            icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange),
+                          ),
+                        ]),
+                      ),
+                    ),
+                  ),
                 SizedBox(height: gap! + gap! + gap!),
                 SizedBox(
                   width: SizeConfig.widthMultiplier! * 40,
@@ -527,9 +566,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                     hasBorder: false,
                     color: Colors.green,
                     press: () async {
-
-
-                     if (selectedEdu == null) {
+                      if (selectedEdu == null) {
                         EasyLoading.showError("Please select education.");
                       } else {
                         formKey.currentState!.save();
@@ -554,15 +591,16 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     country: country,
                                     remark: remark,
                                     eduremark: eduremark,
-                                newMobileNumber: widget.yuvak!.mobile.toString(),
-                                aid: widget.yuvak!.aid.toString(),
-                                kkLevel: widget.yuvak!.kkLevel.toString(),
-                                yid: widget.yuvak!.yid.toString(),
-                                kkId: widget.yuvak!.kkId.toString(),
-                                tid: widget.yuvak!.tid.toString(),
-                                edesc: edesc.toString(),
-                                edumark: edumark.toString(),
-                                eyear: eyear.toString())
+                                    newMobileNumber:
+                                        widget.yuvak!.mobile.toString(),
+                                    aid: widget.yuvak!.aid.toString(),
+                                    kkLevel: widget.yuvak!.kkLevel.toString(),
+                                    yid: widget.yuvak!.yid.toString(),
+                                    kkId: widget.yuvak!.kkId.toString(),
+                                    tid: widget.yuvak!.tid.toString(),
+                                    edesc: edesc.toString(),
+                                    edumark: edumark.toString(),
+                                    eyear: eyear.toString())
                                 .then((value) async {
                               value.stream
                                   .bytesToString()
@@ -598,28 +636,27 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     country: country,
                                     remark: remark,
                                     eduremark: eduremark,
-                                newMobileNumber: widget.yuvak!.mobile.toString(),
-                                yid: widget.yuvak!.yid.toString(),
-                                kkLevel: widget.yuvak!.kkLevel.toString(),
-                                kkId: widget.yuvak!.kkId.toString(),
-                                tid: widget.yuvak!.tid.toString(),
-                                aid: widget.yuvak!.aid.toString(),
-                                edesc: edesc.toString(),
-                                edumark: edumark.toString(),
-                                eyear: eyear.toString())
+                                    newMobileNumber:
+                                        widget.yuvak!.mobile.toString(),
+                                    yid: widget.yuvak!.yid.toString(),
+                                    kkLevel: widget.yuvak!.kkLevel.toString(),
+                                    kkId: widget.yuvak!.kkId.toString(),
+                                    tid: widget.yuvak!.tid.toString(),
+                                    aid: widget.yuvak!.aid.toString(),
+                                    edesc: edesc.toString(),
+                                    edumark: edumark.toString(),
+                                    eyear: eyear.toString())
                                 .then((value) async {
                               value.stream
                                   .bytesToString()
                                   .asStream()
                                   .listen((event) async {
-
-                                    print(event.toString());
+                                print(event.toString());
                                 if (jsonDecode(event.toString())['error']
                                         .toString() ==
                                     "false") {
                                   Navigator.pop(context!);
-                                }
-                                else {
+                                } else {
                                   EasyLoading.showError(
                                       "Other user used the same mobile number.");
                                 }
