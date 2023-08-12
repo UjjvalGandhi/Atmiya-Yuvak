@@ -40,12 +40,12 @@ class Data {
         this.iosUrl});
 
   Data.fromJson(Map<String, dynamic> json) {
-    androidVersion = int.parse(json['android_version']);
-    iosVersion = int.parse(json['ios_version']);
-    maxSabha = int.parse(json['maxSabha']);
-    minSabha = int.parse(json['minSabha']);
-    changeTeam = int.parse(json['change_team']);
-    no = int.parse(json['no']);
+    androidVersion = int.parse(json['android_version'].toString());
+    iosVersion = int.parse(json['ios_version'].toString());
+    maxSabha = int.parse(json['maxSabha'].toString());
+    minSabha = int.parse(json['minSabha'].toString());
+    changeTeam = int.parse(json['change_team'].toString());
+    no = int.parse(json['no'].toString());
     androidUrl = json['android_url'];
     iosUrl = json['ios_url'];
   }

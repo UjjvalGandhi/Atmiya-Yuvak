@@ -1013,7 +1013,7 @@ class Services {
       String? kk_id,
       String? kk_level,
       String? tid}) async {
-    try {
+ //   try {
       //  EasyLoading.show();
       var url = Uri.parse(Global.getAllTaskByKK);
       Map<String, String> headers = {
@@ -1037,11 +1037,11 @@ class Services {
       } else {
         return KKTask();
       }
-    } catch (e) {
-      //EasyLoading.dismiss();
-      log(e.toString());
-      return KKTask();
-    }
+    // } catch (e) {
+    //   //EasyLoading.dismiss();
+    //   log(e.toString());
+    //   return KKTask();
+    // }
   }
 
   static Future<Report> yuvakXlReport(

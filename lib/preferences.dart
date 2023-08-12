@@ -24,9 +24,9 @@ class Preferences {
   static String? img;
   static Data? data;
 
-  static Future init() async {
-    _preferences = await SharedPreferences.getInstance();
+  static Future init() async {  _preferences = await SharedPreferences.getInstance();
   }
+
 
   static Future<void> setLoginData(LoginData data) async {
     await _preferences!.setString("yid", data.yid.toString());

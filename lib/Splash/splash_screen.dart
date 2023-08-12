@@ -43,7 +43,7 @@ class _SplashScreenState extends State<SplashScreen>
         getAfterLoginData();
 
         print("sssssss"+value.data.toString());
-        if (Platform.isAndroid &&
+        if (true && Platform.isAndroid &&
             (int.parse(info.buildNumber.toString()) !=
                 int.parse(value.data!.androidVersion.toString()))) {
 

@@ -32,10 +32,9 @@ class Data {
   Data({this.eid, this.name, this.isshow});
 
   Data.fromJson(Map<String, dynamic> json) {
-    eid = int.parse(json['eid']);
-
+    eid = int.parse(json['eid'].toString());
     name = json['name'];
-    isshow = int.parse(json['isshow']);
+    isshow = int.parse(json['isshow'].toString());
   }
 
   Map<String, dynamic> toJson() {

@@ -43,11 +43,11 @@ class Data {
         this.taskRemark});
 
   Data.fromJson(Map<String, dynamic> json) {
-    taskid = int.parse(json['taskid']);
-    yid = int.parse(json['yid']);
+    taskid = int.parse(json['taskid'].toString());
+    yid = int.parse(json['yid'].toString());
     taskname = json['taskname'];
     lastdate = json['lastdate'];
-    isCompleted = int.parse(json['isCompleted']);
+    isCompleted = int.parse(json['isCompleted'].toString());
     cdt = json['cdt'];
     if (json['taskRemark'] != null) {
       taskRemark = <TaskRemark>[];

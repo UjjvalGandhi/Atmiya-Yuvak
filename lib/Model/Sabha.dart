@@ -53,18 +53,18 @@ class Data {
         this.undefine});
 
   Data.fromJson(Map<String, dynamic> json) {
-    sid = int.parse(json['sid']);
-    kkId = int.parse(json['kk_id']);
+    sid = int.parse(json['sid'].toString());
+    kkId = int.parse(json['kk_id'].toString());
     title = json['title'];
     date = json['date'];
     time = json['time'];
-    isSabha = int.parse(json['isSabha']);
-    isDeleted = int.parse(json['isDeleted']);
+    isSabha = int.parse(json['isSabha'].toString());
+    isDeleted = int.parse(json['isDeleted'].toString());
     cdt = json['cdt'];
-    present = int.parse(json['present']);
-    absent = int.parse(json['absent']);
-    undefine = int.parse(json['undefine']);
-    totalYuvak = int.parse(json['totalYuvak']);
+    present = int.parse(json['present'].toString());
+    absent = int.parse(json['absent'].toString());
+    undefine = int.parse(json['undefine'].toString());
+    totalYuvak = int.parse(json['totalYuvak'].toString());
   }
 
   Map<String, dynamic> toJson() {
