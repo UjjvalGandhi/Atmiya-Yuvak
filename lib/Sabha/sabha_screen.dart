@@ -313,6 +313,10 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                 time: sabhaTime,
                                 isSabha: st,
                               ).whenComplete(() => Navigator.pop(context));
+                              setState(() {
+                                isSabha = true;
+                                isPadhramni = false;
+                              });
                               print(reason);
                               print(sabhaDate);
                               print(sabhaTime);
@@ -335,6 +339,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                               sabhaDate = "";
                               sabhaTime = "";
                               isSabha = true;
+                              isPadhramni = false;
                             });
                             Navigator.pop(context);
                           },
@@ -518,10 +523,13 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                             sabhaDate = data.date.toString();
                                             sabhaTime = data.time.toString();
                                             isSabha =
-                                                data.isSabha.toString() == "0"
-                                                    ? false
-                                                    : true;
+                                                data.isSabha.toString() == "1"
+                                                    ? true
+                                                    :  false;
+                                            isPadhramni = !isSabha!;
                                           });
+                                          print("isSabha "+isSabha.toString());
+                                          print("isPadhramni "+isPadhramni.toString());
                                           showDialog(
                                             barrierDismissible: false,
                                             context: context,
@@ -721,6 +729,7 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                                             ),
                                                             Text("Sabha"),
                                                             Checkbox(
+
                                                               visualDensity:
                                                                   VisualDensity
                                                                       .standard,
@@ -778,6 +787,10 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                                             ).whenComplete(() =>
                                                                 Navigator.pop(
                                                                     context));
+                                                            setState(() {
+                                                              isSabha = true;
+                                                              isPadhramni = false;
+                                                            });
                                                             print(reason);
                                                             print(sabhaDate);
                                                             print(sabhaTime);
@@ -804,7 +817,12 @@ class _SabhaHomeScreenState extends State<SabhaHomeScreen> {
                                                           ssetState(() {
                                                             sabhaDate = "";
                                                             sabhaTime = "";
-                                                            isSabha = true;
+
+
+                                                              isSabha = true;
+                                                              isPadhramni = false;
+
+
                                                           });
                                                           Navigator.pop(
                                                               context);
