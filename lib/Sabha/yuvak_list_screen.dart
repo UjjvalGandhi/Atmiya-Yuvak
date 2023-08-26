@@ -34,7 +34,8 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
   String? P = "0";
   String? Ab = "0";
   String? Un = "0";
-
+  List<Data> yuvakData = [];
+  List<Data> yuvakMainData = [];
   @override
   void initState() {
     getData();
@@ -53,10 +54,65 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
         P = value.p.toString();
         Ab = value.ab.toString();
         Un = value.un.toString();
+        yuvakMainData = value.data!;
       });
     });
   }
+  void onSearch(String text) {
 
+    setState(() {
+      yuvakData = [];
+    });
+    print(text);
+    if (text == "") {
+      return;
+    }
+
+    yuvakMainData.forEach((e) {
+      if (e.tname
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          print("1");
+          yuvakData.add(e);
+        });
+      }
+      if (e.name
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          print("2");
+          yuvakData.add(e);
+        });
+      }
+      if (e.surname
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          print("3");
+          yuvakData.add(e);
+        });
+      }
+      if (e.mobile
+          .toString()
+          .toLowerCase()
+          .contains(text.toLowerCase().toString())) {
+        setState(() {
+          print("4");
+          yuvakData.add(e);
+        });
+      }
+    });
+    print("sssss" + yuvakData.toString());
+    setState(() {
+      yuvakData.toList().toSet();
+    });
+
+    print("sssss" + yuvakData.toString());
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -94,8 +150,8 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                     hintText: 'Search by name,number....',
                     prefixIconData: Icons.search,
                     obscureText: false,
-                    onSaved: (value) {
-                      //email = value;
+                    onChange: (value) {
+                        onSearch(value);
                     },
                   ),
                 ),
@@ -189,479 +245,477 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                   return ListView.builder(
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: yuvak.data!.length,
+                    itemCount: yuvakData.length != 0? yuvakData.length:yuvak.data!.length,
                     itemBuilder: (context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 0),
-                        child: GestureDetector(
-                          onTap: () async {
-                            showDialog(
-                              context: context,
-                              builder: (context) =>
-                                  AlertDialog(
-                                    shape: Global.cardBorder,
-                                    alignment: Alignment.center,
-                                    actionsAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                    title: Row(
-                                      mainAxisAlignment:
-                                      MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          "${yuvak.data![index].name} ${yuvak
-                                              .data![index].surname}",
-                                          style: TextStyle(fontSize: 20),
-                                        ),
-                                      ],
-                                    ),
-                                    content: Form(
-                                      key: formKey,
-                                      child: TextFormField(
-                                        onSaved: (newValue) {
-                                          setState(() {
-                                            remark = newValue;
-                                          });
-                                        },
-                                        validator: (value) {
-                                          if (value!.isEmpty) {
-                                            return Global.req;
-                                          }
-                                          return null;
-                                        },
-                                        minLines: 3,
-                                        maxLines: null,
-                                        cursorColor: const Color.fromRGBO(
-                                            25, 118, 218, 1),
-                                        decoration: inputDecoration(
-                                            labelText: "Remark....."),
-                                      ),
-                                    ),
-                                    actions: [
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: InkWell(
-                                          onTap: () async {
-                                            await Services.updateAtt(
-                                                context: context,
-                                                yid: yuvak.data![index].yid
-                                                    .toString(),
-                                                sid: widget.sid.toString(),
-                                                status: "1")
-                                                .whenComplete(() =>
-                                                Navigator.pop(context))
-                                                .whenComplete(
-                                                    () => setState(() {}));
-                                          },
-                                          child: const Text(
-                                            "Yes",
-                                            style: TextStyle(
-                                                fontSize: 18,
-                                                color: Colors.green,
-                                                fontWeight: FontWeight.bold),
-                                          ),
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: InkWell(
-                                          onTap: () async {
-                                            formKey.currentState!.save();
-
-                                            if (formKey.currentState!
-                                                .validate()) {
-                                              await Services.updateAtt(
-                                                  context: context,
-                                                  yid: yuvak.data![index].yid
-                                                      .toString(),
-                                                  sid: widget.sid.toString(),
-                                                  status: "2");
-                                              await Services.addNewRemark(
-                                                  context: context,
-                                                  yid: yuvak
-                                                      .data![index].yid
-                                                      .toString(),
-                                                  remark: remark.toString(),
-                                                  sid:
-                                                  widget.sid.toString(),
-                                                  remarkType: "2")
-                                                  .whenComplete(() =>
-                                                  Navigator.pop(context))
-                                                  .whenComplete(
-                                                      () => setState(() {}));
-                                            }
-                                          },
-                                          child: const Text(
-                                            "No",
-                                            style: TextStyle(
-                                                fontSize: 16,
-                                                color: Colors.red,
-                                                fontWeight: FontWeight.bold),
-                                          ),
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: InkWell(
-                                          onTap: () async {
-                                            await Services.updateAtt(
-                                                context: context,
-                                                yid: yuvak.data![index].yid
-                                                    .toString(),
-                                                sid: widget.sid.toString(),
-                                                status: "0")
-                                                .whenComplete(() =>
-                                                Navigator.pop(context))
-                                                .whenComplete(
-                                                    () => setState(() {}));
-                                          },
-                                          child: const Text(
-                                            "Clear",
-                                            style: TextStyle(
-                                                fontSize: 18,
-                                                color: Colors.blue,
-                                                fontWeight: FontWeight.bold),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                            );
-
-                          },
-                          child: Card(
-                            elevation: Global.elevation,
-                            shape: Global.cardBorder,
-                            shadowColor: Global.shadowColor,
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: Column(
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    crossAxisAlignment: CrossAxisAlignment
-                                        .center,
-                                    children: [
-                                      if (yuvak.data![index].status
-                                          .toString() ==
-                                          "2")
-                                        Flexible(
-                                          fit: FlexFit.tight,
-                                          flex: 1,
-                                          child: Column(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                            children: [
-                                              const Icon(
-                                                Icons
-                                                    .cancel_presentation_outlined,
-                                                size: 22,
-                                                color: Colors.red,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      if (yuvak.data![index].status
-                                          .toString() ==
-                                          "1")
-                                        Flexible(
-                                          fit: FlexFit.tight,
-                                          flex: 1,
-                                          child: Center(
-                                            child: Checkbox(
-                                              value: true,
-                                              shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                  BorderRadius.circular(3)),
-                                              onChanged: (v) {},
-                                            ),
-                                          ),
-                                        ),
-                                      if (yuvak.data![index].status
-                                          .toString() ==
-                                          "0")
-                                        Flexible(
-                                          fit: FlexFit.tight,
-                                          flex: 1,
-                                          child: Center(
-                                            child: Checkbox(
-                                              value: false,
-                                              activeColor: Colors.green,
-                                              shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                  BorderRadius.circular(3)),
-                                              onChanged: (v) async {},
-                                            ),
-                                          ),
-                                        ),
-                                      Flexible(
-                                        fit: FlexFit.tight,
-                                        flex: 6,
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 8.0, vertical: 0),
-                                          child: Column(
-                                            mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                            crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                                children: [
-                                                  Flexible(
-                                                    fit: FlexFit.tight,
-                                                    flex: 6,
-                                                    child: Container(
-                                                      child: Text(
-                                                        "${yuvak.data![index]
-                                                            .name} ${yuvak
-                                                            .data![index]
-                                                            .surname}",
-                                                        style: const TextStyle(
-                                                            fontSize: 16),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  IconButton(
-                                                    onPressed: () async {
-                                                      showDialog(
-                                                        context: context,
-                                                        builder: (context) =>
-                                                            AlertDialog(
-                                                              shape:
-                                                              Global.cardBorder,
-                                                              alignment:
-                                                              Alignment.center,
-                                                              actionsAlignment:
-                                                              MainAxisAlignment
-                                                                  .spaceEvenly,
-                                                              title: Text(
-                                                                "Are you sure calling to ${yuvak
-                                                                    .data![index]
-                                                                    .name
-                                                                    .toString()} ${yuvak
-                                                                    .data![index]
-                                                                    .surname
-                                                                    .toString()}?",
-                                                                style:
-                                                                const TextStyle(
-                                                                    fontSize: 20),
-                                                              ),
-                                                              actions: [
-                                                                Padding(
-                                                                  padding:
-                                                                  const EdgeInsets
-                                                                      .all(8.0),
-                                                                  child: InkWell(
-                                                                    onTap: () async {
-                                                                      await callNumber(
-                                                                          yuvak
-                                                                              .data![
-                                                                          index]
-                                                                              .mobile
-                                                                              .toString())
-                                                                          .whenComplete(() =>
-                                                                          Navigator
-                                                                              .pop(
-                                                                              context));
-                                                                    },
-                                                                    child: const Text(
-                                                                      "Yes",
-                                                                      style: TextStyle(
-                                                                          fontSize:
-                                                                          18,
-                                                                          color: Colors
-                                                                              .green,
-                                                                          fontWeight:
-                                                                          FontWeight
-                                                                              .bold),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                                Padding(
-                                                                  padding:
-                                                                  const EdgeInsets
-                                                                      .all(8.0),
-                                                                  child: InkWell(
-                                                                    onTap: () {
-                                                                      Navigator
-                                                                          .pop(
-                                                                          context);
-                                                                    },
-                                                                    child: const Text(
-                                                                      "No",
-                                                                      style: TextStyle(
-                                                                          fontSize:
-                                                                          18,
-                                                                          color: Colors
-                                                                              .red,
-                                                                          fontWeight:
-                                                                          FontWeight
-                                                                              .bold),
-                                                                    ),
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                      );
-                                                    },
-                                                    padding: EdgeInsets.zero,
-                                                    icon: const Icon(
-                                                      Icons.call,
-                                                      color: Colors.blueAccent,
-                                                    ),
-                                                  ),
-                                                  GestureDetector(
-                                                    onTap: () async {
-                                                      await launchInBrowser(
-                                                          "https://wa.me/+91${yuvak
-                                                              .data![index]
-                                                              .mobile}");
-                                                    },
-                                                    child: Container(
-                                                      width: 50,
-                                                      height: 25,
-                                                      child: Center(
-                                                        child: Image.asset(
-                                                            Global.wp),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  if(yuvak.data![index].total.toString() != "0")
-                                                  IconButton(
-                                                    onPressed: () async {
-                                                      Navigator.push(
-                                                                  context,
-                                                                  CupertinoPageRoute(
-                                                                    builder: (context) =>
-                                                                        YuvakListScreen(
-                                                                            title:
-                                                                            "${yuvak.data![index]
-                                                                                .name} ${yuvak.data![index]
-                                                                                .surname}",
-                                                                            sid: widget.sid.toString(),
-                                                                            yid:
-                                                                            yuvak.data![index].yid.toString(),
-                                                                            kk_level: yuvak.data![index]
-                                                                                .kkLevel
-                                                                                .toString(),
-                                                                            tid: yuvak.data![index].tid
-                                                                                .toString()),
-                                                                  ));
-                                                    },
-                                                    padding: EdgeInsets.zero,
-                                                    icon: const Icon(
-                                                      Icons.people_alt_outlined,
-                                                      color: Colors.blueGrey,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                              if (yuvak.data![index].status
-                                                  .toString() ==
-                                                  "2")
-                                                const Divider(),
-                                              if (yuvak.data![index].status
-                                                  .toString() ==
-                                                  "2")
-                                                Row(
-                                                  mainAxisAlignment:
-                                                  MainAxisAlignment.start,
-                                                  children: [
-                                                    Flexible(
-                                                      fit: FlexFit.tight,
-                                                      flex: 6,
-                                                      child: Container(
-                                                        child: Text(
-                                                          yuvak
-                                                              .data![index]
-                                                              .remark
-                                                              .toString(),
-                                                          style: TextStyle(
-                                                              fontSize: 16),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-
-
-                                    ],
-                                  ),
-                                  if(  yuvak.data![index].total
-                                      .toString() != "0")
-                                    SizedBox(height: 10,),
-                                  if(  yuvak.data![index].total
-                                      .toString() != "0")
-                                  Row(
-                                    mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          yuvak.data![index].total
-                                              .toString()
-                                              .padLeft(2, "0"),
-                                          style: TextStyle(
-                                              fontSize: 18,
-                                              color: Colors.blue,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                      Flexible(child: Text("|")),
-                                      Flexible(
-                                        child: Text(
-                                          yuvak.data![index].p
-                                              .toString()
-                                              .padLeft(2, "0"),
-                                          style: TextStyle(
-                                              fontSize: 18,
-                                              color: Colors.green,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                      Flexible(child: Text("|")),
-                                      Flexible(
-                                        child: Text(
-                                          yuvak.data![index].ab
-                                              .toString()
-                                              .padLeft(2, "0"),
-                                          style: TextStyle(
-                                              fontSize: 18,
-                                              color: Colors.red,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                      Flexible(child: Text("|")),
-                                      Flexible(
-                                        child: Text(
-                                          yuvak.data![index].un
-                                              .toString()
-                                              .padLeft(2, "0"),
-                                          style: TextStyle(
-                                              fontSize: 18,
-                                              color: Colors.blueGrey,
-                                              fontWeight: FontWeight.bold),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
+                      if(yuvakData.length != 0 ){
+                        return showData(yuvakData[index]);
+                      }
+                      return showData(yuvak.data![index]);
                     },
                   );
                 },),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  showData(Data y){
+       return Padding(
+      padding: const EdgeInsets.symmetric(
+          horizontal: 8.0, vertical: 0),
+      child: GestureDetector(
+        onTap: () async {
+          showDialog(
+            context: context,
+            builder: (context) =>
+                AlertDialog(
+                  shape: Global.cardBorder,
+                  alignment: Alignment.center,
+                  actionsAlignment:
+                  MainAxisAlignment.spaceEvenly,
+                  title: Row(
+                    mainAxisAlignment:
+                    MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "${y.name} ${y.surname}",
+                        style: TextStyle(fontSize: 20),
+                      ),
+                    ],
+                  ),
+                  content: Form(
+                    key: formKey,
+                    child: TextFormField(
+                      onSaved: (newValue) {
+                        setState(() {
+                          remark = newValue;
+                        });
+                      },
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return Global.req;
+                        }
+                        return null;
+                      },
+                      minLines: 3,
+                      maxLines: null,
+                      cursorColor: const Color.fromRGBO(
+                          25, 118, 218, 1),
+                      decoration: inputDecoration(
+                          labelText: "Remark....."),
+                    ),
+                  ),
+                  actions: [
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: InkWell(
+                        onTap: () async {
+                          await Services.updateAtt(
+                              context: context,
+                              yid: y.yid
+                                  .toString(),
+                              sid: widget.sid.toString(),
+                              status: "1")
+                              .whenComplete(() =>
+                              Navigator.pop(context))
+                              .whenComplete(
+                                  () => setState(() {}));
+                        },
+                        child: const Text(
+                          "Yes",
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.green,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: InkWell(
+                        onTap: () async {
+                          formKey.currentState!.save();
+
+                          if (formKey.currentState!
+                              .validate()) {
+                            await Services.updateAtt(
+                                context: context,
+                                yid: y.yid
+                                    .toString(),
+                                sid: widget.sid.toString(),
+                                status: "2");
+                            await Services.addNewRemark(
+                                context: context,
+                                yid: y.yid
+                                    .toString(),
+                                remark: remark.toString(),
+                                sid:
+                                widget.sid.toString(),
+                                remarkType: "2")
+                                .whenComplete(() =>
+                                Navigator.pop(context))
+                                .whenComplete(
+                                    () => setState(() {}));
+                          }
+                        },
+                        child: const Text(
+                          "No",
+                          style: TextStyle(
+                              fontSize: 16,
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: InkWell(
+                        onTap: () async {
+                          await Services.updateAtt(
+                              context: context,
+                              yid: y.yid
+                                  .toString(),
+                              sid: widget.sid.toString(),
+                              status: "0")
+                              .whenComplete(() =>
+                              Navigator.pop(context))
+                              .whenComplete(
+                                  () => setState(() {}));
+                        },
+                        child: const Text(
+                          "Clear",
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.blue,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+          );
+
+        },
+        child: Card(
+          elevation: Global.elevation,
+          shape: Global.cardBorder,
+          shadowColor: Global.shadowColor,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment
+                      .center,
+                  children: [
+                    if (y.status
+                        .toString() ==
+                        "2")
+                      Flexible(
+                        fit: FlexFit.tight,
+                        flex: 1,
+                        child: Column(
+                          mainAxisAlignment:
+                          MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons
+                                  .cancel_presentation_outlined,
+                              size: 22,
+                              color: Colors.red,
+                            ),
+                          ],
+                        ),
+                      ),
+                    if (y.status
+                        .toString() ==
+                        "1")
+                      Flexible(
+                        fit: FlexFit.tight,
+                        flex: 1,
+                        child: Center(
+                          child: Checkbox(
+                            value: true,
+                            shape: RoundedRectangleBorder(
+                                borderRadius:
+                                BorderRadius.circular(3)),
+                            onChanged: (v) {},
+                          ),
+                        ),
+                      ),
+                    if (y.status
+                        .toString() ==
+                        "0")
+                      Flexible(
+                        fit: FlexFit.tight,
+                        flex: 1,
+                        child: Center(
+                          child: Checkbox(
+                            value: false,
+                            activeColor: Colors.green,
+                            shape: RoundedRectangleBorder(
+                                borderRadius:
+                                BorderRadius.circular(3)),
+                            onChanged: (v) async {},
+                          ),
+                        ),
+                      ),
+                    Flexible(
+                      fit: FlexFit.tight,
+                      flex: 6,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8.0, vertical: 0),
+                        child: Column(
+                          mainAxisAlignment:
+                          MainAxisAlignment.start,
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              mainAxisAlignment:
+                              MainAxisAlignment.start,
+                              children: [
+                                Flexible(
+                                  fit: FlexFit.tight,
+                                  flex: 6,
+                                  child: Container(
+                                    child: Text(
+                                      "${y
+                                          .name} ${y
+                                          .surname}",
+                                      style: const TextStyle(
+                                          fontSize: 16),
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  onPressed: () async {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) =>
+                                          AlertDialog(
+                                            shape:
+                                            Global.cardBorder,
+                                            alignment:
+                                            Alignment.center,
+                                            actionsAlignment:
+                                            MainAxisAlignment
+                                                .spaceEvenly,
+                                            title: Text(
+                                              "Are you sure calling to ${y
+                                                  .name
+                                                  .toString()} ${y
+                                                  .surname
+                                                  .toString()}?",
+                                              style:
+                                              const TextStyle(
+                                                  fontSize: 20),
+                                            ),
+                                            actions: [
+                                              Padding(
+                                                padding:
+                                                const EdgeInsets
+                                                    .all(8.0),
+                                                child: InkWell(
+                                                  onTap: () async {
+                                                    await callNumber(
+                                                        y
+                                                            .mobile
+                                                            .toString())
+                                                        .whenComplete(() =>
+                                                        Navigator
+                                                            .pop(
+                                                            context));
+                                                  },
+                                                  child: const Text(
+                                                    "Yes",
+                                                    style: TextStyle(
+                                                        fontSize:
+                                                        18,
+                                                        color: Colors
+                                                            .green,
+                                                        fontWeight:
+                                                        FontWeight
+                                                            .bold),
+                                                  ),
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding:
+                                                const EdgeInsets
+                                                    .all(8.0),
+                                                child: InkWell(
+                                                  onTap: () {
+                                                    Navigator
+                                                        .pop(
+                                                        context);
+                                                  },
+                                                  child: const Text(
+                                                    "No",
+                                                    style: TextStyle(
+                                                        fontSize:
+                                                        18,
+                                                        color: Colors
+                                                            .red,
+                                                        fontWeight:
+                                                        FontWeight
+                                                            .bold),
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                    );
+                                  },
+                                  padding: EdgeInsets.zero,
+                                  icon: const Icon(
+                                    Icons.call,
+                                    color: Colors.blueAccent,
+                                  ),
+                                ),
+                                GestureDetector(
+                                  onTap: () async {
+                                    await launchInBrowser(
+                                        "https://wa.me/+91${y
+                                            .mobile}");
+                                  },
+                                  child: Container(
+                                    width: 50,
+                                    height: 25,
+                                    child: Center(
+                                      child: Image.asset(
+                                          Global.wp),
+                                    ),
+                                  ),
+                                ),
+                                if(y.total.toString() != "0")
+                                  IconButton(
+                                    onPressed: () async {
+                                      Navigator.push(
+                                          context,
+                                          CupertinoPageRoute(
+                                            builder: (context) =>
+                                                YuvakListScreen(
+                                                    title:
+                                                    "${y
+                                                        .name} ${y
+                                                        .surname}",
+                                                    sid: widget.sid.toString(),
+                                                    yid:
+                                                    y.yid.toString(),
+                                                    kk_level: y
+                                                        .kkLevel
+                                                        .toString(),
+                                                    tid: y.tid
+                                                        .toString()),
+                                          ));
+                                    },
+                                    padding: EdgeInsets.zero,
+                                    icon: const Icon(
+                                      Icons.people_alt_outlined,
+                                      color: Colors.blueGrey,
+                                    ),
+                                  ),
+                              ],
+                            ),
+                            if (y.status
+                                .toString() ==
+                                "2")
+                              const Divider(),
+                            if (y.status
+                                .toString() ==
+                                "2")
+                              Row(
+                                mainAxisAlignment:
+                                MainAxisAlignment.start,
+                                children: [
+                                  Flexible(
+                                    fit: FlexFit.tight,
+                                    flex: 6,
+                                    child: Container(
+                                      child: Text(
+                                        y
+                                            .remark
+                                            .toString(),
+                                        style: TextStyle(
+                                            fontSize: 16),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+
+                  ],
+                ),
+                if(  y.total
+                    .toString() != "0")
+                  SizedBox(height: 10,),
+                if(  y.total
+                    .toString() != "0")
+                  Row(
+                    mainAxisAlignment:
+                    MainAxisAlignment.spaceAround,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          y.total
+                              .toString()
+                              .padLeft(2, "0"),
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.blue,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Flexible(child: Text("|")),
+                      Flexible(
+                        child: Text(
+                          y.p
+                              .toString()
+                              .padLeft(2, "0"),
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.green,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Flexible(child: Text("|")),
+                      Flexible(
+                        child: Text(
+                          y.ab
+                              .toString()
+                              .padLeft(2, "0"),
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.red,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                      Flexible(child: Text("|")),
+                      Flexible(
+                        child: Text(
+                          y.un
+                              .toString()
+                              .padLeft(2, "0"),
+                          style: TextStyle(
+                              fontSize: 18,
+                              color: Colors.blueGrey,
+                              fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    ],
+                  ),
+              ],
+            ),
           ),
         ),
       ),

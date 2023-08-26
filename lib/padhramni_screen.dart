@@ -3,6 +3,7 @@ import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
 import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
 import 'package:atmiyayuvak/global.dart';
+import 'package:atmiyayuvak/preferences.dart';
 import 'package:atmiyayuvak/size_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -138,15 +139,45 @@ class _PadhramniPageState extends State<PadhramniPage> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: AppBarWidget(
-          context: context,
-          title: "Padhramni",
+        child:     AppBar(
+        centerTitle: true,
+        title: const Text(
+          "Padharamani",
+          style: TextStyle(
+            overflow: TextOverflow.ellipsis,
+            fontSize: 20,
+            letterSpacing: 1,
+          ),
+        ),
+        actions: [
+          IconButton(
+            onPressed: () async {
+              await Services.yuvakXlPadhramniReport(sid: "s"+widget.sid.toString(),kk_id: Preferences.yid,kk_level: Preferences.kkLevel,tid: Preferences.tid,context: context).then((value) async{
+                await launchInBrowser(value.downloadUrl.toString());
+              });
+            },
+            splashRadius: 20,
+            padding: EdgeInsets.zero,
+            icon: const Icon(
+              Icons.history_edu,
+              color: Colors.white70,
+            ),
+          ),
+        ],
+        leading: IconButton(
+          splashRadius: 20,
           onPressed: () {
             Navigator.pop(context);
           },
-          isDrawer: false,
+          icon: Icon(
+            Icons.keyboard_arrow_left,
+            color: Colors.white,
+            size: 28,
+          ),
         ),
       ),
+      ),
+
       floatingActionButton: Visibility(
         visible: isButtonShow,
         child: FloatingActionButton(
@@ -201,15 +232,16 @@ class _PadhramniPageState extends State<PadhramniPage> {
                 ),
               );
             }
-            Padharamani padharamani = snapshot.data!;
-
-            if (padharamani.error == null) {
+            if (snapshot.data == null) {
               return Center(
                 child: lottie.Lottie.asset(Global.nodata,
                     height: SizeConfig.heightMultiplier! * 50,
                     width: SizeConfig.heightMultiplier! * 50),
               );
             }
+            Padharamani padharamani = snapshot.data!;
+
+
             return GestureDetector(
               onTap: () {
                 FocusManager.instance.primaryFocus?.unfocus();

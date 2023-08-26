@@ -708,7 +708,7 @@ class Services {
       String? tid,
       String? sid,
       String? kk_id}) async {
-    try {
+  //  try {
       print(kk_id);
       //EasyLoading.show();
       var url = Uri.parse(Global.getAttYuvak);
@@ -740,16 +740,16 @@ class Services {
             totalIrregular: 0,
             totalCount: 0);
       }
-    } catch (e) {
-      // EasyLoading.dismiss();
-      log(e.toString());
-      return Yuvak(
-          data: [],
-          error: null,
-          totalRegular: 0,
-          totalIrregular: 0,
-          totalCount: 0);
-    }
+    // } catch (e) {
+    //   // EasyLoading.dismiss();
+    //   log(e.toString());
+    //   return Yuvak(
+    //       data: [],
+    //       error: null,
+    //       totalRegular: 0,
+    //       totalIrregular: 0,
+    //       totalCount: 0);
+    // }
   }
 
   static Future<void> updateAtt(
@@ -1121,7 +1121,7 @@ class Services {
   }
 
   static Future<DefaultMsg> getDefaultMsg() async {
-    try {
+   // try {
 
       //EasyLoading.show();
       var url = Uri.parse(Global.defaultMsg);
@@ -1145,10 +1145,10 @@ class Services {
       } else {
         return DefaultMsg();
       }
-    } catch (e) {
-      log(e.toString());
-      return DefaultMsg();
-    }
+    // } catch (e) {
+    //   log(e.toString());
+    //   return DefaultMsg();
+    // }
   }
 
   static Future<void> insertDefaultMsg({
@@ -1190,7 +1190,7 @@ class Services {
     BuildContext? context,
     String? sid,
   }) async {
-    try {
+   // try {
       //  EasyLoading.show();
       var url = Uri.parse(Global.getPresentYuvak);
       Map<String, String> headers = {
@@ -1202,6 +1202,7 @@ class Services {
         "sid": sid.toString(),
         "yid":  Preferences.yid.toString(),
       };
+      print(payload);
 
       var response =
       await http.post(url, headers: headers, body: jsonEncode(payload));
@@ -1209,12 +1210,52 @@ class Services {
 
       Padharamani data = Padharamani.fromJson(jsonDecode(response.body));
       return data;
+    // } catch (e) {
+    //
+    //   //EasyLoading.dismiss();
+    //   log(e.toString());
+    //   return Padharamani();
+    //
+    // }
+  }
+
+  static Future<Report> yuvakXlPadhramniReport(
+      {BuildContext? context,
+        String? kk_id,
+        String? sid,
+        String? kk_level,
+        String? tid}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.yuvakXlPadhramniReport);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "sid": sid.toString(),
+        "kk_id": kk_id.toString(),
+        "kk_level": kk_level.toString(),
+        "tid": tid.toString(),
+      };
+
+      var response =
+      await http.post(url, headers: headers, body: jsonEncode(payload));
+      print(response.body);
+
+      Report data = Report.fromJson(jsonDecode(response.body));
+      if (data.error == false) {
+        EasyLoading.dismiss();
+        return data;
+      } else {
+        EasyLoading.dismiss();
+        return Report();
+      }
     } catch (e) {
-
-      //EasyLoading.dismiss();
+      EasyLoading.dismiss();
       log(e.toString());
-      return Padharamani();
-
+      return Report();
     }
   }
 }
