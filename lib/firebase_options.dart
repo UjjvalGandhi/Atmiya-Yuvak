@@ -36,6 +36,7 @@ class DefaultFirebaseOptions {
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
+
     apiKey: 'AIzaSyB-M0A-9azf5NPIdAgOKdX_oI1Qj2DlAtw',
     appId: '1:611837879678:ios:bfd412b2a3587f499f7f2f',
     messagingSenderId: '611837879678',

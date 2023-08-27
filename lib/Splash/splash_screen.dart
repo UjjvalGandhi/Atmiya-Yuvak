@@ -97,6 +97,7 @@ class _SplashScreenState extends State<SplashScreen>
         } else if (Platform.isIOS &&
             (int.parse(info.buildNumber.toString()) !=
                 int.parse(value.data!.iosVersion.toString()))) {
+          print("sssssssssss "+info.buildNumber.toString());
           showDialog(
             context: context,
             barrierDismissible: false,

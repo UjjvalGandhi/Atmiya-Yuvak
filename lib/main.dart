@@ -48,7 +48,7 @@ Future<void> setupFlutterNotifications() async {
     await FirebaseMessaging.instance.unsubscribeFromTopic(Preferences.yid.toString());
     await FirebaseMessaging.instance.unsubscribeFromTopic("all");
   }
-
+  print("yes");
 
 
   if (Platform.isAndroid) {
@@ -56,6 +56,7 @@ Future<void> setupFlutterNotifications() async {
         .getToken()
         .then((value) => print("token " + value.toString()));
   } else if (Platform.isIOS) {
+
     await FirebaseMessaging.instance
         .getAPNSToken()
         .then((value) => print("getAPNSToken " + value.toString()));
@@ -117,9 +118,11 @@ Future main() async {
     );
   } else {
     await Firebase.initializeApp(
+      name: "ios",
       options: DefaultFirebaseOptions.currentPlatform,
     );
   }
+
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   await setupFlutterNotifications();
   configLoading();

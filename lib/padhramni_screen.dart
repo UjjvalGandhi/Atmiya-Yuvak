@@ -7,10 +7,10 @@ import 'package:atmiyayuvak/preferences.dart';
 import 'package:atmiyayuvak/size_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:lottie/lottie.dart' as lottie;
 import 'Model/Padharamani.dart';
-
 
 class PadhramniPage extends StatefulWidget {
   String? sid;
@@ -29,22 +29,28 @@ class _PadhramniPageState extends State<PadhramniPage> {
   Position? currentPosition;
   bool isButtonShow = false;
 
-
   @override
   void initState() {
-
-
     getData();
     getLocation();
     super.initState();
   }
 
   getLocation() async {
-    await Geolocator.getCurrentPosition().then((value) {
-      setState(() {
-        currentPosition = value;
+    LocationPermission permission;
+    permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.always ||
+        permission == LocationPermission.whileInUse) {
+      await Geolocator.getCurrentPosition(
+              desiredAccuracy: LocationAccuracy.high)
+          .then((value) {
+        setState(() {
+          currentPosition = value;
+        });
       });
-    });
+    } else {
+      EasyLoading.showInfo("Please Accept Location Permission.");
+    }
   }
 
   getData() async {
@@ -54,10 +60,9 @@ class _PadhramniPageState extends State<PadhramniPage> {
 
     await Services.getPresentYuvak(context: context, sid: widget.sid)
         .then((value) {
-
-          setState(() {
-            isButtonShow = true;
-          });
+      setState(() {
+        isButtonShow = true;
+      });
       setState(() {
         padharamani = value;
       });
@@ -139,56 +144,60 @@ class _PadhramniPageState extends State<PadhramniPage> {
     return Scaffold(
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
-        child:     AppBar(
-        centerTitle: true,
-        title: const Text(
-          "Padharamani",
-          style: TextStyle(
-            overflow: TextOverflow.ellipsis,
-            fontSize: 20,
-            letterSpacing: 1,
-          ),
-        ),
-        actions: [
-          IconButton(
-            onPressed: () async {
-              await Services.yuvakXlPadhramniReport(sid: "s"+widget.sid.toString(),kk_id: Preferences.yid,kk_level: Preferences.kkLevel,tid: Preferences.tid,context: context).then((value) async{
-                await launchInBrowser(value.downloadUrl.toString());
-              });
-            },
-            splashRadius: 20,
-            padding: EdgeInsets.zero,
-            icon: const Icon(
-              Icons.history_edu,
-              color: Colors.white70,
+        child: AppBar(
+          centerTitle: true,
+          title: const Text(
+            "Padharamani",
+            style: TextStyle(
+              overflow: TextOverflow.ellipsis,
+              fontSize: 20,
+              letterSpacing: 1,
             ),
           ),
-        ],
-        leading: IconButton(
-          splashRadius: 20,
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(
-            Icons.keyboard_arrow_left,
-            color: Colors.white,
-            size: 28,
+          actions: [
+            IconButton(
+              onPressed: () async {
+                await Services.yuvakXlPadhramniReport(
+                        sid: "s" + widget.sid.toString(),
+                        kk_id: Preferences.yid,
+                        kk_level: Preferences.kkLevel,
+                        tid: Preferences.tid,
+                        context: context)
+                    .then((value) async {
+                  await launchInBrowser(value.downloadUrl.toString());
+                });
+              },
+              splashRadius: 20,
+              padding: EdgeInsets.zero,
+              icon: const Icon(
+                Icons.history_edu,
+                color: Colors.white70,
+              ),
+            ),
+          ],
+          leading: IconButton(
+            splashRadius: 20,
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            icon: Icon(
+              Icons.keyboard_arrow_left,
+              color: Colors.white,
+              size: 28,
+            ),
           ),
         ),
       ),
-      ),
-
       floatingActionButton: Visibility(
         visible: isButtonShow,
         child: FloatingActionButton(
           onPressed: () async {
-
-
             Navigator.push(
                 context,
                 CupertinoPageRoute(
                   builder: (context) => MapScreen(
-                      currentPosition: currentPosition!, padharamani: padharamani!),
+                      currentPosition: currentPosition!,
+                      padharamani: padharamani!),
                 ));
 
             // MapsSheet.show(
@@ -240,7 +249,6 @@ class _PadhramniPageState extends State<PadhramniPage> {
               );
             }
             Padharamani padharamani = snapshot.data!;
-
 
             return GestureDetector(
               onTap: () {
