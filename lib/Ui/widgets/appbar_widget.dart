@@ -7,6 +7,8 @@ class AppBarWidget extends StatelessWidget {
   bool? isDrawer;
   BuildContext? context;
   String? title;
+  bool? isActions;
+  List<Widget>? Actions;
 
   GlobalKey<ScaffoldState>? scaffoldKey;
 
@@ -14,14 +16,7 @@ class AppBarWidget extends StatelessWidget {
   final VoidCallback? onPressed;
 
   AppBarWidget(
-      {this.title,
-      this.isDrawer,
-      this.context,
-      this.fontSize,
-      this.letterSpacing,
-      this.scaffoldKey,
-      this.onPressed,
-      });
+      {this.title, this.isDrawer, this.context, this.fontSize, this.letterSpacing, this.scaffoldKey, this.onPressed, this.isActions,this.Actions});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +30,7 @@ class AppBarWidget extends StatelessWidget {
           letterSpacing: letterSpacing ?? 1,
         ),
       ),
-
+      actions: isActions?? false ? Actions : [],
       leading: isDrawer!
           ? IconButton(
               splashRadius: 20,

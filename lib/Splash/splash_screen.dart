@@ -39,11 +39,12 @@ class _SplashScreenState extends State<SplashScreen>
     await Services.getConditons().then((value) async {
       final info = await PackageInfo.fromPlatform();
 
+
       if (Preferences.token.toString() != "null" && Preferences.token != "0") {
         getAfterLoginData();
 
         print("sssssss"+value.data.toString());
-        if (true && Platform.isAndroid &&
+        if (Platform.isAndroid &&
             (int.parse(info.buildNumber.toString()) !=
                 int.parse(value.data!.androidVersion.toString()))) {
 
@@ -165,6 +166,13 @@ class _SplashScreenState extends State<SplashScreen>
     await Preferences.getLoginData();
     await Services.getEduOptions();
     await Services.getTeamsOption();
+    await Services.getMentorTeams();
+
+
+    print(Preferences.kkLevel);
+    print(Preferences.yid);
+    print(Preferences.tid);
+    print(Preferences.kkId);
   }
 
   @override

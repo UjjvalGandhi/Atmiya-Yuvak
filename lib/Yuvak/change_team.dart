@@ -7,6 +7,7 @@ import 'package:atmiyayuvak/size_config.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ChnageTeamScreen extends StatefulWidget {
   final String title;
@@ -33,6 +34,8 @@ class _ChnageTeamScreenState extends State<ChnageTeamScreen> {
     super.initState();
   }
   getData() async {
+    // kk_level , kk_tid
+
     await Services.getOnlyKK(context: context, yid: widget.yid.toString())
         .then((value) {
       setState(() {

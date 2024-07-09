@@ -212,9 +212,8 @@ class _SearchYuvakScreenState extends State<SearchYuvakScreen> {
                       shrinkWrap: true,
                       itemCount: yuvak.data!.length,
                       itemBuilder: (context, index) {
-
+                          print(yuvak.data![index]);
                           return showData(yuvak.data![index]);
-
                       },
                     );
                   },
@@ -241,6 +240,7 @@ class _SearchYuvakScreenState extends State<SearchYuvakScreen> {
   }
 
   Widget showData(Data? yuvak){
+
     return GestureDetector(
       onLongPress: (){
         FocusManager.instance.primaryFocus?.unfocus();
@@ -478,6 +478,11 @@ class _SearchYuvakScreenState extends State<SearchYuvakScreen> {
                                   style: TextStyle(
                                       color: Colors.blueGrey,
                                       fontSize: 14),
+                                ),
+                                Text("${yuvak.tname.toString()} - ${yuvak.kkfname.toString()} ${yuvak.kklname.toString()}",
+                                  style: TextStyle(
+                                      color: Colors.blueGrey,
+                                      fontSize: 15,fontWeight: FontWeight.bold),
                                 ),
                                 Row(
                                   mainAxisAlignment:

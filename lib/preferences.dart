@@ -21,6 +21,7 @@ class Preferences {
   static String? isLogin;
   static String? eid;
   static String? token;
+  static String? isOptionShow;
   static String? img;
   static Data? data;
 
@@ -47,6 +48,16 @@ class Preferences {
     await _preferences!.setString("img", data.img.toString());
   }
 
+  static Future<void> setChangeTeam({mid,kkId,tid,kkLevel}) async {
+    await _preferences!.setString("yid", kkId.toString());
+    await _preferences!.setString("kkId", mid.toString());
+
+    await _preferences!.setString("tid", tid.toString());
+    await _preferences!.setString("kkLevel", kkLevel.toString());
+    await _preferences!.setString("isOptionShow", "1");
+    await getLoginData();
+  }
+
   static Future<void> getLoginData() async {
     yid = await _preferences!.getString("yid");
     name = await _preferences!.getString("name");
@@ -64,6 +75,7 @@ class Preferences {
     eid = await _preferences!.getString("eid");
     token = await _preferences!.getString("token");
     img = await _preferences!.getString("img");
+    isOptionShow = await _preferences!.getString("isOptionShow");
 
 
   }
@@ -72,5 +84,6 @@ class Preferences {
   static Future<void> setLogout() async {
 
     await _preferences!.setString("token", "0");
+    await _preferences!.setString("isOptionShow", "0");
   }
 }

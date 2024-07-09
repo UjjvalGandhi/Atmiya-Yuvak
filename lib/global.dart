@@ -5,6 +5,7 @@ import 'package:flutter_phone_direct_caller/flutter_phone_direct_caller.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'Model/Conditions.dart';
+import 'Model/MentorTeam.dart';
 import 'Model/Teams.dart';
 
 class Global {
@@ -13,18 +14,19 @@ class Global {
   static const Color themeColor = Colors.blueAccent;
   static const Color light = Color(0xff009ffd);
   static const Color dark = Color(0xff2a2a72);
-  static  Color shadowColor = Color(0xff009ffd).withOpacity(0.3);
+  static Color shadowColor = Color(0xff009ffd).withOpacity(0.3);
 
-  static  ShapeBorder cardBorder =  RoundedRectangleBorder(borderRadius: BorderRadius.circular(15));
-  static double elevation =3;
-
+  static ShapeBorder cardBorder =
+      RoundedRectangleBorder(borderRadius: BorderRadius.circular(15));
+  static double elevation = 3;
 
   //Assets
   static const assets = "assets/";
-  static const noImage= "${assets}noimage.png";
-  static const wp= "${assets}wp.png";
-  static const avd= "${assets}avd.png";
-  static const nodata= "${assets}nodata.json";
+  static const noImage = "${assets}noimage.png";
+  static const wp = "${assets}wp.png";
+  static const avd = "${assets}avd.png";
+  static const nodata = "${assets}nodata.json";
+
   // Error Messages
   static const req = "Required";
   static const dateFormat = "yyyy-MM-dd";
@@ -32,8 +34,9 @@ class Global {
 
   //DropDown
   static Edu? edu;
-  static Teams teams = Teams(error: true,data: []);
+  static Teams teams = Teams(error: true, data: []);
   static Conditions? conditions;
+  static MentorTeam? mTeam;
 
   //String
   static const appName = "Atmiya Yuvak";
@@ -41,47 +44,47 @@ class Global {
   static const att = "Yuvak Attendance";
   static const task = "Task";
 
-
-
-
   //API
   static const baseUrl = "https://paramitsolution.com/avdyuvak/v1/";
   static const imgUrl = "https://paramitsolution.com/avdyuvak/profiles/";
-  static const login = baseUrl+"login";
-  static const changePassword = baseUrl+"changePassword";
-  static const getYuvakByTeam = baseUrl+"getYuvakByTeam";
-  static const getEduOptions = baseUrl+"getEduOptions";
-  static const getTeamsOption = baseUrl+"getTeamsOption";
-  static const addYuvak = baseUrl+"addYuvak";
-  static const updateYuvak = baseUrl+"updateYuvak";
-  static const addRemarks = baseUrl+"addRemarks";
-  static const updateRemarks = baseUrl+"updateRemarks";
-  static const getRemarkByYuvak = baseUrl+"getRemarkByYuvak";
-  static const getOnlyKK = baseUrl+"getOnlyKK";
-  static const changeTeam = baseUrl+"changeTeam";
-  static const updateLongLate = baseUrl+"updateLongLate";
-  static const addSabha = baseUrl+"addSabha";
-  static const updateSabha = baseUrl+"updateSabha";
-  static const getSabhaByKK = baseUrl+"getSabhaByKK";
-  static const getSearchYuvak = baseUrl+"getSearchYuvak";
-  static const getAttYuvak = baseUrl+"getAttYuvak";
-  static const updateAtt = baseUrl+"updateAtt";
-  static const getAltersByKK = baseUrl+"getAltersByKK";
-  static const getUpcomingBday = baseUrl+"getUpcomingBday";
-  static const getConditons = baseUrl+"getConditons";
-  static const sendAllNotification = baseUrl+"sendAllNotification";
-  static const addNewTaskByYuvak = baseUrl+"addNewTaskByYuvak";
-  static const updateTaskByYuvak = baseUrl+"updateTaskByYuvak";
-  static const getAllTaskByYuvak = baseUrl+"getAllTaskByYuvak";
-  static const getAllTaskByKK = baseUrl+"getAllTaskByKK";
-  static const updateLogin = baseUrl+"updateLogin";
-  static const yuvakXlReport = baseUrl+"yuvakXlReport";
-  static const yuvakXlPadhramniReport = baseUrl+"yuvakXlPadhramniReport";
-  static const sendSabhaNotification = baseUrl+"sendSabhaNotification";
-  static const sendBdayNotificationToKK = baseUrl+"sendBdayNotificationToKK";
-  static const getPresentYuvak = baseUrl+"getPresentYuvak";
-  static const defaultMsg = baseUrl+"defaultMsg";
-  static const insertDefaultMsg = baseUrl+"insertDefaultMsg";
+  static const login = baseUrl + "login";
+  static const changePassword = baseUrl + "changePassword";
+  static const getYuvakByTeam = baseUrl + "getYuvakByTeam";
+  static const getEduOptions = baseUrl + "getEduOptions";
+  static const getTeamsOption = baseUrl + "getTeamsOption";
+  static const addYuvak = baseUrl + "addYuvak";
+  static const updateYuvak = baseUrl + "updateYuvak";
+  static const addRemarks = baseUrl + "addRemarks";
+  static const updateRemarks = baseUrl + "updateRemarks";
+  static const getRemarkByYuvak = baseUrl + "getRemarkByYuvak";
+  static const getOnlyKK = baseUrl + "getOnlyKK";
+  static const changeTeam = baseUrl + "changeTeam";
+  static const updateLongLate = baseUrl + "updateLongLate";
+  static const addSabha = baseUrl + "addSabha";
+  static const updateSabha = baseUrl + "updateSabha";
+  static const getSabhaByKK = baseUrl + "getSabhaByKK";
+  static const getSearchYuvak = baseUrl + "getSearchYuvak";
+  static const getAttYuvak = baseUrl + "getAttYuvak";
+  static const updateAtt = baseUrl + "updateAtt";
+  static const getAltersByKK = baseUrl + "getAltersByKK";
+  static const getUpcomingBday = baseUrl + "getUpcomingBday";
+  static const getConditons = baseUrl + "getConditons";
+  static const sendAllNotification = baseUrl + "sendAllNotification";
+  static const addNewTaskByYuvak = baseUrl + "addNewTaskByYuvak";
+  static const updateTaskByYuvak = baseUrl + "updateTaskByYuvak";
+  static const getAllTaskByYuvak = baseUrl + "getAllTaskByYuvak";
+  static const getAllTaskByKK = baseUrl + "getAllTaskByKK";
+  static const updateLogin = baseUrl + "updateLogin";
+  static const yuvakXlReport = baseUrl + "yuvakXlReport";
+  static const getMentorTeams = baseUrl + "getMentorTeams";
+  static const yuvakXlPadhramniReport = baseUrl + "yuvakXlPadhramniReport";
+  static const sendSabhaNotification = baseUrl + "sendSabhaNotification";
+  static const sendBdayNotificationToKK = baseUrl +
+      "sendBda"
+          "yNotificationToKK";
+  static const getPresentYuvak = baseUrl + "getPresentYuvak";
+  static const defaultMsg = baseUrl + "defaultMsg";
+  static const insertDefaultMsg = baseUrl + "insertDefaultMsg";
 }
 
 InputDecoration inputDecoration({String? labelText}) {
@@ -112,14 +115,12 @@ Future<void> launchInBrowser(String url) async {
   }
 }
 
-Future<void> callNumber(String number) async{
-
+Future<void> callNumber(String number) async {
   bool? res = await FlutterPhoneDirectCaller.callNumber(number);
   if (!res!) {
     EasyLoading.showError("Could not launch $number");
     throw 'Could not launch $number';
   }
-
 }
 
 String? validateMobile(String value) {

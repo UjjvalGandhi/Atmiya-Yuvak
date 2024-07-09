@@ -1,6 +1,6 @@
 class Yuvak {
   bool? error;
-  int? totalCount= 0;
+  int? totalCount = 0;
   int? totalRegular = 0;
   int? totalIrregular = 0;
   int? totalAtt = 0;
@@ -9,20 +9,15 @@ class Yuvak {
   int? un = 0;
   List<Data>? data;
 
-  Yuvak(
-      {this.error,
-        this.totalCount,
-        this.totalRegular,
-        this.totalIrregular,
-        this.data});
+  Yuvak({this.error, this.totalCount, this.totalRegular, this.totalIrregular, this.data});
 
   Yuvak.fromJson(Map<String, dynamic> json) {
     error = json['error'];
-    totalCount = json['totalCount']??0;
-    totalRegular = json['totalRegular']??0;
-    totalIrregular = json['totalIrregular']??0;
+    totalCount = json['totalCount'] ?? 0;
+    totalRegular = json['totalRegular'] ?? 0;
+    totalIrregular = json['totalIrregular'] ?? 0;
     totalAtt = json['totalAtt'] ?? 0;
-    p =json['P'];
+    p = json['P'];
     ab = json['Ab'];
     un = json['Un'];
     if (json['data'] != null) {
@@ -65,6 +60,7 @@ class Data {
   int? kkId;
   int? isLogin;
   int? eid;
+  int? seid;
   String? edesc;
   String? eyear;
   String? emark;
@@ -96,51 +92,58 @@ class Data {
   int? p;
   int? ab;
   int? un;
+  String? kkfname;
+  String? kklname;
+
   Data(
       {this.yid,
-        this.name,
-        this.fname,
-        this.surname,
-        this.dob,
-        this.mobile,
-        this.aid,
-        this.fid,
-        this.mid,
-        this.tid,
-        this.kkLevel,
-        this.kkId,
-        this.isLogin,
-        this.eid,
-        this.cdt,
-        this.password,
-        this.img,
-        this.longi,
-        this.lat,
-        this.isDeleted,
-        this.gid,
-        this.tname,
-        this.address,
-        this.city,
-        this.state,
-        this.pincode,
-        this.country,
-        this.sabhaSta,
-        this.sabhaMsg,
-        this.totalSubYuvak,
-        this.subRegular,
-        this.subIrregular,
-        this.status,
-        this.remark,
-  this.stotal,
-  this.sP,
-  this.sAb,
-  this.sUn,
-  this.total,
-  this.p,
-  this.ab,
-  this.un,
-        this.edesc,this.emark,this.eyear
-      });
+      this.kklname,
+      this.kkfname,
+      this.name,
+      this.fname,
+      this.surname,
+      this.dob,
+      this.mobile,
+      this.aid,
+      this.fid,
+      this.mid,
+      this.tid,
+      this.kkLevel,
+      this.kkId,
+      this.isLogin,
+      this.eid,
+      this.seid,
+      this.cdt,
+      this.password,
+      this.img,
+      this.longi,
+      this.lat,
+      this.isDeleted,
+      this.gid,
+      this.tname,
+      this.address,
+      this.city,
+      this.state,
+      this.pincode,
+      this.country,
+      this.sabhaSta,
+      this.sabhaMsg,
+      this.totalSubYuvak,
+      this.subRegular,
+      this.subIrregular,
+      this.status,
+      this.remark,
+      this.stotal,
+      this.sP,
+      this.sAb,
+      this.sUn,
+      this.total,
+      this.p,
+      this.ab,
+      this.un,
+      this.edesc,
+      this.emark,
+      this.eyear});
 
   Data.fromJson(Map<String, dynamic> json) {
     yid = int.parse(json['yid'].toString());
@@ -153,10 +156,11 @@ class Data {
     fid = int.parse(json['fid'].toString());
     mid = int.parse(json['mid'].toString());
     tid = int.parse(json['tid'].toString());
-    kkLevel =int.parse( json['kk_level'].toString());
+    kkLevel = int.parse(json['kk_level'].toString());
     kkId = int.parse(json['kk_id'].toString());
     isLogin = int.parse(json['isLogin'].toString());
     eid = int.parse(json['eid'].toString());
+    seid = int.parse(json['seid'].toString());
     cdt = json['cdt'];
     password = json['password'];
     img = json['img'];
@@ -177,10 +181,10 @@ class Data {
     subIrregular = json['subIrregular'];
     status = int.parse(json['status'] ?? "0");
     remark = json['remark'];
-    stotal = int.parse(json['stotal']?? "0");
-    sP = int.parse(json['sP']?? "0");
-    sAb = int.parse(json['sAb']?? "0");
-    sUn = int.parse(json['sUn']?? "0");
+    stotal = int.parse(json['stotal'] ?? "0");
+    sP = int.parse(json['sP'] ?? "0");
+    sAb = int.parse(json['sAb'] ?? "0");
+    sUn = int.parse(json['sUn'] ?? "0");
     total = json['total'];
     p = json['P'];
     ab = json['Ab'];
@@ -188,12 +192,16 @@ class Data {
     emark = json['emark'];
     eyear = json['eyear'];
     edesc = json['edesc'];
+    kkfname = json['kkFname'];
+    kklname = json["kkSurname"];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['yid'] = this.yid;
     data['name'] = this.name;
+    data['kkFname'] = kkfname;
+    data["kkSurname"] = kklname;
     data['fname'] = this.fname;
     data['surname'] = this.surname;
     data['dob'] = this.dob;
@@ -206,6 +214,7 @@ class Data {
     data['kk_id'] = this.kkId;
     data['isLogin'] = this.isLogin;
     data['eid'] = this.eid;
+    data['seid'] = this.seid;
     data['cdt'] = this.cdt;
     data['password'] = this.password;
     data['img'] = this.img;
@@ -235,8 +244,8 @@ class Data {
     data['Ab'] = this.ab;
     data['Un'] = this.un;
     data['emark'] = this.emark;
-    data['eyear']=this.eyear;
-    data['edesc']-this.edesc;
+    data['eyear'] = this.eyear;
+    data['edesc'] - this.edesc;
     return data;
   }
 }

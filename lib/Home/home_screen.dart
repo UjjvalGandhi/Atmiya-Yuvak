@@ -5,6 +5,7 @@ import 'package:atmiyayuvak/Remark/remark_screen.dart';
 import 'package:atmiyayuvak/Services/services.dart';
 import 'package:atmiyayuvak/Task/task_yuvak_screen.dart';
 import 'package:atmiyayuvak/Ui/widgets/appbar_widget.dart';
+import 'package:atmiyayuvak/Ui/widgets/color_info.dart';
 import 'package:atmiyayuvak/Ui/widgets/drawer_screen.dart';
 import 'package:atmiyayuvak/Ui/widgets/textfield_widget.dart';
 import 'package:atmiyayuvak/Yuvak/add_yuvak.dart';
@@ -12,7 +13,6 @@ import 'package:atmiyayuvak/Yuvak/update_yuvak.dart';
 import 'package:atmiyayuvak/global.dart';
 import 'package:atmiyayuvak/preferences.dart';
 import 'package:atmiyayuvak/size_config.dart';
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -124,6 +124,28 @@ class _MyHomePageState extends State<YuvakHome> {
     print("sssss" + yuvakData.toString());
   }
 
+  Color getCategory(String cat){
+    switch(cat){
+      case "1":
+        return Colors.blueAccent;
+      case "2":
+        return Colors.green.shade400;
+      case "3":
+        return Colors.orangeAccent.shade100;
+      case "4":
+        return Colors.red.shade300;
+      default:
+          return Colors.black45;
+    }
+
+
+    //   Colors.blueAccent
+    //   Colors.green.shade400
+    //   Colors.orangeAccent.shade100
+    //   Colors.red.shade300
+
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -134,6 +156,14 @@ class _MyHomePageState extends State<YuvakHome> {
           title: widget.title,
           scaffoldKey: scaffoldKey,
           isDrawer: widget.isDrawer,
+          isActions:true,
+          Actions: [
+            IconButton(onPressed: ()async {
+              await showDialog(context: context, builder:(context) {
+                return ColorInfoDialog();
+              },);
+            }, icon: Icon(Icons.info_outline_rounded,color: Colors.white70,))
+          ],
           onPressed: () {
             if (widget.isDrawer) {
               print(scaffoldKey.currentState!.isDrawerOpen);
@@ -779,11 +809,13 @@ class _MyHomePageState extends State<YuvakHome> {
             child: Icon(
               Icons.circle,
               size: 14,
-              color:
-                  yuvak.sabhaSta.toString() == "1" ? Colors.green : Colors.red,
+              color: getCategory(yuvak.sabhaSta.toString())
             ),
+          //   Colors.blueAccent
+          //   Colors.green.shade400
+          //   Colors.orangeAccent.shade100
+          //   Colors.red.shade300
           ),
-
           if(yuvak.longi.toString() == "")
             Positioned(
               top: 5,

@@ -21,9 +21,7 @@ class AddYuvakScreen extends StatefulWidget {
   String? kkId;
   String? yid;
 
-  AddYuvakScreen(
-      {Key? key, this.title, this.kkLevel, this.tid, this.kkId, this.yid})
-      : super(key: key);
+  AddYuvakScreen({Key? key, this.title, this.kkLevel, this.tid, this.kkId, this.yid}) : super(key: key);
 
   @override
   _AddYuvakScreenState createState() => _AddYuvakScreenState();
@@ -36,6 +34,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
   File? image;
   ImagePicker picker = ImagePicker();
   String? selectedEdu;
+  String? selectedsubEdu;
   String? selectedTeam;
   String? name;
   String? fname;
@@ -63,11 +62,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
 
   Future<void> selectDob(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
-        context: context,
-        helpText: "Select Dob ",
-        initialDate: date!,
-        firstDate: DateTime(1900),
-        lastDate: date!);
+        context: context, helpText: "Select Dob ", initialDate: date!, firstDate: DateTime(1900), lastDate: date!);
     if (date != null && picked != date) {
       setState(
         () {
@@ -94,9 +89,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
       ),
       body: Padding(
         padding: EdgeInsets.only(
-            top: SizeConfig.widthMultiplier! * 5,
-            right: SizeConfig.widthMultiplier! * 5,
-            left: SizeConfig.widthMultiplier! * 5),
+            top: SizeConfig.widthMultiplier! * 5, right: SizeConfig.widthMultiplier! * 5, left: SizeConfig.widthMultiplier! * 5),
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
           child: Form(
@@ -149,12 +142,10 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                   DropdownButtonFormField(
                     menuMaxHeight: 280,
                     borderRadius: BorderRadius.circular(15),
-                    decoration: inputDecoration(labelText: "Select Team")
-                        .copyWith(
-                            fillColor: Colors.redAccent.withOpacity(0.05),
-                            filled: true,
-                            contentPadding:
-                                EdgeInsets.symmetric(horizontal: 10)),
+                    decoration: inputDecoration(labelText: "Select Team").copyWith(
+                        fillColor: Colors.redAccent.withOpacity(0.05),
+                        filled: true,
+                        contentPadding: EdgeInsets.symmetric(horizontal: 10)),
                     onChanged: (value) {
                       setState(() {
                         selectedTeam = value.toString();
@@ -182,9 +173,8 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                     return null;
                   },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration: inputDecoration(labelText: "Yuvak Name").copyWith(
-                      fillColor: Colors.redAccent.withOpacity(0.05),
-                      filled: true),
+                  decoration:
+                      inputDecoration(labelText: "Yuvak Name").copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -249,8 +239,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                   validator: (value) {
                     if (value!.isEmpty) {
                       return Global.req;
-                    }
-                    else if(value.length != 10){
+                    } else if (value.length != 10) {
                       return 'Mobile Number must be of 10 digit';
                     }
                     return null;
@@ -262,10 +251,8 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                     ),
                   ],
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration: inputDecoration(labelText: "Phone Number")
-                      .copyWith(
-                          fillColor: Colors.redAccent.withOpacity(0.05),
-                          filled: true),
+                  decoration:
+                      inputDecoration(labelText: "Phone Number").copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -300,8 +287,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                         //   return null;
                         // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                        decoration:
-                            inputDecoration(labelText: "City / Village"),
+                        decoration: inputDecoration(labelText: "City / Village"),
                       ),
                     ),
                     SizedBox(width: gap),
@@ -399,9 +385,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                 DropdownButtonFormField(
                   borderRadius: BorderRadius.circular(15),
                   decoration: inputDecoration(labelText: "Select Education")
-                      .copyWith(
-                          fillColor: Colors.redAccent.withOpacity(0.05),
-                          filled: true),
+                      .copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
                   onChanged: (value) {
                     setState(() {
                       selectedEdu = value.toString();
@@ -414,6 +398,32 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                           ))
                       .toList(),
                 ),
+
+                if (selectedEdu != null) SizedBox(height: gap),
+                if (selectedEdu != null &&
+                    (Global.edu!.data!.singleWhere((item) => item.eid.toString() == selectedEdu).subData?.length ?? 0) != 0)
+                  DropdownButtonFormField(
+                    borderRadius: BorderRadius.circular(15),
+                    decoration: inputDecoration(labelText: "Select Education Category")
+                        .copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                    onChanged: (value) {
+                      setState(() {
+                        selectedsubEdu = value.toString();
+                        // print(Global.edu!.data!
+                        //     .singleWhere((item) => item.eid.toString() == selectedEdu)
+                        //     .subData!.toString());
+                      });
+                    },
+                    items: Global.edu!.data!
+                        .singleWhere((item) => item.eid.toString() == selectedEdu)
+                        .subData!
+                        .map((e) => DropdownMenuItem(
+                              value: e.eid.toString(),
+                              child: Text(e.name.toString()),
+                            ))
+                        .toList(),
+                  ),
+
                 //SizedBox(height: gap),
                 // Row(
                 //   children: [
@@ -459,8 +469,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                         maxLines: null,
                         minLines: 2,
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                        decoration:
-                            inputDecoration(labelText: "Edu description..."),
+                        decoration: inputDecoration(labelText: "Edu description..."),
                       ),
                     ),
                   ],
@@ -500,8 +509,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                         //   return null;
                         // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                        decoration:
-                            inputDecoration(labelText: "Edu Last Grade"),
+                        decoration: inputDecoration(labelText: "Edu Last Grade"),
                       ),
                     ),
                   ],
@@ -519,8 +527,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                       print(widget.kkLevel);
                       print(widget.tid);
 
-                      if (widget.kkLevel.toString() == "1" &&
-                          selectedTeam == null) {
+                      if (widget.kkLevel.toString() == "1" && selectedTeam == null) {
                         EasyLoading.showError("Please select team.");
                       } else if (selectedEdu == null) {
                         EasyLoading.showError("Please select education.");
@@ -532,6 +539,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                             await Services.addYuvak(
                                     context: context,
                                     isImg: true,
+                                    seid: selectedsubEdu.toString(),
                                     image: image!.path.toString(),
                                     selectedEdu: selectedEdu,
                                     name: name,
@@ -548,25 +556,17 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                     eduremark: eduremark,
                                     kkLevel: widget.kkLevel,
                                     kkId: widget.yid,
-                                    tid: selectedTeam == null
-                                        ? widget.tid
-                                        : selectedTeam.toString(),
+                                    tid: selectedTeam == null ? widget.tid : selectedTeam.toString(),
                                     date: date.toString(),
                                     edesc: edesc.toString(),
                                     edumark: edumark.toString(),
                                     eyear: eyear.toString())
                                 .then((value) async {
-                              value.stream
-                                  .bytesToString()
-                                  .asStream()
-                                  .listen((event) async {
-                                if (jsonDecode(event.toString())['error']
-                                        .toString() ==
-                                    "false") {
+                              value.stream.bytesToString().asStream().listen((event) async {
+                                if (jsonDecode(event.toString())['error'].toString() == "false") {
                                   Navigator.pop(context!);
                                 } else {
-                                  EasyLoading.showError(
-                                      "Other user used the same mobile number.");
+                                  EasyLoading.showError("Other user used the same mobile number.");
                                 }
                               });
                             });
@@ -577,6 +577,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                     isImg: false,
                                     selectedEdu: selectedEdu,
                                     name: name,
+                                    seid: selectedsubEdu.toString(),
                                     fname: fname,
                                     sname: sname,
                                     dob: dob,
@@ -590,25 +591,17 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                     eduremark: eduremark,
                                     kkLevel: widget.kkLevel,
                                     kkId: widget.yid,
-                                    tid: selectedTeam == null
-                                        ? widget.tid
-                                        : selectedTeam.toString(),
-                                edesc: edesc.toString(),
-                                edumark: edumark.toString(),
-                                eyear: eyear.toString())
+                                    tid: selectedTeam == null ? widget.tid : selectedTeam.toString(),
+                                    edesc: edesc.toString(),
+                                    edumark: edumark.toString(),
+                                    eyear: eyear.toString())
                                 .then((value) async {
-                              value.stream
-                                  .bytesToString()
-                                  .asStream()
-                                  .listen((event) async {
+                              value.stream.bytesToString().asStream().listen((event) async {
                                 print(jsonDecode(event.toString()));
-                                if (jsonDecode(event.toString())['error']
-                                        .toString() ==
-                                    "false") {
+                                if (jsonDecode(event.toString())['error'].toString() == "false") {
                                   Navigator.pop(context!);
                                 } else {
-                                  EasyLoading.showError(
-                                      "Other user used the same mobile number.");
+                                  EasyLoading.showError("Other user used the same mobile number.");
                                 }
                               });
                             });
@@ -643,9 +636,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                 onTap: () async {
                   Navigator.of(context).pop();
                   EasyLoading.show();
-                  await picker
-                      .getImage(source: ImageSource.gallery)
-                      .then((value) async {
+                  await picker.pickImage(source: ImageSource.gallery).then((value) async {
                     EasyLoading.dismiss();
                     await ImageCropper().cropImage(
                       sourcePath: value!.path,
@@ -658,9 +649,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                             toolbarWidgetColor: Colors.white,
                             initAspectRatio: CropAspectRatioPreset.original,
                             lockAspectRatio: false),
-                        IOSUiSettings(
-                            title: Global.appName,
-                            aspectRatioLockEnabled: false)
+                        IOSUiSettings(title: Global.appName, aspectRatioLockEnabled: false)
                       ],
                     ).then((finalImage) {
                       setState(() {
@@ -681,9 +670,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                 onTap: () async {
                   Navigator.of(context).pop();
                   EasyLoading.show();
-                  await picker
-                      .getImage(source: ImageSource.camera)
-                      .then((value) async {
+                  await picker.pickImage(source: ImageSource.camera).then((value) async {
                     EasyLoading.dismiss();
                     await ImageCropper().cropImage(
                       sourcePath: value!.path.toString(),
@@ -696,9 +683,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                             toolbarWidgetColor: Colors.white,
                             initAspectRatio: CropAspectRatioPreset.original,
                             lockAspectRatio: false),
-                        IOSUiSettings(
-                            title: Global.appName,
-                            aspectRatioLockEnabled: false)
+                        IOSUiSettings(title: Global.appName, aspectRatioLockEnabled: false)
                       ],
                     ).then((finalImage) {
                       setState(() {

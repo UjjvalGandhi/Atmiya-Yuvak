@@ -121,6 +121,7 @@ class _MapScreenState extends State<MapScreen> {
             stream: null,
             builder: (context, snapshot) {
               return GoogleMap(
+                indoorViewEnabled: false,
                 mapType: MapType.terrain,
                 myLocationButtonEnabled: false,
                 zoomControlsEnabled: false,

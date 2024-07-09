@@ -59,7 +59,7 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
-       <!-- Image Croper Use -->
+       <!-- Image Cropper Use -->
        <activity
            android:name="com.yalantis.ucrop.UCropActivity"
            android:screenOrientation="portrait"

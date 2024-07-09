@@ -107,10 +107,12 @@ class _RemarksScreenState extends State<RemarksScreen> {
             ),
           ),
           actions: [
-            if (int.parse(Preferences.kkLevel.toString()) <=
-                int.parse(Global.conditions!.data!.changeTeam.toString()))
+
+            // if (int.parse(Preferences.kkLevel.toString()) <=
+            //     int.parse(Global.conditions!.data!.changeTeam.toString()))
               IconButton(
                 onPressed: () async {
+                  print(Preferences.kkLevel);
                   Navigator.push(
                       context,
                       CupertinoPageRoute(
