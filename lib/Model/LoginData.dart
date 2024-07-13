@@ -18,6 +18,7 @@ class LoginData {
   String? img;
   bool? error;
   String? token;
+  String? isMentor;
 
   LoginData(
       {this.yid,
@@ -36,6 +37,7 @@ class LoginData {
         this.eid,
         this.cdt,
         this.password,
+        this.isMentor,
         this.img,
         this.error,
         this.token});
@@ -59,6 +61,7 @@ class LoginData {
     password = json['password'];
     img = json['img'];
     error = json['error'];
+    isMentor = json['isMentor'].toString();
     token = json['token'];
   }
 
