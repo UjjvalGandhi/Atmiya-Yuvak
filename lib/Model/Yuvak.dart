@@ -92,6 +92,7 @@ class Data {
   int? p;
   int? ab;
   int? un;
+  String? type;
   String? kkfname;
   String? kklname;
 
@@ -143,6 +144,7 @@ class Data {
       this.un,
       this.edesc,
       this.emark,
+      this.type,
 
       this.eyear});
 
@@ -195,6 +197,7 @@ class Data {
     edesc = json['edesc'];
     kkfname = json['kkFname'];
     kklname = json["kkSurname"];
+    type = json["type"];
   }
 
   Map<String, dynamic> toJson() {
@@ -247,6 +250,7 @@ class Data {
     data['emark'] = this.emark;
     data['eyear'] = this.eyear;
     data['edesc'] - this.edesc;
+    data['type'] - this.type;
     return data;
   }
 }
