@@ -484,6 +484,12 @@ class _SearchYuvakScreenState extends State<SearchYuvakScreen> {
                                       color: Colors.blueGrey,
                                       fontSize: 15,fontWeight: FontWeight.bold),
                                 ),
+    //                             Text(
+    // "${yuvak.name.toString()} ${yuvak..toString()}",
+    //                               style: TextStyle(
+    //                                   color: Colors.blueGrey,
+    //                                   fontSize: 14),
+    //                             ),
                                 Row(
                                   mainAxisAlignment:
                                   MainAxisAlignment.start,

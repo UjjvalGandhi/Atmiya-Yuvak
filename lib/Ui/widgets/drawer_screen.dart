@@ -1,4 +1,5 @@
 import 'package:atmiyayuvak/Auth/change_password.dart';
+import 'package:atmiyayuvak/Home/MandalScreen.dart';
 import 'package:atmiyayuvak/Messages/default_message.dart';
 import 'package:atmiyayuvak/Report/report_screen.dart';
 import 'package:atmiyayuvak/Services/services.dart';
@@ -125,6 +126,35 @@ class DrawerWidget extends StatelessWidget {
                   },
                 ),
 
+              if (Global.yuvakType != null && Preferences.type != "Yuvak Mandal")
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(" Yuvak Category",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,letterSpacing: 1),),
+                    GridView.builder(
+                      itemCount: Global.yuvakType?.data?.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).length ?? 0,
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2,childAspectRatio: 3/1),
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () async {
+                            Navigator.push(context, CupertinoPageRoute(builder: (context) => MandalHome(type: "${Global.yuvakType!.data!.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).toList()[index]}",title: "${Global.yuvakType!.data!.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).toList()[index]}", kk_level: Preferences.kkLevel.toString(),kkId: Preferences.yid.toString(),),));
+                          },
+                          child: Card(
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12),side: BorderSide(color: Colors.black12)),
+                            color: Preferences.yid.toString() == Global.yuvakType!.data!.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).toList()[index].toString()?Colors.blue:Colors.white,
+                            elevation: 0,
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Center(child: Text("${Global.yuvakType!.data!.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).toList()[index]}",style: TextStyle(color: Preferences.type.toString() == Global.yuvakType!.data!.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).toList()[index].toString()?Colors.black:Colors.white),)),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ListTile(
                 shape: Global.cardBorder,
                 onTap: () {

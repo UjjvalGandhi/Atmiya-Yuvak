@@ -52,6 +52,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
   String? edumark;
   String? edesc;
   String? eyear;
+  String? selectYuvakType;
   DateTime? date;
 
   @override
@@ -62,6 +63,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
     gap = SizeConfig.heightMultiplier! * 2;
     setState(() {
       selectedEdu = widget.yuvak!.eid.toString();
+      selectYuvakType = widget.yuvak!.type.toString();
       selectedsubEdu = widget.yuvak!.seid.toString() == "0" ? null : widget.yuvak!.seid.toString();
       print(selectedsubEdu);
 
@@ -168,6 +170,26 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                   height: SizeConfig.heightMultiplier! * 2,
                 ),
 
+
+                DropdownButtonFormField(
+                  value: selectYuvakType,
+                  borderRadius: BorderRadius.circular(15),
+                  decoration: inputDecoration(labelText: "Yuvak Category")
+                      .copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                  onChanged: (value) {
+                    setState(() {
+                      selectYuvakType = value.toString();
+                      // subEducation = Global.edu!.data![0].subData;
+                    });
+                  },
+                  items: Global.yuvakType!.data!
+                      .map((e) => DropdownMenuItem(
+                    value: e.toString(),
+                    child: Text(e.toString()),
+                  ))
+                      .toList(),
+                ),
+                SizedBox(height: gap),
                 TextFormField(
                   initialValue: widget.yuvak!.name.toString(),
                   onSaved: (newValue) {
@@ -612,6 +634,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     tid: widget.yuvak!.tid.toString(),
                                     edesc: edesc.toString(),
                                     edumark: edumark.toString(),
+                                yuvakType: selectYuvakType.toString(),
                                     eyear: eyear.toString())
                                 .then((value) async {
                               value.stream.bytesToString().asStream().listen((event) async {
@@ -633,7 +656,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     name: name,
                                     fname: fname,
                                     sname: sname,
-                                seid:selectedsubEdu.toString(),
+                                    seid:selectedsubEdu.toString(),
                                     dob: dob,
                                     phone: phone,
                                     address: address,
@@ -651,6 +674,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     aid: widget.yuvak!.aid.toString(),
                                     edesc: edesc.toString(),
                                     edumark: edumark.toString(),
+                                yuvakType: selectYuvakType.toString(),
                                     eyear: eyear.toString())
                                 .then((value) async {
                               value.stream.bytesToString().asStream().listen((event) async {

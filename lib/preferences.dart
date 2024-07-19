@@ -24,6 +24,7 @@ class Preferences {
   static String? isOptionShow;
   static String? img;
   static String? isMentor;
+  static String? type;
   static Data? data;
 
   static Future init() async {  _preferences = await SharedPreferences.getInstance();
@@ -48,6 +49,7 @@ class Preferences {
     await _preferences!.setString("token", data.token.toString());
     await _preferences!.setString("img", data.img.toString());
     await _preferences!.setString("isMentor", data.isMentor.toString());
+    await _preferences!.setString("type", data.type.toString());
   }
 
   static Future<void> setChangeTeam({mid,kkId,tid,kkLevel}) async {
@@ -79,6 +81,7 @@ class Preferences {
     img = await _preferences!.getString("img");
     isMentor = await _preferences!.getString("isMentor");
     isOptionShow = await _preferences!.getString("isOptionShow");
+    type = await _preferences!.getString("type");
 
 
   }

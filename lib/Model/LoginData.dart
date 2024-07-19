@@ -19,6 +19,7 @@ class LoginData {
   bool? error;
   String? token;
   String? isMentor;
+  String? type;
 
   LoginData(
       {this.yid,
@@ -40,6 +41,7 @@ class LoginData {
         this.isMentor,
         this.img,
         this.error,
+        this.type,
         this.token});
 
   LoginData.fromJson(Map<String, dynamic> json) {
@@ -63,6 +65,7 @@ class LoginData {
     error = json['error'];
     isMentor = json['isMentor'].toString();
     token = json['token'];
+    type = json['type'];
   }
 
   Map<String, dynamic> toJson() {

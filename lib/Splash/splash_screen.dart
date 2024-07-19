@@ -32,130 +32,141 @@ class _SplashScreenState extends State<SplashScreen>
     return Timer(_duration, navigationPage);
   }
 
+
   void navigationPage() async {
     //await Preferences.getLoginData();
     print(Preferences.token);
 
-    await Services.getConditons().then((value) async {
-      final info = await PackageInfo.fromPlatform();
+    Navigator.pushReplacement(context,
+        CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
+    getAfterLoginData();
+    if(false) {
+      await Services.getConditons().then((value) async {
+        final info = await PackageInfo.fromPlatform();
 
 
-      if (Preferences.token.toString() != "null" && Preferences.token != "0") {
-        getAfterLoginData();
+        if (Preferences.token.toString() != "null" &&
+            Preferences.token != "0") {
+          getAfterLoginData();
 
-        print("sssssss"+value.data.toString());
-        if (Platform.isAndroid &&
-            (int.parse(info.buildNumber.toString()) !=
-                int.parse(value.data!.androidVersion.toString()))) {
+          print("sssssss" + value.data.toString());
+          if (Platform.isAndroid &&
+              (int.parse(info.buildNumber.toString()) !=
+                  int.parse(value.data!.androidVersion.toString()))) {
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (context) =>
+                  AlertDialog(
 
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) => AlertDialog(
-
-              shape: Global.cardBorder,
-              alignment: Alignment.center,
-              actionsAlignment: MainAxisAlignment.spaceEvenly,
-              title: Text(
-                "New App Version is available.\n\nPlease App Update first.",
-                style: TextStyle(fontSize: 16),
-                textAlign: TextAlign.center,
-              ),
-              actions: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: InkWell(
-                    onTap: () async {
-                      await launchInBrowser(value.data!.androidUrl.toString());
-                    },
-                    child: Text(
-                      "Update Now",
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.green,
-                          fontWeight: FontWeight.bold),
+                    shape: Global.cardBorder,
+                    alignment: Alignment.center,
+                    actionsAlignment: MainAxisAlignment.spaceEvenly,
+                    title: Text(
+                      "New App Version is available.\n\nPlease App Update first.",
+                      style: TextStyle(fontSize: 16),
+                      textAlign: TextAlign.center,
                     ),
+                    actions: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: InkWell(
+                          onTap: () async {
+                            await launchInBrowser(
+                                value.data!.androidUrl.toString());
+                          },
+                          child: Text(
+                            "Update Now",
+                            style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.green,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: InkWell(
+                          onTap: () {
+                            exit(0);
+                          },
+                          child: Text(
+                            "Cancel",
+                            style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.red,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: InkWell(
-                    onTap: () {
-                      exit(0);
-                    },
-                    child: Text(
-                      "Cancel",
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.red,
-                          fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        } else if (Platform.isIOS &&
-            (int.parse(info.buildNumber.toString()) !=
-                int.parse(value.data!.iosVersion.toString()))) {
-          print("sssssssssss "+info.buildNumber.toString());
-          showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (context) => AlertDialog(
+            );
+          } else if (Platform.isIOS &&
+              (int.parse(info.buildNumber.toString()) !=
+                  int.parse(value.data!.iosVersion.toString()))) {
+            print("sssssssssss " + info.buildNumber.toString());
+            showDialog(
+              context: context,
+              barrierDismissible: false,
+              builder: (context) =>
+                  AlertDialog(
 
-              shape: Global.cardBorder,
-              alignment: Alignment.center,
-              actionsAlignment: MainAxisAlignment.spaceEvenly,
-              title: Text(
-                "New App Version is available.\n\nPlease App Update first.",
-                style: TextStyle(fontSize: 16),
-                textAlign: TextAlign.center,
-              ),
-              actions: [
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: InkWell(
-                    onTap: () async {
-                      await launchInBrowser(value.data!.iosUrl.toString());
-                    },
-                    child: Text(
-                      "Update Now",
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.green,
-                          fontWeight: FontWeight.bold),
+                    shape: Global.cardBorder,
+                    alignment: Alignment.center,
+                    actionsAlignment: MainAxisAlignment.spaceEvenly,
+                    title: Text(
+                      "New App Version is available.\n\nPlease App Update first.",
+                      style: TextStyle(fontSize: 16),
+                      textAlign: TextAlign.center,
                     ),
+                    actions: [
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: InkWell(
+                          onTap: () async {
+                            await launchInBrowser(
+                                value.data!.iosUrl.toString());
+                          },
+                          child: Text(
+                            "Update Now",
+                            style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.green,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: InkWell(
+                          onTap: () {
+                            exit(0);
+                          },
+                          child: Text(
+                            "Cancel",
+                            style: TextStyle(
+                                fontSize: 18,
+                                color: Colors.red,
+                                fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: InkWell(
-                    onTap: () {
-                      exit(0);
-                    },
-                    child: Text(
-                      "Cancel",
-                      style: TextStyle(
-                          fontSize: 18,
-                          color: Colors.red,
-                          fontWeight: FontWeight.bold),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          );
-        }else{
+            );
+          } else {
+            Navigator.pushReplacement(context,
+                CupertinoPageRoute(
+                    builder: (BuildContext context) => MyNevBar()));
+          }
+        } else {
           Navigator.pushReplacement(context,
-              CupertinoPageRoute(builder: (BuildContext context) => MyNevBar()));
+              CupertinoPageRoute(
+                  builder: (BuildContext context) => LoginScreen()));
         }
-      } else {
-        Navigator.pushReplacement(context,
-            CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
-      }
-    });
-
+      });
+    }
   }
 
   getData() async {
@@ -165,6 +176,7 @@ class _SplashScreenState extends State<SplashScreen>
   getAfterLoginData() async {
     await Preferences.getLoginData();
     await Services.getEduOptions();
+    await Services.getYuvakDept();
     await Services.getTeamsOption();
     await Services.getMentorTeams();
 
@@ -271,7 +283,7 @@ class _SplashScreenState extends State<SplashScreen>
                     radius: 20,
                     color: Colors.blueGrey,
                   ),
-                ))
+                ),)
           ],
         ),
       ),

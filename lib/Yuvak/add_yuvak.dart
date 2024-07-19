@@ -51,6 +51,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
   String? edumark;
   String? edesc;
   String? eyear;
+  String? selectYuvakType;
   DateTime? date;
 
   @override
@@ -160,6 +161,26 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                         .toList(),
                   ),
                 if (widget.kkLevel == "1") SizedBox(height: gap),
+
+                DropdownButtonFormField(
+                  value: selectYuvakType,
+                  borderRadius: BorderRadius.circular(15),
+                  decoration: inputDecoration(labelText: "Yuvak Category")
+                      .copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                  onChanged: (value) {
+                    setState(() {
+                      selectYuvakType = value.toString();
+                      // subEducation = Global.edu!.data![0].subData;
+                    });
+                  },
+                  items: Global.yuvakType!.data!
+                      .map((e) => DropdownMenuItem(
+                    value: e.toString(),
+                    child: Text(e.toString()),
+                  ))
+                      .toList(),
+                ),
+                SizedBox(height: gap),
                 TextFormField(
                   onSaved: (newValue) {
                     setState(() {
@@ -560,6 +581,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                     date: date.toString(),
                                     edesc: edesc.toString(),
                                     edumark: edumark.toString(),
+                                    yuvakType: selectYuvakType.toString(),
                                     eyear: eyear.toString())
                                 .then((value) async {
                               value.stream.bytesToString().asStream().listen((event) async {
@@ -591,6 +613,7 @@ class _AddYuvakScreenState extends State<AddYuvakScreen> {
                                     eduremark: eduremark,
                                     kkLevel: widget.kkLevel,
                                     kkId: widget.yid,
+                                yuvakType: selectYuvakType.toString(),
                                     tid: selectedTeam == null ? widget.tid : selectedTeam.toString(),
                                     edesc: edesc.toString(),
                                     edumark: edumark.toString(),

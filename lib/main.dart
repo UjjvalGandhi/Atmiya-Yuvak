@@ -45,6 +45,7 @@ Future<void> setupFlutterNotifications() async {
     print("KKID "+Preferences.token.toString());
     await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
   }else{
+
     await FirebaseMessaging.instance.unsubscribeFromTopic(Preferences.yid.toString());
     await FirebaseMessaging.instance.unsubscribeFromTopic("all");
   }
@@ -93,6 +94,8 @@ void showFlutterNotification(RemoteMessage message) {
           channel!.id,
           channel!.name,
           channelDescription: channel!.description,
+          // TODO add a proper drawable resource to android, for now using
+          //      one that already exists in example app.
           icon: 'launch_background',
         ),
       ),
@@ -109,7 +112,6 @@ Future main() async {
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
   await Preferences.init();
-
   if (Platform.isAndroid) {
     await Firebase.initializeApp(
       name: "Atmiya Yuvak",
@@ -191,12 +193,12 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return  LayoutBuilder(builder: (context, constraints) {
       SizeConfig().init(constraints, Orientation.portrait);
-        return MaterialApp(
 
+        return MaterialApp(
           debugShowCheckedModeBanner: false,
           theme: ThemeData(
-          useMaterial3: false,
             primarySwatch: Colors.blue,
+            useMaterial3: false
           ),
           builder: EasyLoading.init(),
           home:  SplashScreen(),

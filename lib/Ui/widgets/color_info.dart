@@ -90,6 +90,64 @@ class ColorInfoDialog extends StatelessWidget {
                 Text("Not Attending")
               ],
             ),
+            SizedBox(
+              height: SizeConfig.heightMultiplier! * 2,
+            ),
+            Row(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.blue,width: 2),
+
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  width: 25,
+                  height: 25,
+                ),
+                SizedBox(
+                  width: SizeConfig.widthMultiplier! * 2,
+                ),
+                Text("Yuvak Mandal")
+              ],
+            ),SizedBox(
+              height: SizeConfig.heightMultiplier! * 2,
+            ),
+            Row(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.brown,width: 2),
+
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  width: 25,
+                  height: 25,
+                ),
+                SizedBox(
+                  width: SizeConfig.widthMultiplier! * 2,
+                ),
+                Text("Kishor Mandal")
+              ],
+            ),SizedBox(
+              height: SizeConfig.heightMultiplier! * 2,
+            ),
+            Row(
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.lightGreen,width: 2),
+
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  width: 25,
+                  height: 25,
+                ),
+                SizedBox(
+                  width: SizeConfig.widthMultiplier! * 2,
+                ),
+                Text("Bal Mandal")
+              ],
+            ),
           ],
         ),
       ),

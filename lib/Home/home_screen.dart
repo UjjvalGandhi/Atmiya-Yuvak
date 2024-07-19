@@ -137,13 +137,6 @@ class _MyHomePageState extends State<YuvakHome> {
       default:
           return Colors.black45;
     }
-
-
-    //   Colors.blueAccent
-    //   Colors.green.shade400
-    //   Colors.orangeAccent.shade100
-    //   Colors.red.shade300
-
   }
 
   @override
@@ -217,6 +210,7 @@ class _MyHomePageState extends State<YuvakHome> {
                   padding: const EdgeInsets.only(
                       left: 8.0, right: 8, top: 15, bottom: 0),
                   child: Card(
+
                     elevation: Global.elevation,
                     shape: Global.cardBorder,
                     shadowColor: Global.shadowColor,
@@ -428,8 +422,10 @@ class _MyHomePageState extends State<YuvakHome> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 0),
             child: Card(
+
               elevation: Global.elevation,
-              shape: Global.cardBorder,
+              shape:   RoundedRectangleBorder(borderRadius: BorderRadius.circular(8),side: BorderSide(color: getTypeColor(type: yuvak!.type.toString()),width: 2)),
+
               shadowColor: Global.shadowColor,
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
@@ -513,26 +509,42 @@ class _MyHomePageState extends State<YuvakHome> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Container(
-                                  child: Text(
-                                    yuvak.kkLevel.toString() == "2"
-                                        ? yuvak.tname.toString()
-                                        : "${yuvak.name.toString()} ${yuvak.surname.toString()}",
-                                    style: yuvak.kkLevel.toString() == "2"
-                                        ? TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.red,
-                                            letterSpacing: 1)
-                                        : TextStyle(
-                                            fontSize: 16, color: Colors.black),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Text(
+                                          yuvak.kkLevel.toString() == "2"
+                                              ? "${yuvak.tname.toString()}"
+                                              : "${yuvak.name.toString()} ${yuvak.surname.toString()}",
+                                          overflow: TextOverflow.ellipsis,
+                                          maxLines: 1,
+                                          style: yuvak.kkLevel.toString() == "2"
+                                              ? TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.red,
+                                                  letterSpacing: 1)
+                                              : TextStyle(
+                                                  fontSize: 16, color: Colors.black),
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                                Text(
-                                  yuvak.kkLevel.toString() == "2"
-                                      ? "${yuvak.name.toString()} ${yuvak.surname.toString()}"
-                                      : "${yuvak.mobile.toString()}",
-                                  style: TextStyle(
-                                      color: Colors.blueGrey, fontSize: 14),
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        yuvak.kkLevel.toString() == "2"
+                                            ? "${yuvak.name.toString()} ${yuvak.surname.toString()}"
+                                            : "${yuvak.mobile.toString()}",
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                            color: Colors.blueGrey, fontSize: 14),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
@@ -829,5 +841,17 @@ class _MyHomePageState extends State<YuvakHome> {
         ],
       ),
     );
+  }
+
+  Color getTypeColor({required String type}){
+    if(type == "Yuvak Mandal"){
+      return  Colors.blue;
+    }
+    else if(type == "Kishor Mandal"){
+      return  Colors.brown;
+    }  else if(type == "Bal Mandal"){
+      return  Colors.lightGreen;
+    }
+    return Colors.blue;
   }
 }

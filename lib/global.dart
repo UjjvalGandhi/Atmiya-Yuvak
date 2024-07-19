@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'Model/Conditions.dart';
 import 'Model/MentorTeam.dart';
 import 'Model/Teams.dart';
+import 'Model/YuvakType.dart';
 
 class Global {
   //Theme
@@ -34,6 +35,7 @@ class Global {
 
   //DropDown
   static Edu? edu;
+  static YuvakType? yuvakType;
   static Teams teams = Teams(error: true, data: []);
   static Conditions? conditions;
   static MentorTeam? mTeam;
@@ -50,7 +52,9 @@ class Global {
   static const login = baseUrl + "login";
   static const changePassword = baseUrl + "changePassword";
   static const getYuvakByTeam = baseUrl + "getYuvakByTeam";
+  static const getYuvakByCategory = baseUrl + "getYuvakByCategory";
   static const getEduOptions = baseUrl + "getEduOptions";
+  static const getYuvakDept = baseUrl + "getYuvakCategoryOptions";
   static const getTeamsOption = baseUrl + "getTeamsOption";
   static const addYuvak = baseUrl + "addYuvak";
   static const updateYuvak = baseUrl + "updateYuvak";

@@ -16,6 +16,7 @@ import 'package:atmiyayuvak/Model/Sabha.dart';
 import 'package:atmiyayuvak/Model/Tasks.dart';
 import 'package:atmiyayuvak/Model/Teams.dart';
 import 'package:atmiyayuvak/Model/Yuvak.dart';
+import 'package:atmiyayuvak/Model/YuvakType.dart';
 import 'package:atmiyayuvak/Splash/splash_screen.dart';
 import 'package:atmiyayuvak/global.dart';
 import 'package:atmiyayuvak/preferences.dart';
@@ -128,6 +129,39 @@ class Services {
     }
   }
 
+
+  static Future<Yuvak> getYuvakByCategory({BuildContext? context, String? kk_level,required String type,required String kk_id}) async {
+    try {
+
+      //EasyLoading.show();
+      var url = Uri.parse(Global.getYuvakByCategory);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "kk_level": kk_level.toString(),
+        "kk_id": kk_id.toString(),
+        "type":type.toString()
+      };
+
+      print(payload);
+      var response = await http.post(url, headers: headers, body: jsonEncode(payload));
+      print("sss " + response.body);
+      Yuvak data = Yuvak.fromJson(jsonDecode(response.body));
+      // EasyLoading.dismiss();
+      if (data.error == false) {
+        return data;
+      } else {
+        return Yuvak(totalCount: 0, data: [], error: null, totalIrregular: 0, totalRegular: 0);
+      }
+    } catch (e) {
+      // EasyLoading.dismiss();
+      log("sssssssssssssssssssssssss " + e.toString());
+      return Yuvak(totalCount: 0, data: [], error: null, totalIrregular: 0, totalRegular: 0);
+    }
+  }
   static Future<void> getEduOptions({BuildContext? context, String? gid}) async {
     // try {
     var url = Uri.parse(Global.getEduOptions);
@@ -138,6 +172,20 @@ class Services {
     var response = await http.post(url, headers: headers);
     print(">>>>Education ${response.body}");
     Global.edu = Edu.fromJson(jsonDecode(response.body));
+    // } catch (e) {
+    //   // EasyLoading.dismiss();
+    //   log(e.toString());
+    // }
+  }static Future<void> getYuvakDept({BuildContext? context}) async {
+    // try {
+    var url = Uri.parse(Global.getYuvakDept);
+    Map<String, String> headers = {
+      "Content-Type": "application/json",
+      "Authorization": "Bearer ${Preferences.token}",
+    };
+    var response = await http.post(url, headers: headers);
+    print(">>>>Yuvak Type ${response.body}");
+    Global.yuvakType = YuvakType.fromJson(jsonDecode(response.body));
     // } catch (e) {
     //   // EasyLoading.dismiss();
     //   log(e.toString());
@@ -185,6 +233,7 @@ class Services {
     String? eyear,
     String? edesc,
     String? edumark,
+    String? yuvakType,
   }) async {
     try {
       EasyLoading.show();
@@ -221,6 +270,7 @@ class Services {
       request.fields["emark"] = edumark.toString();
       request.fields["edesc"] = edesc.toString();
       request.fields["eyear"] = eyear.toString();
+      request.fields["yuvakType"] = yuvakType.toString();
       print(request.fields);
 
       http.StreamedResponse res = await request.send();
@@ -260,6 +310,7 @@ class Services {
     String? edesc,
     String? edumark,
     String? kkLevel,
+    String? yuvakType,
     String? newMobile,
     String? seid,
     String? newMobileNumber,
@@ -302,6 +353,7 @@ class Services {
       request.fields["emark"] = edumark.toString();
       request.fields["edesc"] = edesc.toString();
       request.fields["eyear"] = eyear.toString();
+      request.fields["yuvakType"] = yuvakType.toString();
 
       request.fields["newMobileNumber"] = newMobileNumber.toString();
 
