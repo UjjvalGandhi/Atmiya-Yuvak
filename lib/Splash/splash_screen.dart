@@ -37,10 +37,10 @@ class _SplashScreenState extends State<SplashScreen>
     //await Preferences.getLoginData();
     print(Preferences.token);
 
-    Navigator.pushReplacement(context,
-        CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
-    getAfterLoginData();
-    if(false) {
+    // Navigator.pushReplacement(context,
+    //     CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
+    // getAfterLoginData();
+    if(true) {
       await Services.getConditons().then((value) async {
         final info = await PackageInfo.fromPlatform();
 
