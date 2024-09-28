@@ -288,6 +288,7 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                   content: Form(
                     key: formKey,
                     child: TextFormField(
+                      initialValue: y.remark,
                       onSaved: (newValue) {
                         setState(() {
                           remark = newValue;
@@ -312,12 +313,26 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                       padding: const EdgeInsets.all(8.0),
                       child: InkWell(
                         onTap: () async {
+                          formKey.currentState!.save();
                           await Services.updateAtt(
                               context: context,
                               yid: y.yid
                                   .toString(),
                               sid: widget.sid.toString(),
                               status: "1")
+                              .whenComplete(() =>
+                              Navigator.pop(context))
+                              .whenComplete(
+                                  () => setState(() {}));
+
+                          await Services.addNewRemark(
+                              context: context,
+                              yid: y.yid
+                                  .toString(),
+                              remark: remark.toString(),
+                              sid:
+                              widget.sid.toString(),
+                              remarkType: "2")
                               .whenComplete(() =>
                               Navigator.pop(context))
                               .whenComplete(
@@ -622,13 +637,18 @@ class _YuvakListScreenState extends State<YuvakListScreen> {
                                   ),
                               ],
                             ),
-                            if (y.status
-                                .toString() ==
-                                "2")
+                            if( y
+                                .remark
+                                .toString() != "null" && y
+                                .remark
+                                .toString() != "" )
                               const Divider(),
-                            if (y.status
-                                .toString() ==
-                                "2")
+
+                            if( y
+                                .remark
+                                .toString() != "null" && y
+                                .remark
+                                .toString() != "" )
                               Row(
                                 mainAxisAlignment:
                                 MainAxisAlignment.start,

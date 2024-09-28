@@ -194,25 +194,25 @@ class DrawerWidget extends StatelessWidget {
                 ),
               ),
 
-              // ListTile(
-              //   shape: Global.cardBorder,
-              //   onTap: () {
-              //     Navigator.push(
-              //         context,
-              //         CupertinoPageRoute(
-              //           builder: (context) => BroadCastScreen(),
-              //         ));
-              //   },
-              //   minLeadingWidth: 0,
-              //   leading: Icon(
-              //     Icons.message_outlined,
-              //     color: Colors.blue,
-              //   ),
-              //   title: Text(
-              //     "Broadcast Message",
-              //     style: TextStyle(letterSpacing: 1),
-              //   ),
-              // ),
+              ListTile(
+                shape: Global.cardBorder,
+                onTap: () {
+                  Navigator.push(
+                      context,
+                      CupertinoPageRoute(
+                        builder: (context) => BroadCastScreen(),
+                      ));
+                },
+                minLeadingWidth: 0,
+                leading: Icon(
+                  Icons.send_outlined,
+                  color: Colors.cyan,
+                ),
+                title: Text(
+                  "Broadcast Message",
+                  style: TextStyle(letterSpacing: 1),
+                ),
+              ),
               ListTile(
                 shape: Global.cardBorder,
                 onTap: () {

@@ -66,6 +66,7 @@ class Global {
   static const updateLongLate = baseUrl + "updateLongLate";
   static const addSabha = baseUrl + "addSabha";
   static const updateSabha = baseUrl + "updateSabha";
+  static const deleteYuvak = baseUrl + "deleteYuvak";
   static const getSabhaByKK = baseUrl + "getSabhaByKK";
   static const getSearchYuvak = baseUrl + "getSearchYuvak";
   static const getAttYuvak = baseUrl + "getAttYuvak";

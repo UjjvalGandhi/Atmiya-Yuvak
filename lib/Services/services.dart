@@ -50,6 +50,7 @@ class Services {
 
         await FirebaseMessaging.instance.subscribeToTopic('all');
         await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
+        await FirebaseMessaging.instance.subscribeToTopic("t"+Preferences.tid.toString());
    if(Global.mTeam != null && Preferences.isMentor=="1"){
      await Preferences.setChangeTeam(
          kkId: Global.mTeam!.data![0].subKkId, kkLevel: "2", tid: Global.mTeam!.data![0].tid,mid: Global.mTeam!.data![0].mainKkId);
@@ -1239,6 +1240,38 @@ class Services {
       EasyLoading.dismiss();
       log(e.toString());
       return Report();
+    }
+  }
+
+
+  static Future<void> deleteYuvak(
+      {BuildContext? context, String? yid,String? isDelete}) async {
+    try {
+      EasyLoading.show();
+      var url = Uri.parse(Global.deleteYuvak);
+      Map<String, String> headers = {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer ${Preferences.token}",
+      };
+
+      Map<String, String> payload = {
+        "yid": yid.toString(),
+        "isDelete": isDelete.toString()
+      };
+      print(payload);
+      var response = await http.post(url, headers: headers, body: jsonEncode(payload));
+      print("delete Yuvak "+response.body);
+
+      EasyLoading.dismiss();
+      if (jsonDecode(response.body)['error'] == false) {
+        EasyLoading.showSuccess("Yuvak Deleted");
+      } else {
+        EasyLoading.showSuccess("Yuvak Not Deleted");
+      }
+    } catch (e) {
+      EasyLoading.dismiss();
+      log(e.toString());
+
     }
   }
 }

@@ -6,6 +6,7 @@ import 'package:atmiyayuvak/Ui/widgets/button_widget.dart';
 import 'package:atmiyayuvak/global.dart';
 import 'package:atmiyayuvak/preferences.dart';
 import 'package:atmiyayuvak/size_config.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -23,7 +24,6 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
   String? password;
   String? confirmPassword;
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -34,7 +34,9 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
           context: context,
           title: "Broadcast Message",
           isDrawer: false,
-          onPressed: (){Navigator.pop(context);},
+          onPressed: () {
+            Navigator.pop(context);
+          },
         ),
       ),
       body: SafeArea(
@@ -46,12 +48,10 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
               SizedBox(
                 height: SizeConfig.heightMultiplier! * 5,
               ),
-
               Center(
                 child: Image.asset(Global.avd,
                     width: 25 * SizeConfig.heightMultiplier!),
               ),
-
               SizedBox(
                 height: SizeConfig.heightMultiplier! * 3,
               ),
@@ -62,7 +62,6 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: <Widget>[
-
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: <Widget>[
@@ -81,11 +80,10 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide: BorderSide.none,
                               ),
-
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                BorderSide(color: Global.themeColor),
+                                    BorderSide(color: Global.themeColor),
                               ),
                               labelText: "Title...",
                               prefixIcon: Icon(
@@ -93,7 +91,6 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                                 size: 18,
                                 color: Global.themeColor,
                               ),
-
                             ),
                             validator: (value) {
                               if (value!.isEmpty) {
@@ -134,7 +131,7 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(10),
                                 borderSide:
-                                BorderSide(color: Global.themeColor),
+                                    BorderSide(color: Global.themeColor),
                               ),
                               labelText: "Message....",
                               prefixIcon: Icon(
@@ -142,7 +139,6 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                                 size: 18,
                                 color: Global.themeColor,
                               ),
-
                             ),
                             validator: (value) {
                               if (value!.isEmpty) {
@@ -172,7 +168,20 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                           if (_formKey.currentState!.validate()) {
                             print(password);
                             print(confirmPassword);
-                            await Services.sendAllNotification(context: context,title: password,body: confirmPassword,topic: "all").whenComplete(() => Navigator.pop(context));
+
+
+                            await FirebaseMessaging.instance.subscribeToTopic("t13");
+                            if (Global.mTeam != null &&
+                                Preferences.isMentor == "1") {
+                              for (var item in Global.mTeam?.data ?? []) {
+                                await Services.sendAllNotification(
+                                    context: context,
+                                    title: password,
+                                    body: confirmPassword,
+                                    topic: "t${item.tid}");
+                                    // .whenComplete(() => Navigator.pop(context));
+                              }
+                            }
                           }
                         },
                       ),

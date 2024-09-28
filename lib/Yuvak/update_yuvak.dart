@@ -64,7 +64,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
     setState(() {
       selectedEdu = widget.yuvak!.eid.toString();
       selectYuvakType = widget.yuvak!.type.toString();
-      selectedsubEdu = widget.yuvak!.seid.toString() == "0" ? null : widget.yuvak!.seid.toString();
+      selectedsubEdu = widget.yuvak!.seid.toString() == "0"
+          ? null
+          : widget.yuvak!.seid.toString();
       print(selectedsubEdu);
 
       dob = widget.yuvak!.dob.toString();
@@ -73,7 +75,11 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
 
   Future<void> selectDob(BuildContext context) async {
     final DateTime? picked = await showDatePicker(
-        context: context, helpText: "Select Dob ", initialDate: date!, firstDate: DateTime(1900), lastDate: date!);
+        context: context,
+        helpText: "Select Dob ",
+        initialDate: date!,
+        firstDate: DateTime(1900),
+        lastDate: date!);
     if (date != null && picked != date) {
       setState(
         () {
@@ -93,6 +99,57 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
           context: context,
           title: widget.title,
           isDrawer: false,
+          isActions: true,
+          Actions: [
+            IconButton(
+              onPressed: () async {
+                bool? confirmDelete = await showDialog(
+                  context: context!,
+                  builder: (context) => AlertDialog(
+                    title: Text(
+                      "Are you sure you want to delete?",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.blue,
+                      ),
+                    ),
+                    // content: Text("This action cannot be undone."),
+                    actions: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.of(context).pop(false);
+                        },
+                        child: Text(
+                          "Cancel",
+                          style: TextStyle(color: Colors.black),
+                        ),
+                      ),
+                      ElevatedButton(
+                        onPressed: () async {
+                          await Services.deleteYuvak(
+                            context: context,
+                            isDelete: "1",
+                            yid: widget.yuvak!.yid.toString(),
+                          );
+                          Navigator.of(context).pop(true);
+                          Navigator.of(context).pop();
+                        },
+                        child: Text("Delete"),
+                      ),
+                    ],
+                  ),
+                );
+
+                if (confirmDelete == true) {
+                  // Perform delete action here
+                  print("Deleted");
+                } else {
+                  print("Delete cancelled");
+                }
+              },
+              icon: Icon(Icons.delete_outline_outlined),
+            ),
+          ],
           onPressed: () {
             Navigator.pop(context!);
           },
@@ -100,7 +157,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
       ),
       body: Padding(
         padding: EdgeInsets.only(
-            top: SizeConfig.widthMultiplier! * 5, right: SizeConfig.widthMultiplier! * 5, left: SizeConfig.widthMultiplier! * 5),
+            top: SizeConfig.widthMultiplier! * 5,
+            right: SizeConfig.widthMultiplier! * 5,
+            left: SizeConfig.widthMultiplier! * 5),
         child: SingleChildScrollView(
           physics: BouncingScrollPhysics(),
           child: Form(
@@ -141,7 +200,8 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                   borderRadius: BorderRadius.circular(15),
                                   image: DecorationImage(
                                     fit: BoxFit.cover,
-                                    image: NetworkImage(Global.imgUrl + widget.yuvak!.img.toString()),
+                                    image: NetworkImage(Global.imgUrl +
+                                        widget.yuvak!.img.toString()),
                                   ),
                                 ),
                               ),
@@ -170,12 +230,13 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                   height: SizeConfig.heightMultiplier! * 2,
                 ),
 
-
                 DropdownButtonFormField(
                   value: selectYuvakType,
                   borderRadius: BorderRadius.circular(15),
                   decoration: inputDecoration(labelText: "Yuvak Category")
-                      .copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                      .copyWith(
+                          fillColor: Colors.redAccent.withOpacity(0.05),
+                          filled: true),
                   onChanged: (value) {
                     setState(() {
                       selectYuvakType = value.toString();
@@ -184,9 +245,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                   },
                   items: Global.yuvakType!.data!
                       .map((e) => DropdownMenuItem(
-                    value: e.toString(),
-                    child: Text(e.toString()),
-                  ))
+                            value: e.toString(),
+                            child: Text(e.toString()),
+                          ))
                       .toList(),
                 ),
                 SizedBox(height: gap),
@@ -204,8 +265,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                     return null;
                   },
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration:
-                      inputDecoration(labelText: "Yuvak Name").copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                  decoration: inputDecoration(labelText: "Yuvak Name").copyWith(
+                      fillColor: Colors.redAccent.withOpacity(0.05),
+                      filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -288,8 +350,10 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                   ],
 
                   cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                  decoration:
-                      inputDecoration(labelText: "Phone Number").copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                  decoration: inputDecoration(labelText: "Phone Number")
+                      .copyWith(
+                          fillColor: Colors.redAccent.withOpacity(0.05),
+                          filled: true),
                 ),
                 SizedBox(height: gap),
                 TextFormField(
@@ -326,7 +390,8 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                         //   return null;
                         // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                        decoration: inputDecoration(labelText: "City / Village"),
+                        decoration:
+                            inputDecoration(labelText: "City / Village"),
                       ),
                     ),
                     SizedBox(width: gap),
@@ -428,7 +493,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                   value: selectedEdu,
                   borderRadius: BorderRadius.circular(15),
                   decoration: inputDecoration(labelText: "Select Education")
-                      .copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                      .copyWith(
+                          fillColor: Colors.redAccent.withOpacity(0.05),
+                          filled: true),
                   onChanged: (value) {
                     setState(() {
                       selectedEdu = value.toString();
@@ -442,23 +509,31 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                           ))
                       .toList(),
                 ),
-                if (selectedEdu != null)
-                  SizedBox(height: gap),
-                if (selectedEdu != null && (Global.edu!.data!
-                    .singleWhere((item) => item.eid.toString() == selectedEdu )
-                    .subData?.length??0) !=0)
+                if (selectedEdu != null) SizedBox(height: gap),
+                if (selectedEdu != null &&
+                    (Global.edu!.data!
+                                .singleWhere((item) =>
+                                    item.eid.toString() == selectedEdu)
+                                .subData
+                                ?.length ??
+                            0) !=
+                        0)
                   DropdownButtonFormField(
-                     value: selectedsubEdu,
+                    value: selectedsubEdu,
                     borderRadius: BorderRadius.circular(15),
-                    decoration: inputDecoration(labelText: "Select Education Category")
-                        .copyWith(fillColor: Colors.redAccent.withOpacity(0.05), filled: true),
+                    decoration:
+                        inputDecoration(labelText: "Select Education Category")
+                            .copyWith(
+                                fillColor: Colors.redAccent.withOpacity(0.05),
+                                filled: true),
                     onChanged: (value) {
                       setState(() {
                         selectedsubEdu = value.toString();
                       });
                     },
                     items: Global.edu!.data!
-                        .singleWhere((item) => item.eid.toString() == selectedEdu)
+                        .singleWhere(
+                            (item) => item.eid.toString() == selectedEdu)
                         .subData!
                         .map((e) => DropdownMenuItem(
                               value: e.eid.toString(),
@@ -487,7 +562,8 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                         maxLines: null,
                         minLines: 2,
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                        decoration: inputDecoration(labelText: "Edu description..."),
+                        decoration:
+                            inputDecoration(labelText: "Edu description..."),
                       ),
                     ),
                   ],
@@ -529,7 +605,8 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                         //   return null;
                         // },
                         cursorColor: const Color.fromRGBO(25, 118, 218, 1),
-                        decoration: inputDecoration(labelText: "Edu Last Grade"),
+                        decoration:
+                            inputDecoration(labelText: "Edu Last Grade"),
                       ),
                     ),
                   ],
@@ -560,7 +637,8 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                 //     ),
                 //   ],
                 // ),
-                if (widget.yuvak!.lat.toString() != "") SizedBox(height: gap! + gap!),
+                if (widget.yuvak!.lat.toString() != "")
+                  SizedBox(height: gap! + gap!),
                 if (widget.yuvak!.lat.toString() != "")
                   Card(
                     elevation: 5,
@@ -583,9 +661,15 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                         markers: Set<Marker>.from([
                           Marker(
                             markerId: MarkerId(widget.yuvak!.yid.toString()),
-                            infoWindow: InfoWindow(title: widget.yuvak!.name.toString() + " " + widget.yuvak!.surname.toString()),
-                            position: LatLng(double.parse(widget.yuvak!.lat.toString()), double.parse(widget.yuvak!.longi.toString())),
-                            icon: BitmapDescriptor.defaultMarkerWithHue(BitmapDescriptor.hueOrange),
+                            infoWindow: InfoWindow(
+                                title: widget.yuvak!.name.toString() +
+                                    " " +
+                                    widget.yuvak!.surname.toString()),
+                            position: LatLng(
+                                double.parse(widget.yuvak!.lat.toString()),
+                                double.parse(widget.yuvak!.longi.toString())),
+                            icon: BitmapDescriptor.defaultMarkerWithHue(
+                                BitmapDescriptor.hueOrange),
                           ),
                         ]),
                       ),
@@ -611,7 +695,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             await Services.updateYuvak(
                                     context: context,
                                     isImg: true,
-                                    seid:selectedsubEdu.toString(),
+                                    seid: selectedsubEdu.toString(),
                                     image: image!.path.toString(),
                                     selectedEdu: selectedEdu,
                                     name: name,
@@ -626,7 +710,8 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     country: country,
                                     remark: remark,
                                     eduremark: eduremark,
-                                    newMobileNumber: widget.yuvak!.mobile.toString(),
+                                    newMobileNumber:
+                                        widget.yuvak!.mobile.toString(),
                                     aid: widget.yuvak!.aid.toString(),
                                     kkLevel: widget.yuvak!.kkLevel.toString(),
                                     yid: widget.yuvak!.yid.toString(),
@@ -634,14 +719,20 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     tid: widget.yuvak!.tid.toString(),
                                     edesc: edesc.toString(),
                                     edumark: edumark.toString(),
-                                yuvakType: selectYuvakType.toString(),
+                                    yuvakType: selectYuvakType.toString(),
                                     eyear: eyear.toString())
                                 .then((value) async {
-                              value.stream.bytesToString().asStream().listen((event) async {
-                                if (jsonDecode(event.toString())['error'].toString() == "false") {
+                              value.stream
+                                  .bytesToString()
+                                  .asStream()
+                                  .listen((event) async {
+                                if (jsonDecode(event.toString())['error']
+                                        .toString() ==
+                                    "false") {
                                   Navigator.pop(context!);
                                 } else {
-                                  EasyLoading.showError("Other user used the same mobile number.");
+                                  EasyLoading.showError(
+                                      "Other user used the same mobile number.");
                                 }
                               });
                             });
@@ -656,7 +747,7 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     name: name,
                                     fname: fname,
                                     sname: sname,
-                                    seid:selectedsubEdu.toString(),
+                                    seid: selectedsubEdu.toString(),
                                     dob: dob,
                                     phone: phone,
                                     address: address,
@@ -666,7 +757,8 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     country: country,
                                     remark: remark,
                                     eduremark: eduremark,
-                                    newMobileNumber: widget.yuvak!.mobile.toString(),
+                                    newMobileNumber:
+                                        widget.yuvak!.mobile.toString(),
                                     yid: widget.yuvak!.yid.toString(),
                                     kkLevel: widget.yuvak!.kkLevel.toString(),
                                     kkId: widget.yuvak!.kkId.toString(),
@@ -674,15 +766,21 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                                     aid: widget.yuvak!.aid.toString(),
                                     edesc: edesc.toString(),
                                     edumark: edumark.toString(),
-                                yuvakType: selectYuvakType.toString(),
+                                    yuvakType: selectYuvakType.toString(),
                                     eyear: eyear.toString())
                                 .then((value) async {
-                              value.stream.bytesToString().asStream().listen((event) async {
+                              value.stream
+                                  .bytesToString()
+                                  .asStream()
+                                  .listen((event) async {
                                 print(event.toString());
-                                if (jsonDecode(event.toString())['error'].toString() == "false") {
+                                if (jsonDecode(event.toString())['error']
+                                        .toString() ==
+                                    "false") {
                                   Navigator.pop(context!);
                                 } else {
-                                  EasyLoading.showError("Other user used the same mobile number.");
+                                  EasyLoading.showError(
+                                      "Other user used the same mobile number.");
                                 }
                               });
                             });
@@ -717,7 +815,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                 onTap: () async {
                   Navigator.of(context).pop();
                   EasyLoading.show();
-                  await picker.pickImage(source: ImageSource.gallery).then((value) async {
+                  await picker
+                      .pickImage(source: ImageSource.gallery)
+                      .then((value) async {
                     EasyLoading.dismiss();
                     await ImageCropper().cropImage(
                       sourcePath: value!.path,
@@ -730,7 +830,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             toolbarWidgetColor: Colors.white,
                             initAspectRatio: CropAspectRatioPreset.original,
                             lockAspectRatio: false),
-                        IOSUiSettings(title: Global.appName, aspectRatioLockEnabled: false)
+                        IOSUiSettings(
+                            title: Global.appName,
+                            aspectRatioLockEnabled: false)
                       ],
                     ).then((finalImage) {
                       setState(() {
@@ -751,7 +853,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                 onTap: () async {
                   Navigator.of(context).pop();
                   EasyLoading.show();
-                  await picker.pickImage(source: ImageSource.camera).then((value) async {
+                  await picker
+                      .pickImage(source: ImageSource.camera)
+                      .then((value) async {
                     EasyLoading.dismiss();
                     await ImageCropper().cropImage(
                       sourcePath: value!.path.toString(),
@@ -764,7 +868,9 @@ class _UpdateYuvakScreenState extends State<UpdateYuvakScreen> {
                             toolbarWidgetColor: Colors.white,
                             initAspectRatio: CropAspectRatioPreset.original,
                             lockAspectRatio: false),
-                        IOSUiSettings(title: Global.appName, aspectRatioLockEnabled: false)
+                        IOSUiSettings(
+                            title: Global.appName,
+                            aspectRatioLockEnabled: false)
                       ],
                     ).then((finalImage) {
                       setState(() {
