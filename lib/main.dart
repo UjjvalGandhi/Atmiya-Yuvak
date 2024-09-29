@@ -42,12 +42,14 @@ Future<void> setupFlutterNotifications() async {
 
   if(Preferences.token.toString() != "null" && Preferences.token.toString() != "0"){
     await FirebaseMessaging.instance.subscribeToTopic('all');
+    await FirebaseMessaging.instance.subscribeToTopic('t${Preferences.tid}');
     print("KKID "+Preferences.token.toString());
     await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
   }else{
 
     await FirebaseMessaging.instance.unsubscribeFromTopic(Preferences.yid.toString());
     await FirebaseMessaging.instance.unsubscribeFromTopic("all");
+    await FirebaseMessaging.instance.unsubscribeFromTopic('t${Preferences.tid}');
   }
   print("yes");
 

@@ -170,7 +170,7 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                             print(confirmPassword);
 
 
-                            await FirebaseMessaging.instance.subscribeToTopic("t13");
+
                             if (Global.mTeam != null &&
                                 Preferences.isMentor == "1") {
                               for (var item in Global.mTeam?.data ?? []) {
@@ -181,6 +181,12 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                                     topic: "t${item.tid}");
                                     // .whenComplete(() => Navigator.pop(context));
                               }
+                            }else{
+                              await Services.sendAllNotification(
+                                  context: context,
+                                  title: password,
+                                  body: confirmPassword,
+                                  topic: "t${Preferences.tid}");
                             }
                           }
                         },

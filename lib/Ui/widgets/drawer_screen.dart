@@ -130,6 +130,7 @@ class DrawerWidget extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if(0!= (Global.yuvakType?.data?.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).length ?? 0))
                     Text(" Yuvak Category",style: TextStyle(fontSize: 16,fontWeight: FontWeight.bold,letterSpacing: 1),),
                     GridView.builder(
                       itemCount: Global.yuvakType?.data?.where((element) => (element.toString() != "Yuvak Mandal") && ((element.toString().contains("Mandal") && (Preferences.kkLevel.toString() == "1")) || (Preferences.type.toString() == element.toString())),).length ?? 0,
@@ -194,6 +195,7 @@ class DrawerWidget extends StatelessWidget {
                 ),
               ),
 
+              if(Preferences.kkLevel.toString() == "1" ||Preferences.kkLevel.toString() == "2" || Preferences.isMentor == "1")
               ListTile(
                 shape: Global.cardBorder,
                 onTap: () {

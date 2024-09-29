@@ -52,6 +52,7 @@ class Services {
         await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
         await FirebaseMessaging.instance.subscribeToTopic("t"+Preferences.tid.toString());
    if(Global.mTeam != null && Preferences.isMentor=="1"){
+
      await Preferences.setChangeTeam(
          kkId: Global.mTeam!.data![0].subKkId, kkLevel: "2", tid: Global.mTeam!.data![0].tid,mid: Global.mTeam!.data![0].mainKkId);
    }
