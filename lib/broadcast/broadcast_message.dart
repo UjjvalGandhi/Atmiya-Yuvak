@@ -181,6 +181,12 @@ class _BroadCastScreenState extends State<BroadCastScreen> {
                                     topic: "t${item.tid}");
                                     // .whenComplete(() => Navigator.pop(context));
                               }
+                            }else if (Preferences.kkLevel == "1") {
+                              await Services.sendAllNotification(
+                                  context: context,
+                                  title: password,
+                                  body: confirmPassword,
+                                  topic: "all");
                             }else{
                               await Services.sendAllNotification(
                                   context: context,
