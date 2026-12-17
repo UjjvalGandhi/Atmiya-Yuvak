@@ -40,16 +40,26 @@ Future<void> setupFlutterNotifications() async {
   await FirebaseMessaging.instance.setAutoInitEnabled(true);
   await Preferences.getLoginData();
 
-  if(Preferences.token.toString() != "null" && Preferences.token.toString() != "0"){
-    await FirebaseMessaging.instance.subscribeToTopic('all');
-    await FirebaseMessaging.instance.subscribeToTopic('t${Preferences.tid}');
-    print("KKID "+Preferences.token.toString());
-    await FirebaseMessaging.instance.subscribeToTopic(Preferences.yid.toString());
-  }else{
-
-    await FirebaseMessaging.instance.unsubscribeFromTopic(Preferences.yid.toString());
-    await FirebaseMessaging.instance.unsubscribeFromTopic("all");
-    await FirebaseMessaging.instance.unsubscribeFromTopic('t${Preferences.tid}');
+  // Best-effort: on iOS these throw [firebase_messaging/apns-token-not-set]
+  // when the APNS token has not arrived yet. This runs before runApp(), so an
+  // uncaught throw here leaves the app on a blank screen.
+  try {
+    if (Preferences.token.toString() != "null" &&
+        Preferences.token.toString() != "0") {
+      await FirebaseMessaging.instance.subscribeToTopic('all');
+      await FirebaseMessaging.instance.subscribeToTopic('t${Preferences.tid}');
+      print("KKID " + Preferences.token.toString());
+      await FirebaseMessaging.instance
+          .subscribeToTopic(Preferences.yid.toString());
+    } else {
+      await FirebaseMessaging.instance
+          .unsubscribeFromTopic(Preferences.yid.toString());
+      await FirebaseMessaging.instance.unsubscribeFromTopic("all");
+      await FirebaseMessaging.instance
+          .unsubscribeFromTopic('t${Preferences.tid}');
+    }
+  } catch (e) {
+    print("FCM topic (un)subscribe skipped: $e");
   }
   print("yes");
 
@@ -88,10 +98,10 @@ void showFlutterNotification(RemoteMessage message) {
   AndroidNotification? android = message.notification?.android;
   if (notification != null && android != null && !kIsWeb) {
     flutterLocalNotificationsPlugin!.show(
-      notification.hashCode,
-      notification.title,
-      notification.body,
-      NotificationDetails(
+      id: notification.hashCode,
+      title: notification.title,
+      body: notification.body,
+      notificationDetails: NotificationDetails(
         android: AndroidNotificationDetails(
           channel!.id,
           channel!.name,
@@ -114,17 +124,12 @@ Future main() async {
       [DeviceOrientation.portraitUp, DeviceOrientation.portraitDown]);
 
   await Preferences.init();
-  if (Platform.isAndroid) {
-    await Firebase.initializeApp(
-      name: "Atmiya Yuvak",
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  } else {
-    await Firebase.initializeApp(
-      name: "ios",
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  }
+  // Must create the [DEFAULT] app: FirebaseMessaging.instance and the
+  // background handler both resolve against it. Passing `name:` here created a
+  // *named* app instead, which left [DEFAULT] missing on iOS.
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
 
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
   await setupFlutterNotifications();
@@ -150,7 +155,7 @@ class _MyAppState extends State<MyApp> {
     var android = AndroidInitializationSettings('mipmap/ic_launcher');
     var ios = DarwinInitializationSettings();
     var platform = InitializationSettings(android: android, iOS: ios);
-    flutterLocalNotificationsPlugin!.initialize(platform,
+    flutterLocalNotificationsPlugin!.initialize(settings: platform,
         onDidReceiveNotificationResponse: (details) {
           // navigatorKey.currentState!.push(
           //   CupertinoPageRoute(
@@ -168,10 +173,10 @@ class _MyAppState extends State<MyApp> {
 
       if (notification != null && android != null && !kIsWeb) {
         flutterLocalNotificationsPlugin!.show(
-          notification.hashCode,
-          notification.title,
-          notification.body,
-          NotificationDetails(
+          id: notification.hashCode,
+          title: notification.title,
+          body: notification.body,
+          notificationDetails: NotificationDetails(
             iOS: DarwinNotificationDetails(),
             android: AndroidNotificationDetails(
               channel!.id,

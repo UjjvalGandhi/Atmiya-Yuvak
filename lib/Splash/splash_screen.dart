@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:developer';
 import 'dart:io';
 import 'package:atmiyayuvak/Auth/login_screen.dart';
 import 'package:atmiyayuvak/Services/services.dart';
@@ -34,12 +35,32 @@ class _SplashScreenState extends State<SplashScreen>
 
 
   void navigationPage() async {
-    //await Preferences.getLoginData();
-    print(Preferences.token);
+    // Must load the saved session before deciding where to go: initState()
+    // starts this timer and getData() concurrently, so the stored token is
+    // not guaranteed to be in memory yet.
+    await Preferences.getLoginData();
 
-    Navigator.pushReplacement(context,
-        CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
-    getAfterLoginData();
+    final token = Preferences.token?.toString() ?? "null";
+    final isLoggedIn = token != "null" && token != "0" && token.isNotEmpty;
+
+    if (isLoggedIn) {
+      // Populates Global.mTeam etc., which the drawer's team-change grid needs.
+      // Guarded: Services.getYuvakDept() has no try/catch of its own, so an
+      // offline start or an error payload must not strand us on the splash.
+      try {
+        await getAfterLoginData();
+      } catch (e) {
+        log("getAfterLoginData failed: $e");
+      }
+      if (!mounted) return;
+      Navigator.pushReplacement(context,
+          CupertinoPageRoute(builder: (BuildContext context) => MyNevBar()));
+    } else {
+      if (!mounted) return;
+      Navigator.pushReplacement(context,
+          CupertinoPageRoute(builder: (BuildContext context) => LoginScreen()));
+    }
+
     if(false) {
       await Services.getConditons().then((value) async {
         final info = await PackageInfo.fromPlatform();
